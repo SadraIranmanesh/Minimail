@@ -1,0 +1,26 @@
+test_account_commands_and_connection_state (test_part1.PartOneTests.test_account_commands_and_connection_state) ... REGISTER 200/400/409; LOGIN 200/400/401/403; QUIT 200 + EOF
+ok
+test_accounts_inbox_and_deletion_persist_after_restart (test_part1.PartOneTests.test_accounts_inbox_and_deletion_persist_after_restart) ... Restart: accounts, inbox and read state persisted; deleted mail stayed deleted
+ok
+test_concurrent_retries_store_one_mail (test_part1.PartOneTests.test_concurrent_retries_store_one_mail) ... Concurrent replays: [200, 200, 409]; inbox entries: 1
+ok
+test_five_clients_while_another_client_is_slow (test_part1.PartOneTests.test_five_clients_while_another_client_is_slow) ... 5 concurrent LIST responses: [200, 200, 200, 200, 200]; a sixth socket held a partial header
+ok
+test_fragmented_and_concatenated_tcp_frames (test_part1.PartOneTests.test_fragmented_and_concatenated_tcp_frames) ... Split header and payload: REGISTER 200; joined frames: LOGIN 200 then LIST 200
+ok
+test_invalid_json_and_length_are_handled (test_part1.PartOneTests.test_invalid_json_and_length_are_handled) ... ok
+test_invalid_send_and_unknown_destination (test_part1.PartOneTests.test_invalid_send_and_unknown_destination) ... ok
+test_mail_too_large_to_fetch_is_not_stored (test_part1.PartOneTests.test_mail_too_large_to_fetch_is_not_stored) ... ok
+test_maximum_frame_size (test_part1.PartOneTests.test_maximum_frame_size) ... ok
+test_partial_frame_timeout_closes_only_its_connection (test_part1.PartOneTests.test_partial_frame_timeout_closes_only_its_connection) ... Partial frame timed out; independent connections still worked
+ok
+test_passwords_use_distinct_salts (test_part1.PartOneTests.test_passwords_use_distinct_salts) ... ok
+test_send_list_fetch_delete_and_mailbox_privacy (test_part1.PartOneTests.test_send_list_fetch_delete_and_mailbox_privacy) ... SEND {'type': 'SEND', 'code': 200, 'msg_id': 'e5f20976-25ab-4795-b8c3-61afd7dcfd40'}
+FETCH {'msg_id': 'e5f20976-25ab-4795-b8c3-61afd7dcfd40', 'from': 'alice@a.test', 'to': 'bob@a.test', 'subject': 'سلام', 'body': 'این یک پیام آزمایشی است.', 'attachments': [], 'read': True}
+UTF-8 message: SEND 200, LIST unread, FETCH read, DELETE 200, then FETCH 404
+ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 13.632s
+
+OK

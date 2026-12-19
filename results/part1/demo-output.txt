@@ -1,0 +1,12 @@
+alice {"type": "REGISTER", "code": 200}
+alice {"type": "LOGIN", "code": 200}
+bob {"type": "REGISTER", "code": 200}
+bob {"type": "LOGIN", "code": 200}
+alice {"type": "SEND", "code": 200, "msg_id": "5cb37f91-2c59-4488-9a9f-f6c42ce26dea"}
+bob {"type": "LIST", "code": 200, "messages": [{"msg_id": "5cb37f91-2c59-4488-9a9f-f6c42ce26dea", "from": "alice-486c407b@a.test", "to": "bob-486c407b@a.test", "subject": "سلام", "read": false}]}
+alice {"type": "FETCH", "code": 404, "message": "Email not found in your inbox"}
+bob {"type": "FETCH", "code": 200, "mail": {"msg_id": "5cb37f91-2c59-4488-9a9f-f6c42ce26dea", "from": "alice-486c407b@a.test", "to": "bob-486c407b@a.test", "subject": "سلام", "body": "این پیام آزمایشی شمارهٔ ۱ است.", "attachments": [], "read": true}}
+bob {"type": "DELETE", "code": 200}
+bob {"type": "LIST", "code": 200, "messages": []}
+alice {"type": "QUIT", "code": 200}
+bob {"type": "QUIT", "code": 200}
