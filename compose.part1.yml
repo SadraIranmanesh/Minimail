@@ -1,0 +1,13 @@
+services:
+  mail-a:
+    build: ./mailserver
+    environment:
+      DOMAIN: a.test
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:2525:2525"
+    volumes:
+      - mail-a-data:/data
+
+volumes:
+  mail-a-data:

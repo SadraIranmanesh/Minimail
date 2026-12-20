@@ -1,0 +1,202 @@
+
+--- test_part1.PartOneTests.test_account_commands_and_connection_state ---
+INFO domain=a.test listening on 127.0.0.1:43223
+INFO connect peer=('127.0.0.1', 56334)
+INFO peer=('127.0.0.1', 56334) user=None command=LIST code=403 msg_id=- reason=Log in first
+INFO peer=('127.0.0.1', 56334) user=None command=REGISTER code=400 msg_id=- reason=password must be a string
+INFO peer=('127.0.0.1', 56334) user=None command=REGISTER code=400 msg_id=- reason=Expected a username without @ and a nonempty password
+INFO peer=('127.0.0.1', 56334) user=None command=REGISTER code=400 msg_id=- reason=Expected a username without @ and a nonempty password
+INFO peer=('127.0.0.1', 56334) user=None command=REGISTER code=400 msg_id=- reason=Expected a username without @ and a nonempty password
+INFO peer=('127.0.0.1', 56334) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 56334) user=None command=LIST code=403 msg_id=- reason=Log in first
+INFO peer=('127.0.0.1', 56334) user=None command=REGISTER code=409 msg_id=- reason=Username already exists
+INFO peer=('127.0.0.1', 56334) user=None command=LOGIN code=400 msg_id=- reason=password must be a string
+INFO peer=('127.0.0.1', 56334) user=None command=LOGIN code=401 msg_id=- reason=Invalid credentials
+INFO peer=('127.0.0.1', 56334) user=None command=LOGIN code=401 msg_id=- reason=Invalid credentials
+INFO peer=('127.0.0.1', 56334) user='alice' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 56334) user='alice' command=LOGIN code=403 msg_id=- reason=Already logged in
+INFO peer=('127.0.0.1', 56334) user='alice' command=REGISTER code=403 msg_id=- reason=Already logged in
+INFO peer=('127.0.0.1', 56334) user='alice' command=QUIT code=200 msg_id=- reason=-
+INFO connect peer=('127.0.0.1', 56348)
+INFO peer=('127.0.0.1', 56348) user=None command=LIST code=403 msg_id=- reason=Log in first
+INFO disconnect peer=('127.0.0.1', 56348) user=None reason=Connection closed
+
+--- test_part1.PartOneTests.test_accounts_inbox_and_deletion_persist_after_restart ---
+INFO domain=a.test listening on 127.0.0.1:44867
+INFO connect peer=('127.0.0.1', 43158)
+INFO connect peer=('127.0.0.1', 43164)
+INFO peer=('127.0.0.1', 43158) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 43158) user='alice' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 43164) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 43164) user='bob' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 43158) user='alice' command=SEND code=200 msg_id=1ff3ed48-2fae-4cde-a1f1-24185d544863 reason=-
+INFO peer=('127.0.0.1', 43158) user='alice' command=SEND code=200 msg_id=97afe5bc-7a3f-42a2-a618-71903144de9f reason=-
+INFO peer=('127.0.0.1', 43164) user='bob' command=FETCH code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 43164) user='bob' command=DELETE code=200 msg_id=- reason=-
+INFO disconnect peer=('127.0.0.1', 43164) user='bob' reason=Connection closed
+
+--- test_part1.PartOneTests.test_accounts_inbox_and_deletion_persist_after_restart ---
+INFO domain=a.test listening on 127.0.0.1:37621
+INFO connect peer=('127.0.0.1', 35676)
+INFO connect peer=('127.0.0.1', 35686)
+INFO peer=('127.0.0.1', 35676) user='alice' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 35686) user='bob' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 35676) user='alice' command=SEND code=200 msg_id=97afe5bc-7a3f-42a2-a618-71903144de9f reason=-
+INFO peer=('127.0.0.1', 35676) user='alice' command=SEND code=409 msg_id=97afe5bc-7a3f-42a2-a618-71903144de9f reason=msg_id already used
+INFO peer=('127.0.0.1', 35686) user='bob' command=LIST code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 35686) user='bob' command=FETCH code=404 msg_id=- reason=Email not found in your inbox
+INFO disconnect peer=('127.0.0.1', 35686) user='bob' reason=Connection closed
+INFO disconnect peer=('127.0.0.1', 35676) user='alice' reason=Connection closed
+
+--- test_part1.PartOneTests.test_concurrent_retries_store_one_mail ---
+INFO domain=a.test listening on 127.0.0.1:42493
+INFO connect peer=('127.0.0.1', 58514)
+INFO connect peer=('127.0.0.1', 58528)
+INFO peer=('127.0.0.1', 58514) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 58514) user='bob' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 58528) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 58528) user='alice' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 58528) user='alice' command=SEND code=200 msg_id=88452677-d896-43de-b1f6-0c880a77b48c reason=-
+INFO connect peer=('127.0.0.1', 58542)
+INFO connect peer=('127.0.0.1', 58544)
+INFO connect peer=('127.0.0.1', 58550)
+INFO peer=('127.0.0.1', 58544) user='alice' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 58550) user='alice' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 58542) user='alice' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 58542) user='alice' command=SEND code=200 msg_id=88452677-d896-43de-b1f6-0c880a77b48c reason=-
+INFO disconnect peer=('127.0.0.1', 58542) user='alice' reason=Connection closed
+INFO peer=('127.0.0.1', 58550) user='alice' command=SEND code=409 msg_id=88452677-d896-43de-b1f6-0c880a77b48c reason=msg_id already used
+INFO disconnect peer=('127.0.0.1', 58550) user='alice' reason=Connection closed
+INFO peer=('127.0.0.1', 58544) user='alice' command=SEND code=200 msg_id=88452677-d896-43de-b1f6-0c880a77b48c reason=-
+INFO disconnect peer=('127.0.0.1', 58544) user='alice' reason=Connection closed
+INFO peer=('127.0.0.1', 58514) user='bob' command=LIST code=200 msg_id=- reason=-
+INFO disconnect peer=('127.0.0.1', 58528) user='alice' reason=Connection closed
+
+--- test_part1.PartOneTests.test_five_clients_while_another_client_is_slow ---
+INFO domain=a.test listening on 127.0.0.1:42259
+INFO connect peer=('127.0.0.1', 37718)
+INFO connect peer=('127.0.0.1', 37720)
+INFO connect peer=('127.0.0.1', 37746)
+INFO connect peer=('127.0.0.1', 37730)
+INFO connect peer=('127.0.0.1', 37756)
+INFO connect peer=('127.0.0.1', 37770)
+INFO peer=('127.0.0.1', 37746) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 37730) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 37720) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 37770) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 37756) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 37746) user='user3' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 37746) user='user3' command=LIST code=200 msg_id=- reason=-
+INFO disconnect peer=('127.0.0.1', 37746) user='user3' reason=Connection closed
+INFO peer=('127.0.0.1', 37720) user='user2' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 37720) user='user2' command=LIST code=200 msg_id=- reason=-
+INFO disconnect peer=('127.0.0.1', 37720) user='user2' reason=Connection closed
+INFO peer=('127.0.0.1', 37756) user='user4' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 37756) user='user4' command=LIST code=200 msg_id=- reason=-
+INFO disconnect peer=('127.0.0.1', 37756) user='user4' reason=Connection closed
+INFO peer=('127.0.0.1', 37730) user='user1' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 37730) user='user1' command=LIST code=200 msg_id=- reason=-
+INFO disconnect peer=('127.0.0.1', 37730) user='user1' reason=Connection closed
+INFO peer=('127.0.0.1', 37770) user='user5' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 37770) user='user5' command=LIST code=200 msg_id=- reason=-
+INFO disconnect peer=('127.0.0.1', 37770) user='user5' reason=Connection closed
+INFO disconnect peer=('127.0.0.1', 37718) user=None reason=Connection closed
+INFO connect peer=('127.0.0.1', 37772)
+INFO peer=('127.0.0.1', 37772) user=None command=QUIT code=200 msg_id=- reason=-
+
+--- test_part1.PartOneTests.test_fragmented_and_concatenated_tcp_frames ---
+INFO domain=a.test listening on 127.0.0.1:42707
+INFO connect peer=('127.0.0.1', 37346)
+INFO peer=('127.0.0.1', 37346) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 37346) user='ali' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 37346) user='ali' command=LIST code=200 msg_id=- reason=-
+
+--- test_part1.PartOneTests.test_invalid_json_and_length_are_handled ---
+INFO domain=a.test listening on 127.0.0.1:38829
+INFO connect peer=('127.0.0.1', 40722)
+INFO peer=('127.0.0.1', 40722) user=None command=ERROR code=400 msg_id=- reason=Expected a JSON object
+INFO peer=('127.0.0.1', 40722) user=None command=ERROR code=400 msg_id=- reason=Invalid JSON
+INFO peer=('127.0.0.1', 40722) user=None command=ERROR code=400 msg_id=- reason=Invalid JSON
+INFO peer=('127.0.0.1', 40722) user=None command=ERROR code=400 msg_id=- reason=Invalid JSON
+INFO peer=('127.0.0.1', 40722) user=None command=ERROR code=400 msg_id=- reason=Unknown command
+INFO peer=('127.0.0.1', 40722) user=None command=ERROR code=400 msg_id=- reason=Unknown command
+INFO peer=('127.0.0.1', 40722) user=None command=ERROR code=400 msg_id=- reason=Unknown command
+INFO peer=('127.0.0.1', 40722) user=None command=LOGIN code=400 msg_id=- reason=password must be a string
+INFO peer=('127.0.0.1', 40722) user=None command=QUIT code=200 msg_id=- reason=-
+INFO connect peer=('127.0.0.1', 40726)
+INFO peer=('127.0.0.1', 40726) user=None command=ERROR code=400 msg_id=- reason=Invalid message length
+INFO connect peer=('127.0.0.1', 40736)
+INFO peer=('127.0.0.1', 40736) user=None command=ERROR code=400 msg_id=- reason=Invalid message length
+INFO connect peer=('127.0.0.1', 40750)
+INFO peer=('127.0.0.1', 40750) user=None command=QUIT code=200 msg_id=- reason=-
+
+--- test_part1.PartOneTests.test_invalid_send_and_unknown_destination ---
+INFO domain=a.test listening on 127.0.0.1:41715
+INFO connect peer=('127.0.0.1', 56952)
+INFO peer=('127.0.0.1', 56952) user=None command=SEND code=403 msg_id=- reason=Log in first
+INFO peer=('127.0.0.1', 56952) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 56952) user='alice' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 56952) user='alice' command=RELAY code=403 msg_id=- reason=Server-to-server commands are in part 2
+INFO peer=('127.0.0.1', 56952) user='alice' command=SEND code=400 msg_id=- reason=msg_id must be a UUID
+INFO peer=('127.0.0.1', 56952) user='alice' command=SEND code=400 msg_id=- reason=body must be a string
+INFO peer=('127.0.0.1', 56952) user='alice' command=SEND code=400 msg_id=- reason=to must be a complete email address
+INFO peer=('127.0.0.1', 56952) user='alice' command=SEND code=400 msg_id=- reason=attachments must be an empty array in part 1
+INFO peer=('127.0.0.1', 56952) user='alice' command=SEND code=400 msg_id=- reason=attachments must be an empty array in part 1
+INFO peer=('127.0.0.1', 56952) user='alice' command=SEND code=550 msg_id=bfb10c46-8fcc-4bd5-99f6-e133f2925044 reason=Domain not served
+INFO peer=('127.0.0.1', 56952) user='alice' command=SEND code=550 msg_id=3cf03275-3c22-469e-ba25-634702e18500 reason=Recipient not found
+INFO peer=('127.0.0.1', 56952) user='alice' command=FETCH code=400 msg_id=- reason=msg_id must be a UUID
+INFO peer=('127.0.0.1', 56952) user='alice' command=DELETE code=400 msg_id=- reason=msg_id must be a UUID
+INFO peer=('127.0.0.1', 56952) user='alice' command=SEND code=200 msg_id=7e229780-bd0d-458a-9eba-3b9392b72970 reason=-
+INFO disconnect peer=('127.0.0.1', 56952) user='alice' reason=Connection closed
+
+--- test_part1.PartOneTests.test_mail_too_large_to_fetch_is_not_stored ---
+INFO domain=a.test listening on 127.0.0.1:34639
+INFO connect peer=('127.0.0.1', 36002)
+INFO peer=('127.0.0.1', 36002) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 36002) user='alice' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 36002) user='alice' command=SEND code=400 msg_id=622c6345-ec06-4a31-9c49-8e65ed0d1775 reason=Email too large to fetch
+INFO peer=('127.0.0.1', 36002) user='alice' command=LIST code=200 msg_id=- reason=-
+INFO disconnect peer=('127.0.0.1', 36002) user='alice' reason=Connection closed
+
+--- test_part1.PartOneTests.test_maximum_frame_size ---
+INFO domain=a.test listening on 127.0.0.1:32775
+INFO connect peer=('127.0.0.1', 37752)
+INFO peer=('127.0.0.1', 37752) user=None command=QUIT code=200 msg_id=- reason=-
+
+--- test_part1.PartOneTests.test_partial_frame_timeout_closes_only_its_connection ---
+INFO domain=a.test listening on 127.0.0.1:44219
+INFO connect peer=('127.0.0.1', 40710)
+INFO connect peer=('127.0.0.1', 40720)
+INFO peer=('127.0.0.1', 40720) user=None command=QUIT code=200 msg_id=- reason=-
+INFO timeout peer=('127.0.0.1', 40710) user=None
+INFO connect peer=('127.0.0.1', 56990)
+INFO peer=('127.0.0.1', 56990) user=None command=QUIT code=200 msg_id=- reason=-
+
+--- test_part1.PartOneTests.test_passwords_use_distinct_salts ---
+INFO domain=a.test listening on 127.0.0.1:39753
+INFO connect peer=('127.0.0.1', 50712)
+INFO peer=('127.0.0.1', 50712) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 50712) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO disconnect peer=('127.0.0.1', 50712) user=None reason=Connection closed
+
+--- test_part1.PartOneTests.test_send_list_fetch_delete_and_mailbox_privacy ---
+INFO domain=a.test listening on 127.0.0.1:34119
+INFO connect peer=('127.0.0.1', 45924)
+INFO connect peer=('127.0.0.1', 45928)
+INFO peer=('127.0.0.1', 45924) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 45924) user='alice' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 45928) user=None command=REGISTER code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 45928) user='bob' command=LOGIN code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 45924) user='alice' command=SEND code=200 msg_id=e5f20976-25ab-4795-b8c3-61afd7dcfd40 reason=-
+INFO peer=('127.0.0.1', 45924) user='alice' command=LIST code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 45928) user='bob' command=LIST code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 45928) user='bob' command=LIST code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 45924) user='alice' command=FETCH code=404 msg_id=- reason=Email not found in your inbox
+INFO peer=('127.0.0.1', 45924) user='alice' command=DELETE code=404 msg_id=- reason=Email not found in your inbox
+INFO peer=('127.0.0.1', 45928) user='bob' command=FETCH code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 45928) user='bob' command=LIST code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 45928) user='bob' command=DELETE code=200 msg_id=- reason=-
+INFO peer=('127.0.0.1', 45928) user='bob' command=DELETE code=404 msg_id=- reason=Email not found in your inbox
+INFO peer=('127.0.0.1', 45928) user='bob' command=FETCH code=404 msg_id=- reason=Email not found in your inbox
+INFO peer=('127.0.0.1', 45928) user='bob' command=LIST code=200 msg_id=- reason=-
+INFO disconnect peer=('127.0.0.1', 45928) user='bob' reason=Connection closed
