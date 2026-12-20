@@ -42,6 +42,7 @@ class PartOneTests(unittest.TestCase):
             "HOST": "127.0.0.1",
             "PORT": "0",
             "DOMAIN": "a.test",
+            "NAME_SERVER": "",
             "DATA_DIR": str(self.data_dir),
         }
         with self.log_path.open("ab") as log:

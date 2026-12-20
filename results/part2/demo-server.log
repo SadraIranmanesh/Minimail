@@ -1,0 +1,55 @@
+2026-12-18 20:04:40,838 INFO DNS listening on 127.0.0.1:5353
+2026-12-18 20:04:40,874 INFO domain=a.test listening on 127.0.0.2:2525
+2026-12-18 20:04:40,874 INFO domain=b.test listening on 127.0.0.3:2525
+2026-12-18 20:04:40,895 INFO connect peer=('127.0.0.1', 48736)
+2026-12-18 20:04:40,895 INFO disconnect peer=('127.0.0.1', 48736) user=None reason=Connection closed
+2026-12-18 20:04:40,895 INFO connect peer=('127.0.0.1', 34110)
+2026-12-18 20:04:40,895 INFO disconnect peer=('127.0.0.1', 34110) user=None reason=Connection closed
+2026-12-18 20:04:40,955 INFO connect peer=('127.0.0.1', 48750)
+2026-12-18 20:04:41,050 INFO peer=('127.0.0.1', 48750) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:04:41,144 INFO peer=('127.0.0.1', 48750) user='alice-aa3151c6' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:04:41,145 INFO connect peer=('127.0.0.1', 34116)
+2026-12-18 20:04:41,235 INFO peer=('127.0.0.1', 34116) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:04:41,336 INFO peer=('127.0.0.1', 34116) user='bob-aa3151c6' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:04:41,336 INFO cache MISS name=b.test type=MX
+2026-12-18 20:04:41,336 INFO DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:04:41,337 INFO DNS peer=('127.0.0.1', 47241) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:04:41,338 INFO DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=30
+2026-12-18 20:04:41,338 INFO cache MISS name=mail.b.test type=A
+2026-12-18 20:04:41,338 INFO DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:04:41,338 INFO DNS peer=('127.0.0.1', 56711) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:04:41,339 INFO DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=30
+2026-12-18 20:04:41,339 INFO relay msg_id=03853307-36d0-462a-b015-5e9bb123f368 target=b.test ip=127.0.0.3 port=2525
+2026-12-18 20:04:41,343 INFO connect peer=('127.0.0.1', 34128)
+2026-12-18 20:04:41,344 INFO peer=('127.0.0.1', 34128) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:04:41,345 INFO local delivery type=RELAY msg_id=03853307-36d0-462a-b015-5e9bb123f368 recipient=bob-aa3151c6 result=stored
+2026-12-18 20:04:41,345 INFO peer=('127.0.0.1', 34128) user=None command=RELAY code=250 msg_id=03853307-36d0-462a-b015-5e9bb123f368 reason=-
+2026-12-18 20:04:41,345 INFO relay accepted msg_id=03853307-36d0-462a-b015-5e9bb123f368 code=250
+2026-12-18 20:04:41,345 INFO remote delivery msg_id=03853307-36d0-462a-b015-5e9bb123f368 target=b.test code=200 reason=None
+2026-12-18 20:04:41,345 INFO disconnect peer=('127.0.0.1', 34128) user=None reason=Connection closed
+2026-12-18 20:04:41,345 INFO peer=('127.0.0.1', 48750) user='alice-aa3151c6' command=SEND code=200 msg_id=03853307-36d0-462a-b015-5e9bb123f368 reason=-
+2026-12-18 20:04:41,346 INFO peer=('127.0.0.1', 34116) user='bob-aa3151c6' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:04:41,348 INFO peer=('127.0.0.1', 34116) user='bob-aa3151c6' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:04:41,349 INFO peer=('127.0.0.1', 34116) user='bob-aa3151c6' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:04:41,349 INFO cache MISS name=a.test type=MX
+2026-12-18 20:04:41,349 INFO DNS query name=a.test type=MX attempt=1/4
+2026-12-18 20:04:41,351 INFO DNS peer=('127.0.0.1', 52023) name=a.test type=MX rcode=0 answers=1
+2026-12-18 20:04:41,351 INFO DNS result name=a.test type=MX records=((10, 'mail.a.test'),) ttl=30
+2026-12-18 20:04:41,353 INFO cache MISS name=mail.a.test type=A
+2026-12-18 20:04:41,353 INFO DNS query name=mail.a.test type=A attempt=1/4
+2026-12-18 20:04:41,353 INFO DNS peer=('127.0.0.1', 59531) name=mail.a.test type=A rcode=0 answers=1
+2026-12-18 20:04:41,354 INFO DNS result name=mail.a.test type=A records=('127.0.0.2',) ttl=30
+2026-12-18 20:04:41,355 INFO relay msg_id=95ad4404-919c-456a-a0d8-2a1e6a775c2d target=a.test ip=127.0.0.2 port=2525
+2026-12-18 20:04:41,357 INFO connect peer=('127.0.0.1', 48758)
+2026-12-18 20:04:41,357 INFO peer=('127.0.0.1', 48758) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:04:41,359 INFO local delivery type=RELAY msg_id=95ad4404-919c-456a-a0d8-2a1e6a775c2d recipient=alice-aa3151c6 result=stored
+2026-12-18 20:04:41,359 INFO relay accepted msg_id=95ad4404-919c-456a-a0d8-2a1e6a775c2d code=250
+2026-12-18 20:04:41,359 INFO remote delivery msg_id=95ad4404-919c-456a-a0d8-2a1e6a775c2d target=a.test code=200 reason=None
+2026-12-18 20:04:41,359 INFO peer=('127.0.0.1', 48758) user=None command=RELAY code=250 msg_id=95ad4404-919c-456a-a0d8-2a1e6a775c2d reason=-
+2026-12-18 20:04:41,360 INFO disconnect peer=('127.0.0.1', 48758) user=None reason=Connection closed
+2026-12-18 20:04:41,360 INFO peer=('127.0.0.1', 34116) user='bob-aa3151c6' command=SEND code=200 msg_id=95ad4404-919c-456a-a0d8-2a1e6a775c2d reason=-
+2026-12-18 20:04:41,360 INFO peer=('127.0.0.1', 48750) user='alice-aa3151c6' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:04:41,361 INFO peer=('127.0.0.1', 48750) user='alice-aa3151c6' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:04:41,362 INFO peer=('127.0.0.1', 48750) user='alice-aa3151c6' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:04:41,362 INFO peer=('127.0.0.1', 48750) user='alice-aa3151c6' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:04:41,362 INFO peer=('127.0.0.1', 34116) user='bob-aa3151c6' command=QUIT code=200 msg_id=- reason=-
