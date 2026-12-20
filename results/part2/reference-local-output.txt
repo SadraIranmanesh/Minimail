@@ -1,0 +1,71 @@
+alice-bf8d3e31@a.test {"type": "REGISTER", "code": 200}
+alice-bf8d3e31@a.test {"type": "LOGIN", "code": 200}
+bob-bf8d3e31@b.test {"type": "REGISTER", "code": 200}
+bob-bf8d3e31@b.test {"type": "LOGIN", "code": 200}
+carol@c.test {"type": "LOGIN", "code": 200}
+alice-bf8d3e31@a.test {"type": "SEND", "code": 200, "msg_id": "5a64bd5e-c379-466b-96d5-ea264ce9ae53"}
+bob-bf8d3e31@b.test {"type": "LIST", "code": 200, "messages": [{"msg_id": "5a64bd5e-c379-466b-96d5-ea264ce9ae53", "from": "alice-bf8d3e31@a.test", "to": "bob-bf8d3e31@b.test", "subject": "Text test: alice-bf8d3e31@a.test -> bob-bf8d3e31@b.test", "read": false}]}
+bob-bf8d3e31@b.test {"type": "FETCH", "code": 200, "mail": {"msg_id": "5a64bd5e-c379-466b-96d5-ea264ce9ae53", "from": "alice-bf8d3e31@a.test", "to": "bob-bf8d3e31@b.test", "subject": "Text test: alice-bf8d3e31@a.test -> bob-bf8d3e31@b.test", "body": "Hello from MiniMail! سلام از مینی‌میل", "attachments": [], "read": true}}
+bob-bf8d3e31@b.test {"type": "DELETE", "code": 200}
+PASS alice-bf8d3e31@a.test -> bob-bf8d3e31@b.test
+alice-bf8d3e31@a.test {"type": "SEND", "code": 200, "msg_id": "a8df8acf-8785-433c-9af8-cf3c84a3ee09"}
+carol@c.test {"type": "LIST", "code": 200, "messages": [{"msg_id": "a8df8acf-8785-433c-9af8-cf3c84a3ee09", "from": "alice-bf8d3e31@a.test", "to": "carol@c.test", "subject": "Text test: alice-bf8d3e31@a.test -> carol@c.test", "read": false}]}
+carol@c.test {"type": "FETCH", "code": 200, "mail": {"msg_id": "a8df8acf-8785-433c-9af8-cf3c84a3ee09", "from": "alice-bf8d3e31@a.test", "to": "carol@c.test", "subject": "Text test: alice-bf8d3e31@a.test -> carol@c.test", "body": "Hello from MiniMail! سلام از مینی‌میل", "attachments": [], "read": true}}
+carol@c.test {"type": "DELETE", "code": 200}
+PASS alice-bf8d3e31@a.test -> carol@c.test
+bob-bf8d3e31@b.test {"type": "SEND", "code": 200, "msg_id": "51910ba5-16f3-4dc5-b319-7dbaa006ec11"}
+alice-bf8d3e31@a.test {"type": "LIST", "code": 200, "messages": [{"msg_id": "51910ba5-16f3-4dc5-b319-7dbaa006ec11", "from": "bob-bf8d3e31@b.test", "to": "alice-bf8d3e31@a.test", "subject": "Text test: bob-bf8d3e31@b.test -> alice-bf8d3e31@a.test", "read": false}]}
+alice-bf8d3e31@a.test {"type": "FETCH", "code": 200, "mail": {"msg_id": "51910ba5-16f3-4dc5-b319-7dbaa006ec11", "from": "bob-bf8d3e31@b.test", "to": "alice-bf8d3e31@a.test", "subject": "Text test: bob-bf8d3e31@b.test -> alice-bf8d3e31@a.test", "body": "Hello from MiniMail! سلام از مینی‌میل", "attachments": [], "read": true}}
+alice-bf8d3e31@a.test {"type": "DELETE", "code": 200}
+PASS bob-bf8d3e31@b.test -> alice-bf8d3e31@a.test
+bob-bf8d3e31@b.test {"type": "SEND", "code": 200, "msg_id": "d40db3fd-2c22-4d77-9771-b46a8450f030"}
+carol@c.test {"type": "LIST", "code": 200, "messages": [{"msg_id": "d40db3fd-2c22-4d77-9771-b46a8450f030", "from": "bob-bf8d3e31@b.test", "to": "carol@c.test", "subject": "Text test: bob-bf8d3e31@b.test -> carol@c.test", "read": false}]}
+carol@c.test {"type": "FETCH", "code": 200, "mail": {"msg_id": "d40db3fd-2c22-4d77-9771-b46a8450f030", "from": "bob-bf8d3e31@b.test", "to": "carol@c.test", "subject": "Text test: bob-bf8d3e31@b.test -> carol@c.test", "body": "Hello from MiniMail! سلام از مینی‌میل", "attachments": [], "read": true}}
+carol@c.test {"type": "DELETE", "code": 200}
+PASS bob-bf8d3e31@b.test -> carol@c.test
+carol@c.test {"type": "SEND", "code": 200, "msg_id": "53a752c1-494d-4ba8-b9b5-f1707adc4111"}
+alice-bf8d3e31@a.test {"type": "LIST", "code": 200, "messages": [{"msg_id": "53a752c1-494d-4ba8-b9b5-f1707adc4111", "from": "carol@c.test", "to": "alice-bf8d3e31@a.test", "subject": "Text test: carol@c.test -> alice-bf8d3e31@a.test", "read": false}]}
+alice-bf8d3e31@a.test {"type": "FETCH", "code": 200, "mail": {"msg_id": "53a752c1-494d-4ba8-b9b5-f1707adc4111", "from": "carol@c.test", "to": "alice-bf8d3e31@a.test", "subject": "Text test: carol@c.test -> alice-bf8d3e31@a.test", "body": "Hello from MiniMail! سلام از مینی‌میل", "attachments": [], "read": true}}
+alice-bf8d3e31@a.test {"type": "DELETE", "code": 200}
+PASS carol@c.test -> alice-bf8d3e31@a.test
+carol@c.test {"type": "SEND", "code": 200, "msg_id": "4f540d47-baaa-44c1-a857-4657333dba45"}
+bob-bf8d3e31@b.test {"type": "LIST", "code": 200, "messages": [{"msg_id": "4f540d47-baaa-44c1-a857-4657333dba45", "from": "carol@c.test", "to": "bob-bf8d3e31@b.test", "subject": "Text test: carol@c.test -> bob-bf8d3e31@b.test", "read": false}]}
+bob-bf8d3e31@b.test {"type": "FETCH", "code": 200, "mail": {"msg_id": "4f540d47-baaa-44c1-a857-4657333dba45", "from": "carol@c.test", "to": "bob-bf8d3e31@b.test", "subject": "Text test: carol@c.test -> bob-bf8d3e31@b.test", "body": "Hello from MiniMail! سلام از مینی‌میل", "attachments": [], "read": true}}
+bob-bf8d3e31@b.test {"type": "DELETE", "code": 200}
+PASS carol@c.test -> bob-bf8d3e31@b.test
+alice-bf8d3e31@a.test {"type": "SEND", "code": 200, "msg_id": "73801493-ee92-4cf4-a198-0d9a4d6fd8cd"}
+alice-bf8d3e31@a.test {"type": "SEND", "code": 200, "msg_id": "73801493-ee92-4cf4-a198-0d9a4d6fd8cd"}
+alice-bf8d3e31@a.test {"type": "SEND", "code": 409, "message": "msg_id already used for a different email", "msg_id": "73801493-ee92-4cf4-a198-0d9a4d6fd8cd"}
+carol@c.test {"type": "LIST", "code": 200, "messages": [{"msg_id": "73801493-ee92-4cf4-a198-0d9a4d6fd8cd", "from": "alice-bf8d3e31@a.test", "to": "carol@c.test", "subject": "Duplicate reference test", "read": false}]}
+carol@c.test {"type": "FETCH", "code": 200, "mail": {"msg_id": "73801493-ee92-4cf4-a198-0d9a4d6fd8cd", "from": "alice-bf8d3e31@a.test", "to": "carol@c.test", "subject": "Duplicate reference test", "body": "Original message", "attachments": [], "read": true}}
+carol@c.test {"type": "DELETE", "code": 200}
+alice-bf8d3e31@a.test {"type": "SEND", "code": 550, "message": "Recipient not found", "msg_id": "7a2f75b1-c459-4332-bc2a-6a356388c83c"}
+PASS duplicate/conflict/missing-recipient: alice-bf8d3e31@a.test -> carol@c.test
+carol@c.test {"type": "SEND", "code": 200, "msg_id": "760a7e7f-6af7-45e1-ba3e-a27f4ab519eb"}
+carol@c.test {"type": "SEND", "code": 200, "msg_id": "760a7e7f-6af7-45e1-ba3e-a27f4ab519eb"}
+carol@c.test {"type": "SEND", "code": 409, "msg_id": "760a7e7f-6af7-45e1-ba3e-a27f4ab519eb", "message": "msg_id already used"}
+alice-bf8d3e31@a.test {"type": "LIST", "code": 200, "messages": [{"msg_id": "760a7e7f-6af7-45e1-ba3e-a27f4ab519eb", "from": "carol@c.test", "to": "alice-bf8d3e31@a.test", "subject": "Duplicate reference test", "read": false}]}
+alice-bf8d3e31@a.test {"type": "FETCH", "code": 200, "mail": {"msg_id": "760a7e7f-6af7-45e1-ba3e-a27f4ab519eb", "from": "carol@c.test", "to": "alice-bf8d3e31@a.test", "subject": "Duplicate reference test", "body": "Original message", "attachments": [], "read": true}}
+alice-bf8d3e31@a.test {"type": "DELETE", "code": 200}
+carol@c.test {"type": "SEND", "code": 550, "msg_id": "98de42d7-d922-4e07-9c2d-ce3175c95db9", "message": "Recipient not found"}
+PASS duplicate/conflict/missing-recipient: carol@c.test -> alice-bf8d3e31@a.test
+bob-bf8d3e31@b.test {"type": "SEND", "code": 200, "msg_id": "a516414f-fb4e-40d9-a8ff-fdbea73bd918"}
+bob-bf8d3e31@b.test {"type": "SEND", "code": 200, "msg_id": "a516414f-fb4e-40d9-a8ff-fdbea73bd918"}
+bob-bf8d3e31@b.test {"type": "SEND", "code": 409, "message": "msg_id already used for a different email", "msg_id": "a516414f-fb4e-40d9-a8ff-fdbea73bd918"}
+carol@c.test {"type": "LIST", "code": 200, "messages": [{"msg_id": "a516414f-fb4e-40d9-a8ff-fdbea73bd918", "from": "bob-bf8d3e31@b.test", "to": "carol@c.test", "subject": "Duplicate reference test", "read": false}]}
+carol@c.test {"type": "FETCH", "code": 200, "mail": {"msg_id": "a516414f-fb4e-40d9-a8ff-fdbea73bd918", "from": "bob-bf8d3e31@b.test", "to": "carol@c.test", "subject": "Duplicate reference test", "body": "Original message", "attachments": [], "read": true}}
+carol@c.test {"type": "DELETE", "code": 200}
+bob-bf8d3e31@b.test {"type": "SEND", "code": 550, "message": "Recipient not found", "msg_id": "69ba7da0-7d02-4509-b4de-8cd398dc0b1c"}
+PASS duplicate/conflict/missing-recipient: bob-bf8d3e31@b.test -> carol@c.test
+carol@c.test {"type": "SEND", "code": 200, "msg_id": "2bc6635e-af69-4319-b2c1-ce2421540457"}
+carol@c.test {"type": "SEND", "code": 200, "msg_id": "2bc6635e-af69-4319-b2c1-ce2421540457"}
+carol@c.test {"type": "SEND", "code": 409, "msg_id": "2bc6635e-af69-4319-b2c1-ce2421540457", "message": "msg_id already used"}
+bob-bf8d3e31@b.test {"type": "LIST", "code": 200, "messages": [{"msg_id": "2bc6635e-af69-4319-b2c1-ce2421540457", "from": "carol@c.test", "to": "bob-bf8d3e31@b.test", "subject": "Duplicate reference test", "read": false}]}
+bob-bf8d3e31@b.test {"type": "FETCH", "code": 200, "mail": {"msg_id": "2bc6635e-af69-4319-b2c1-ce2421540457", "from": "carol@c.test", "to": "bob-bf8d3e31@b.test", "subject": "Duplicate reference test", "body": "Original message", "attachments": [], "read": true}}
+bob-bf8d3e31@b.test {"type": "DELETE", "code": 200}
+carol@c.test {"type": "SEND", "code": 550, "msg_id": "45c1b78a-30d7-4d1c-83e8-c99d3b3ff4c3", "message": "Recipient not found"}
+PASS duplicate/conflict/missing-recipient: carol@c.test -> bob-bf8d3e31@b.test
+alice-bf8d3e31@a.test {"type": "QUIT", "code": 200}
+bob-bf8d3e31@b.test {"type": "QUIT", "code": 200}
+carol@c.test {"type": "QUIT", "code": 200}
+All requested text-only inter-domain paths passed.

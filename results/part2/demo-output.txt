@@ -1,0 +1,17 @@
+alice-aa3151c6@a.test {"type": "REGISTER", "code": 200}
+alice-aa3151c6@a.test {"type": "LOGIN", "code": 200}
+bob-aa3151c6@b.test {"type": "REGISTER", "code": 200}
+bob-aa3151c6@b.test {"type": "LOGIN", "code": 200}
+alice-aa3151c6@a.test {"type": "SEND", "code": 200, "msg_id": "03853307-36d0-462a-b015-5e9bb123f368"}
+bob-aa3151c6@b.test {"type": "LIST", "code": 200, "messages": [{"msg_id": "03853307-36d0-462a-b015-5e9bb123f368", "from": "alice-aa3151c6@a.test", "to": "bob-aa3151c6@b.test", "subject": "Text test: alice-aa3151c6@a.test -> bob-aa3151c6@b.test", "read": false}]}
+bob-aa3151c6@b.test {"type": "FETCH", "code": 200, "mail": {"msg_id": "03853307-36d0-462a-b015-5e9bb123f368", "from": "alice-aa3151c6@a.test", "to": "bob-aa3151c6@b.test", "subject": "Text test: alice-aa3151c6@a.test -> bob-aa3151c6@b.test", "body": "Hello from MiniMail! سلام از مینی‌میل", "attachments": [], "read": true}}
+bob-aa3151c6@b.test {"type": "DELETE", "code": 200}
+PASS alice-aa3151c6@a.test -> bob-aa3151c6@b.test
+bob-aa3151c6@b.test {"type": "SEND", "code": 200, "msg_id": "95ad4404-919c-456a-a0d8-2a1e6a775c2d"}
+alice-aa3151c6@a.test {"type": "LIST", "code": 200, "messages": [{"msg_id": "95ad4404-919c-456a-a0d8-2a1e6a775c2d", "from": "bob-aa3151c6@b.test", "to": "alice-aa3151c6@a.test", "subject": "Text test: bob-aa3151c6@b.test -> alice-aa3151c6@a.test", "read": false}]}
+alice-aa3151c6@a.test {"type": "FETCH", "code": 200, "mail": {"msg_id": "95ad4404-919c-456a-a0d8-2a1e6a775c2d", "from": "bob-aa3151c6@b.test", "to": "alice-aa3151c6@a.test", "subject": "Text test: bob-aa3151c6@b.test -> alice-aa3151c6@a.test", "body": "Hello from MiniMail! سلام از مینی‌میل", "attachments": [], "read": true}}
+alice-aa3151c6@a.test {"type": "DELETE", "code": 200}
+PASS bob-aa3151c6@b.test -> alice-aa3151c6@a.test
+alice-aa3151c6@a.test {"type": "QUIT", "code": 200}
+bob-aa3151c6@b.test {"type": "QUIT", "code": 200}
+All requested text-only inter-domain paths passed.
