@@ -1,0 +1,70 @@
+services:
+  nameserver:
+    build:
+      context: .
+      dockerfile: nameserver/Dockerfile
+    environment:
+      ZONE_FILE: /app/zones.txt
+    volumes:
+      - ./zones.txt:/app/zones.txt:ro
+    ports:
+      - "127.0.0.1:5353:53/udp"
+    networks:
+      mail:
+        ipv4_address: 10.0.0.5
+  mail-a:
+    build: ./mailserver
+    environment:
+      DOMAIN: a.test
+      NAME_SERVER: 10.0.0.5
+      DATA_DIR: /data
+    depends_on:
+      - nameserver
+    cap_add: [NET_ADMIN]
+    ports:
+      - "127.0.0.1:2525:2525"
+    volumes:
+      - mail-a-data:/data
+    networks:
+      mail:
+        ipv4_address: 10.0.0.2
+  mail-b:
+    build: ./mailserver
+    environment:
+      DOMAIN: b.test
+      NAME_SERVER: 10.0.0.5
+      DATA_DIR: /data
+    depends_on:
+      - nameserver
+    cap_add: [NET_ADMIN]
+    ports:
+      - "127.0.0.1:2526:2525"
+    volumes:
+      - mail-b-data:/data
+    networks:
+      mail:
+        ipv4_address: 10.0.0.3
+  reference:
+    image: minimail-reference:1.0
+    environment:
+      DOMAIN: c.test
+      NAME_SERVER: 10.0.0.5
+      ACCOUNTS: "carol:carol-pass,dave:dave-pass"
+    depends_on:
+      - nameserver
+    ports:
+      - "127.0.0.1:2527:2525"
+    networks:
+      mail:
+        ipv4_address: 10.0.0.4
+
+networks:
+  mail:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.0.0/24
+
+volumes:
+  mail-a-data:
+  mail-b-data:

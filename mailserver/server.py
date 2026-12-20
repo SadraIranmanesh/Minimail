@@ -3,6 +3,8 @@ import socketserver
 import sqlite3
 import uuid
 
+from .dns_wire import normalize_name
+from .relay import forward
 from .protocol import InvalidLength, InvalidMessage, encode_message, recv_message, send_message
 
 LOG = logging.getLogger("minimail")
@@ -39,12 +41,13 @@ def mailbox_address(address):
         raise ValueError("to must be a complete email address")
     if any(char.isspace() for char in domain):
         raise ValueError("to must be a complete email address")
-    return user, domain.lower()
+    return user, normalize_name(domain)
 
 
 class MailSession(socketserver.BaseRequestHandler):
     def handle(self):
         self.user = None
+        self.peer_domain = None
         self.request.settimeout(10)
         LOG.info("connect peer=%s", self.client_address)
         try:
@@ -89,27 +92,42 @@ class MailSession(socketserver.BaseRequestHandler):
             return reply("ERROR", 400, message="Unknown command")
         if command == "QUIT":
             return reply(command, 200)
-        if command in {"HELLO", "RELAY"}:
-            return reply(command, 403, message="Server-to-server commands are in part 2")
-        if self.user is None and command in INBOX_COMMANDS:
-            return reply(command, 403, message="Log in first")
-        if self.user is not None and command in ACCOUNT_COMMANDS:
-            return reply(command, 403, message="Already logged in")
-
-        try:
-            if command in ACCOUNT_COMMANDS:
-                return self.account_command(command, request)
-            return self.inbox_command(command, request)
-        except UnicodeError:
-            return reply(command, 400, message="Invalid Unicode in request")
-        except ValueError as error:
-            return reply(command, 400, message=str(error))
-        except sqlite3.Error:
-            LOG.exception("Storage failure for %s", command)
-            error_reply = reply(command, 451, message="Storage error")
-            if command == "SEND":
-                error_reply["msg_id"] = request["msg_id"]
-            return error_reply
+        # A connection has exactly one role: unauthenticated, user, or peer.
+        if self.peer_domain is not None:
+            allowed = {"RELAY"}
+        elif self.user is not None:
+            allowed = INBOX_COMMANDS
+        else:
+            allowed = ACCOUNT_COMMANDS | {"HELLO"}
+        if command not in allowed:
+            response = reply(command, 403, message="Command not allowed in current session")
+        else:
+            try:
+                if command == "HELLO":
+                    self.peer_domain = normalize_name(string_field(request, "domain"))
+                    return reply(command, 200)
+                if command == "RELAY":
+                    response = self.relay_mail(request, message_id(request))
+                elif command in ACCOUNT_COMMANDS:
+                    return self.account_command(command, request)
+                else:
+                    response = self.inbox_command(command, request)
+            except UnicodeError:
+                response = reply(command, 400, message="Invalid Unicode in request")
+            except ValueError as error:
+                response = reply(command, 400, message=str(error))
+            except sqlite3.Error:
+                LOG.exception("Storage failure for %s", command)
+                response = reply(command, 451, message="Storage error")
+        if command in {"SEND", "RELAY"} and isinstance(request.get("msg_id"), str):
+            # Echo the caller's UUID spelling (including on failure).
+            try:
+                request["msg_id"].encode("utf-8")
+            except UnicodeError:
+                pass  # An invalid UTF-8 identifier cannot be echoed safely.
+            else:
+                response.setdefault("msg_id", request["msg_id"])
+        return response
 
     def account_command(self, command, request):
         user = string_field(request, "user")
@@ -141,38 +159,60 @@ class MailSession(socketserver.BaseRequestHandler):
             return reply(command, 200)
         return reply(command, 404, message="Email not found in your inbox")
 
-    def send_mail(self, request, msg_id):
+    def text_mail(self, request, msg_id, sender):
+        """Parse the shared SEND/RELAY payload; member 3 can extend attachments."""
         address = string_field(request, "to")
         recipient, domain = mailbox_address(address)
         subject = string_field(request, "subject")
         body = string_field(request, "body")
         if request.get("attachments") != []:
-            raise ValueError("attachments must be an empty array in part 1")
-
-        original_id = request["msg_id"]
-        if domain != self.server.domain:
-            return reply("SEND", 550, msg_id=original_id, message="Domain not served")
-
+            raise ValueError("attachments must be an empty array in part 2")
         mail = {
             "msg_id": msg_id,
-            "from": f"{self.user}@{self.server.domain}",
+            "from": sender,
             "to": address,
             "subject": subject,
             "body": body,
             "attachments": [],
         }
+        # A stored message must fit into its FETCH response as well.
         try:
-            # A stored message must fit into its FETCH response as well.
             encode_message(reply("FETCH", 200, mail={**mail, "read": True}))
-        except InvalidLength:
-            return reply("SEND", 400, msg_id=original_id, message="Email too large to fetch")
+        except InvalidLength as error:
+            raise ValueError("Email too large to fetch") from error
+        return recipient, domain, mail
 
+    def send_mail(self, request, msg_id):
+        sender = f"{self.user}@{self.server.domain}"
+        recipient, domain, mail = self.text_mail(request, msg_id, sender)
+        if domain == self.server.domain:
+            return self.deliver_local("SEND", recipient, mail)
+        code, reason = forward(self.server.resolver, self.server.relay_port,
+                               self.server.domain, domain, mail)
+        LOG.info("remote delivery msg_id=%s target=%s code=%s reason=%s",
+                 msg_id, domain, code, reason)
+        return reply("SEND", code, **({"message": reason} if reason else {}))
+
+    def relay_mail(self, request, msg_id):
+        sender = string_field(request, "from")
+        _, source_domain = mailbox_address(sender)
+        if source_domain != self.peer_domain:
+            return reply("RELAY", 403, message="Sender domain does not match HELLO")
+        recipient, domain, mail = self.text_mail(request, msg_id, sender)
+        if domain != self.server.domain:
+            return reply("RELAY", 550, message="Recipient domain not served here")
+        return self.deliver_local("RELAY", recipient, mail)
+
+    def deliver_local(self, command, recipient, mail):
+        # Both delivery paths share the existing transactional duplicate check.
         result = self.server.store.deliver(recipient, mail)
+        LOG.info("local delivery type=%s msg_id=%s recipient=%s result=%s",
+                 command, mail["msg_id"], recipient, result)
         if result == "missing_recipient":
-            return reply("SEND", 550, msg_id=original_id, message="Recipient not found")
+            return reply(command, 550, message="Recipient not found")
         if result == "conflict":
-            return reply("SEND", 409, msg_id=original_id, message="msg_id already used")
-        return reply("SEND", 200, msg_id=original_id)
+            return reply(command, 409, message="msg_id already used")
+        return reply(command, 250 if command == "RELAY" else 200)
 
 
 class MailServer(socketserver.ThreadingTCPServer):
@@ -180,7 +220,9 @@ class MailServer(socketserver.ThreadingTCPServer):
     daemon_threads = True
     request_queue_size = 16
 
-    def __init__(self, address, domain, store):
-        self.domain = domain.lower()
+    def __init__(self, address, domain, store, resolver=None, relay_port=2525):
+        self.domain = normalize_name(domain)
         self.store = store
+        self.resolver = resolver
+        self.relay_port = relay_port
         super().__init__(address, MailSession)
