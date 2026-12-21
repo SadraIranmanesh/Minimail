@@ -1,0 +1,27 @@
+test_bidirectional_delivery_cache_and_ttl (tests.test_part2.PartTwoTests.test_bidirectional_delivery_cache_and_ttl) ... a -> b SEND: {'type': 'SEND', 'code': 200, 'msg_id': 'b76ab651-25f8-43c9-87b4-0dff8dfebcb2'} and b -> a SEND: 200
+b inbox: [{'msg_id': 'b76ab651-25f8-43c9-87b4-0dff8dfebcb2', 'from': 'alice@a.test', 'to': 'bob@b.test', 'subject': 'سلام', 'read': False}] FETCH: {'msg_id': 'b76ab651-25f8-43c9-87b4-0dff8dfebcb2', 'from': 'alice@a.test', 'to': 'bob@b.test', 'subject': 'سلام', 'body': 'متن آزمایشی بین دامنه\u200cها', 'attachments': [], 'read': True}
+MX/A queries: initial (1, 1) cache hit (1, 1); after TTL (2, 2)
+ok
+test_dns_and_recipient_permanent_failures (tests.test_part2.PartTwoTests.test_dns_and_recipient_permanent_failures) ... x@absent-domain.test {'type': 'SEND', 'code': 550, 'message': 'DNS NXDOMAIN: absent-domain.test', 'msg_id': 'd26a5ffb-918e-4f06-9599-a0a5328e50ec'}
+x@only-a.test {'type': 'SEND', 'code': 550, 'message': 'DNS MX record not found for only-a.test', 'msg_id': 'cfa007ca-65a1-4dea-ae06-ba4b32a6605b'}
+x@missing-a.test {'type': 'SEND', 'code': 550, 'message': 'DNS NXDOMAIN: absent.test', 'msg_id': '87f34d46-0c8e-4d9a-b4a7-2af87adef768'}
+x@missing-type.test {'type': 'SEND', 'code': 550, 'message': 'DNS A record not found for only-mx.test', 'msg_id': '30bd8d9c-ecbf-47c0-9373-8ce2da32ef30'}
+missing@b.test {'type': 'SEND', 'code': 550, 'message': 'Recipient not found', 'msg_id': 'c92cf26d-2d86-4460-ac15-f5d8e6dae0ee'}
+ok
+test_dns_timeout_and_four_attempts (tests.test_part2.PartTwoTests.test_dns_timeout_and_four_attempts) ... Silent DNS: {'type': 'SEND', 'code': 451, 'message': 'DNS MX lookup failed for b.test: timed out', 'msg_id': '325e1dcc-8af6-4ba5-88f8-6c57d3766ca2'} queries: 4 seconds: 4.01
+ok
+test_down_destination_manual_retry_and_no_duplicates_after_restart (tests.test_part2.PartTwoTests.test_down_destination_manual_retry_and_no_duplicates_after_restart) ... Destination down: {'type': 'SEND', 'code': 451, 'message': 'Destination connect failed: [Errno 111] Connection refused', 'msg_id': '417b6980-75a5-49dc-930d-4c94bf7e5ce5'} ; no queued mail; manual retry 200, identical retry 200, changed 409; deleted mail stayed deleted across restart
+ok
+test_lost_relay_response_not_retried (tests.test_part2.PartTwoTests.test_lost_relay_response_not_retried) ... DropRelayHandler {'type': 'SEND', 'code': 451, 'message': 'Destination RELAY failed: Connection closed', 'msg_id': '6c2f0a57-c28c-43ec-9f80-bc09c83f0e7f'} RELAY frames: 1 seconds: 0.0
+ok
+test_real_reference_style_dns_packets_and_bad_query (tests.test_part2.PartTwoTests.test_real_reference_style_dns_packets_and_bad_query) ... Binary DNS/EDNS query, FORMERR, compressed MX response parsed
+ok
+test_relay_state_validation_and_direct_duplicate (tests.test_part2.PartTwoTests.test_relay_state_validation_and_direct_duplicate) ... Direct RELAY: {'type': 'RELAY', 'code': 250, 'msg_id': '0d55b9ed-e773-411a-a6df-18aa6c8bd77d'} {'type': 'RELAY', 'code': 250, 'msg_id': '0d55b9ed-e773-411a-a6df-18aa6c8bd77d'} {'type': 'RELAY', 'code': 409, 'message': 'msg_id already used', 'msg_id': '0d55b9ed-e773-411a-a6df-18aa6c8bd77d'} ; state violations and spoofed domain rejected
+ok
+test_relay_timeout_not_retried (tests.test_part2.PartTwoTests.test_relay_timeout_not_retried) ... SilentRelayHandler {'type': 'SEND', 'code': 451, 'message': 'Destination RELAY failed: timed out', 'msg_id': 'bc6270ff-c353-4d4c-834e-8a40598a8411'} RELAY frames: 1 seconds: 10.02
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 18.971s
+
+OK

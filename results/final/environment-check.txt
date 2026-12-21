@@ -1,0 +1,7 @@
+Environment validation for Docker-only evidence
+Python 3.12.16
+Docker executable: NOT AVAILABLE
+Raw AF_PACKET capture unavailable: [Errno 1] Operation not permitted
+Network administration read-only check:
+Cannot open netlink socket: Operation not permitted
+Cannot open rtnetlink

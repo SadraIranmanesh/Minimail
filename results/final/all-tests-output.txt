@@ -1,0 +1,100 @@
+test_account_commands_and_connection_state (test_part1.PartOneTests.test_account_commands_and_connection_state) ... ok
+test_accounts_inbox_and_deletion_persist_after_restart (test_part1.PartOneTests.test_accounts_inbox_and_deletion_persist_after_restart) ... ok
+test_concurrent_retries_store_one_mail (test_part1.PartOneTests.test_concurrent_retries_store_one_mail) ... ok
+test_five_clients_while_another_client_is_slow (test_part1.PartOneTests.test_five_clients_while_another_client_is_slow) ... ok
+test_fragmented_and_concatenated_tcp_frames (test_part1.PartOneTests.test_fragmented_and_concatenated_tcp_frames) ... ok
+test_invalid_json_and_length_are_handled (test_part1.PartOneTests.test_invalid_json_and_length_are_handled) ... ok
+test_invalid_send_and_unknown_destination (test_part1.PartOneTests.test_invalid_send_and_unknown_destination) ... ok
+test_mail_too_large_to_fetch_is_not_stored (test_part1.PartOneTests.test_mail_too_large_to_fetch_is_not_stored) ... ok
+test_maximum_frame_size (test_part1.PartOneTests.test_maximum_frame_size) ... ok
+test_partial_frame_timeout_closes_only_its_connection (test_part1.PartOneTests.test_partial_frame_timeout_closes_only_its_connection) ... ok
+test_passwords_use_distinct_salts (test_part1.PartOneTests.test_passwords_use_distinct_salts) ... ok
+test_send_list_fetch_delete_and_mailbox_privacy (test_part1.PartOneTests.test_send_list_fetch_delete_and_mailbox_privacy) ... ok
+test_bidirectional_delivery_cache_and_ttl (test_part2.PartTwoTests.test_bidirectional_delivery_cache_and_ttl) ... REGISTER 200/400/409; LOGIN 200/400/401/403; QUIT 200 + EOF
+Restart: accounts, inbox and read state persisted; deleted mail stayed deleted
+Concurrent replays: [200, 200, 409]; inbox entries: 1
+5 concurrent LIST responses: [200, 200, 200, 200, 200]; a sixth socket held a partial header
+Split header and payload: REGISTER 200; joined frames: LOGIN 200 then LIST 200
+Partial frame timed out; independent connections still worked
+SEND {'type': 'SEND', 'code': 200, 'msg_id': '28a589a3-204b-40b8-8849-ce380f8299d1'}
+FETCH {'msg_id': '28a589a3-204b-40b8-8849-ce380f8299d1', 'from': 'alice@a.test', 'to': 'bob@a.test', 'subject': 'سلام', 'body': 'این یک پیام آزمایشی است.', 'attachments': [], 'read': True}
+UTF-8 message: SEND 200, LIST unread, FETCH read, DELETE 200, then FETCH 404
+a -> b SEND: {'type': 'SEND', 'code': 200, 'msg_id': '89fd5226-970e-49b3-82d6-277bef9f1c75'} and b -> a SEND: 200
+b inbox: [{'msg_id': '89fd5226-970e-49b3-82d6-277bef9f1c75', 'from': 'alice@a.test', 'to': 'bob@b.test', 'subject': 'سلام', 'read': False}] FETCH: {'msg_id': '89fd5226-970e-49b3-82d6-277bef9f1c75', 'from': 'alice@a.test', 'to': 'bob@b.test', 'subject': 'سلام', 'body': 'متن آزمایشی بین دامنه\u200cها', 'attachments': [], 'read': True}
+MX/A queries: initial (1, 1) cache hit (1, 1); after TTL (2, 2)
+ok
+test_dns_and_recipient_permanent_failures (test_part2.PartTwoTests.test_dns_and_recipient_permanent_failures) ... x@absent-domain.test {'type': 'SEND', 'code': 550, 'message': 'DNS NXDOMAIN: absent-domain.test', 'msg_id': '6fc609fa-bc53-4d0c-823d-58719cc71a36'}
+x@only-a.test {'type': 'SEND', 'code': 550, 'message': 'DNS MX record not found for only-a.test', 'msg_id': 'a8ac20a5-e703-4171-9cff-616909c462f6'}
+x@missing-a.test {'type': 'SEND', 'code': 550, 'message': 'DNS NXDOMAIN: absent.test', 'msg_id': '4493f734-8237-44d0-883d-9893553c7b1a'}
+x@missing-type.test {'type': 'SEND', 'code': 550, 'message': 'DNS A record not found for only-mx.test', 'msg_id': '6b89d55d-97d1-4210-a96a-45f5e4510f3c'}
+missing@b.test {'type': 'SEND', 'code': 550, 'message': 'Recipient not found', 'msg_id': '926a86be-14e0-455a-b907-8b844359e88c'}
+ok
+test_dns_timeout_and_four_attempts (test_part2.PartTwoTests.test_dns_timeout_and_four_attempts) ... Silent DNS: {'type': 'SEND', 'code': 451, 'message': 'DNS MX lookup failed for b.test: timed out', 'msg_id': '9b6f3f60-c3d4-4bb4-b714-dc77c851c52f'} queries: 4 seconds: 4.02
+ok
+test_down_destination_manual_retry_and_no_duplicates_after_restart (test_part2.PartTwoTests.test_down_destination_manual_retry_and_no_duplicates_after_restart) ... Destination down: {'type': 'SEND', 'code': 451, 'message': 'Destination connect failed: [Errno 111] Connection refused', 'msg_id': 'ab3fc543-c616-4dc7-92c4-7b218c2846c4'} ; no queued mail; manual retry 200, identical retry 200, changed 409; deleted mail stayed deleted across restart
+ok
+test_lost_relay_response_not_retried (test_part2.PartTwoTests.test_lost_relay_response_not_retried) ... DropRelayHandler {'type': 'SEND', 'code': 451, 'message': 'Destination RELAY failed: Connection closed', 'msg_id': 'a017e464-a8a1-427a-b2ca-93ae776a598d'} RELAY frames: 1 seconds: 0.0
+ok
+test_real_reference_style_dns_packets_and_bad_query (test_part2.PartTwoTests.test_real_reference_style_dns_packets_and_bad_query) ... Binary DNS/EDNS query, FORMERR, compressed MX response parsed
+ok
+test_relay_state_validation_and_direct_duplicate (test_part2.PartTwoTests.test_relay_state_validation_and_direct_duplicate) ... Direct RELAY: {'type': 'RELAY', 'code': 250, 'msg_id': '7a41b566-027a-490d-bb6c-c617b166c1ed'} {'type': 'RELAY', 'code': 250, 'msg_id': '7a41b566-027a-490d-bb6c-c617b166c1ed'} {'type': 'RELAY', 'code': 409, 'message': 'msg_id already used', 'msg_id': '7a41b566-027a-490d-bb6c-c617b166c1ed'} ; state violations and spoofed domain rejected
+ok
+test_relay_timeout_not_retried (test_part2.PartTwoTests.test_relay_timeout_not_retried) ... SilentRelayHandler {'type': 'SEND', 'code': 451, 'message': 'Destination RELAY failed: timed out', 'msg_id': '4075e313-eadc-4d02-b46f-d9da75155564'} RELAY frames: 1 seconds: 10.02
+ok
+test_cli_end_to_end (test_part3.PartThreeTests.test_cli_end_to_end) ... {
+  "type": "LOGIN",
+  "code": 200
+}
+
+msg_id: 3c7766b7-1eb2-43ef-85f7-c861e8769cb4
+{
+  "type": "SEND",
+  "code": 200,
+  "msg_id": "3c7766b7-1eb2-43ef-85f7-c861e8769cb4"
+}
+
+{
+  "type": "FETCH",
+  "code": 200,
+  "mail": {
+    "msg_id": "3c7766b7-1eb2-43ef-85f7-c861e8769cb4",
+    "from": "alice@a.test",
+    "to": "bob@b.test",
+    "subject": "CLI",
+    "body": "",
+    "attachments": [
+      {
+        "name": "cli.bin",
+        "sha256": "2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2",
+        "size": 5
+      }
+    ],
+    "read": true
+  }
+}
+Verified attachment: /tmp/tmpcxmsufh7/cli-download/3c7766b7-1eb2-43ef-85f7-c861e8769cb4-4bf8b964/1/cli.bin
+
+ok
+test_client_bad_download_drains_and_publishes_nothing (test_part3.PartThreeTests.test_client_bad_download_drains_and_publishes_nothing) ... Bad download: nothing published; connection synchronized
+ok
+test_disconnect_during_send_and_relay_cleans_staging (test_part3.PartThreeTests.test_disconnect_during_send_and_relay_cleans_staging) ... SEND and RELAY early disconnect: no incomplete email, no temporary files
+ok
+test_email_invisible_until_complete_and_failed_download_preserves_copy (test_part3.PartThreeTests.test_email_invisible_until_complete_and_failed_download_preserves_copy) ... Inbox invisible before final byte; retry FETCH verified original file
+ok
+test_interserver_disconnect_returns_451_no_retry (test_part3.PartThreeTests.test_interserver_disconnect_returns_451_no_retry) ... Peer cut connection during raw bytes: {'type': 'SEND', 'code': 451, 'message': 'Destination RELAY attachment transfer failed: [Errno 32] Broken pipe', 'msg_id': '59532b76-fa54-42de-b982-3057648b8f3f'} one RELAY only
+ok
+test_invalid_metadata_and_missing_recipient_no_202 (test_part3.PartThreeTests.test_invalid_metadata_and_missing_recipient_no_202) ... ok
+test_local_attachment (test_part3.PartThreeTests.test_local_attachment) ... ok
+test_one_mib_and_multiple_files_persistence_duplicate (test_part3.PartThreeTests.test_one_mib_and_multiple_files_persistence_duplicate) ... 1 MiB, empty file, repeated basename, SHA-256, restart, duplicate and delete: PASS [{'name': 'binary.bin', 'size': 1048576, 'sha256': 'a62c47c97bbd0e43af4a0ce21451ce1a9ae7f6f94daac2148f8b5f79776a2dfb'}, {'name': 'empty.txt', 'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, {'name': 'binary.bin', 'size': 3, 'sha256': '712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50'}]
+ok
+test_partial_download_cleanup (test_part3.PartThreeTests.test_partial_download_cleanup) ... Partial FETCH: no published file; connection closed
+ok
+test_partial_timeout_connection_closed_and_no_mail (test_part3.PartThreeTests.test_partial_timeout_connection_closed_and_no_mail) ... Partial file: EOF after 10.01s; no mail; staging clean
+ok
+test_wrong_hash_drains_all_and_same_socket_list (test_part3.PartThreeTests.test_wrong_hash_drains_all_and_same_socket_list) ... Wrong SHA-256: 451; LIST on SAME TCP: 200; no stored mail
+ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 49.656s
+
+OK

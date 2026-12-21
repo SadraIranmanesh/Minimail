@@ -2,6 +2,9 @@ import logging
 import socketserver
 import sqlite3
 import uuid
+from pathlib import Path
+
+from .attachments import HashMismatch, receive_files, send_files, validate_attachments
 
 from .dns_wire import normalize_name
 from .relay import forward
@@ -71,6 +74,15 @@ class MailSession(socketserver.BaseRequestHandler):
 
             response = self.dispatch(request)
             self.send_reply(response)
+            if response["type"] == "FETCH" and response["code"] == 200:
+                mail = response["mail"]
+                if mail["attachments"]:
+                    try:
+                        send_files(self.request, mail["attachments"],
+                                   self.server.store.attachment_paths(mail))
+                    except OSError as error:
+                        LOG.warning("FETCH interrupted msg_id=%s reason=%s", mail["msg_id"], error)
+                        raise
             if response["type"] == "QUIT":
                 return
 
@@ -154,26 +166,32 @@ class MailSession(socketserver.BaseRequestHandler):
         if command == "FETCH":
             mail = store.fetch(self.user, msg_id)
             if mail is not None:
+                try:
+                    for path, info in zip(store.attachment_paths(mail), mail["attachments"]):
+                        if path.stat().st_size != info["size"]:
+                            raise OSError("Stored attachment size mismatch")
+                except OSError:
+                    LOG.exception("FETCH storage failure msg_id=%s", msg_id)
+                    return reply(command, 451, message="Stored attachment unavailable")
                 return reply(command, 200, mail=mail)
         elif store.delete(self.user, msg_id):
             return reply(command, 200)
         return reply(command, 404, message="Email not found in your inbox")
 
     def text_mail(self, request, msg_id, sender):
-        """Parse the shared SEND/RELAY payload; member 3 can extend attachments."""
+        """Parse the shared SEND/RELAY payload, including attachment metadata."""
         address = string_field(request, "to")
         recipient, domain = mailbox_address(address)
         subject = string_field(request, "subject")
         body = string_field(request, "body")
-        if request.get("attachments") != []:
-            raise ValueError("attachments must be an empty array in part 2")
+        metadata = validate_attachments(request.get("attachments"))
         mail = {
             "msg_id": msg_id,
             "from": sender,
             "to": address,
             "subject": subject,
             "body": body,
-            "attachments": [],
+            "attachments": metadata,
         }
         # A stored message must fit into its FETCH response as well.
         try:
@@ -185,13 +203,7 @@ class MailSession(socketserver.BaseRequestHandler):
     def send_mail(self, request, msg_id):
         sender = f"{self.user}@{self.server.domain}"
         recipient, domain, mail = self.text_mail(request, msg_id, sender)
-        if domain == self.server.domain:
-            return self.deliver_local("SEND", recipient, mail)
-        code, reason = forward(self.server.resolver, self.server.relay_port,
-                               self.server.domain, domain, mail)
-        LOG.info("remote delivery msg_id=%s target=%s code=%s reason=%s",
-                 msg_id, domain, code, reason)
-        return reply("SEND", code, **({"message": reason} if reason else {}))
+        return self.accept_mail("SEND", request, recipient, domain, mail)
 
     def relay_mail(self, request, msg_id):
         sender = string_field(request, "from")
@@ -201,11 +213,51 @@ class MailSession(socketserver.BaseRequestHandler):
         recipient, domain, mail = self.text_mail(request, msg_id, sender)
         if domain != self.server.domain:
             return reply("RELAY", 550, message="Recipient domain not served here")
-        return self.deliver_local("RELAY", recipient, mail)
+        return self.accept_mail("RELAY", request, recipient, domain, mail)
 
-    def deliver_local(self, command, recipient, mail):
-        # Both delivery paths share the existing transactional duplicate check.
-        result = self.server.store.deliver(recipient, mail)
+    def accept_mail(self, command, request, recipient, domain, mail):
+        local = domain == self.server.domain
+        store = self.server.store
+        # A local invalid recipient is rejected BEFORE a 202 file handshake.
+        if local and not store.has_user(recipient):
+            return reply(command, 550, message="Recipient not found")
+        if not mail["attachments"]:
+            return self.finish_mail(command, recipient, domain, mail)
+        # Each transaction has its own private staging folder. Hash failures
+        # preserve the stream; partial/timeout failures close it without reply.
+        # If allocation fails before 202, the final 451 is safe.
+        try:
+            stage = store.stage()
+        except OSError as error:
+            LOG.warning("attachment staging failed msg_id=%s reason=%s", mail["msg_id"], error)
+            return reply(command, 451, message="Attachment staging failed")
+        with stage as directory:
+            self.send_reply(reply(command, 202, msg_id=request["msg_id"]))
+            try:
+                paths = receive_files(self.request, mail["attachments"], directory)
+            except HashMismatch as error:
+                LOG.warning("attachment hash failure msg_id=%s reason=%s", mail["msg_id"], error)
+                return reply(command, 451, message=str(error))
+            except OSError as error:
+                LOG.warning("attachment receive interrupted msg_id=%s reason=%s", mail["msg_id"], error)
+                raise  # after early EOF/timeout, remaining bytes are ambiguous
+            try:
+                return self.finish_mail(command, recipient, domain, mail, Path(directory), paths)
+            except OSError as error:
+                LOG.warning("attachment storage failed msg_id=%s reason=%s", mail["msg_id"], error)
+                return reply(command, 451, message="Attachment storage failed")
+
+    def finish_mail(self, command, recipient, domain, mail, stage=None, paths=()):
+        if domain == self.server.domain:
+            return self.deliver_local(command, recipient, mail, stage)
+        code, reason = forward(self.server.resolver, self.server.relay_port,
+                               self.server.domain, domain, mail, paths)
+        LOG.info("remote delivery msg_id=%s target=%s code=%s reason=%s",
+                 mail["msg_id"], domain, code, reason)
+        return reply(command, code, **({"message": reason} if reason else {}))
+
+    def deliver_local(self, command, recipient, mail, stage=None):
+        result = self.server.store.deliver(recipient, mail, stage)
         LOG.info("local delivery type=%s msg_id=%s recipient=%s result=%s",
                  command, mail["msg_id"], recipient, result)
         if result == "missing_recipient":

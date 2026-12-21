@@ -97,7 +97,8 @@ def wait_port(address):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path, help="path to minimail-reference-1.0.tar.gz")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "results/part2")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "results/final")
+    parser.add_argument("--csv", type=Path, default=ROOT / "results/results.csv")
     args = parser.parse_args()
     if sys.version_info[:2] != (3, 12):
         parser.error("Use Python 3.12 to match the supplied reference image bytecode")
@@ -156,6 +157,17 @@ def main():
                                  "--a-host", "127.0.0.2", "--b-host", "127.0.0.3",
                                  "--b-port", "2525", "--c-host", "127.0.0.1",
                                  "--c-port", "2527", "--reference"],
+                                cwd=ROOT, stdout=out, stderr=subprocess.STDOUT, check=True,
+                            )
+                            subprocess.run(
+                                [sys.executable, "-m", "tests.demo_full",
+                                 "--a-host", "127.0.0.2", "--b-host", "127.0.0.3",
+                                 "--b-port", "2525", "--c-host", "127.0.0.1",
+                                 "--c-port", "2527", "--reference",
+                                 "--condition", "local_loopback_no_netem",
+                                 "--run-id", "local-reference",
+                                 "--verify-duplicates",
+                                 "--csv", str(args.csv.resolve())],
                                 cwd=ROOT, stdout=out, stderr=subprocess.STDOUT, check=True,
                             )
                     finally:

@@ -1,0 +1,207 @@
+
+--- tests.test_part1.PartOneTests.test_account_commands_and_connection_state ---
+2026-12-18 20:14:21,233 INFO domain=a.test listening on 127.0.0.1:42715
+2026-12-18 20:14:21,249 INFO connect peer=('127.0.0.1', 39206)
+2026-12-18 20:14:21,250 INFO peer=('127.0.0.1', 39206) user=None command=LIST code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:21,250 INFO peer=('127.0.0.1', 39206) user=None command=REGISTER code=400 msg_id=- reason=password must be a string
+2026-12-18 20:14:21,250 INFO peer=('127.0.0.1', 39206) user=None command=REGISTER code=400 msg_id=- reason=Expected a username without @ and a nonempty password
+2026-12-18 20:14:21,250 INFO peer=('127.0.0.1', 39206) user=None command=REGISTER code=400 msg_id=- reason=Expected a username without @ and a nonempty password
+2026-12-18 20:14:21,250 INFO peer=('127.0.0.1', 39206) user=None command=REGISTER code=400 msg_id=- reason=Expected a username without @ and a nonempty password
+2026-12-18 20:14:21,372 INFO peer=('127.0.0.1', 39206) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:21,373 INFO peer=('127.0.0.1', 39206) user=None command=LIST code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:21,505 INFO peer=('127.0.0.1', 39206) user=None command=REGISTER code=409 msg_id=- reason=Username already exists
+2026-12-18 20:14:21,505 INFO peer=('127.0.0.1', 39206) user=None command=LOGIN code=400 msg_id=- reason=password must be a string
+2026-12-18 20:14:21,505 INFO peer=('127.0.0.1', 39206) user=None command=LOGIN code=401 msg_id=- reason=Invalid credentials
+2026-12-18 20:14:21,632 INFO peer=('127.0.0.1', 39206) user=None command=LOGIN code=401 msg_id=- reason=Invalid credentials
+2026-12-18 20:14:21,756 INFO peer=('127.0.0.1', 39206) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:21,757 INFO peer=('127.0.0.1', 39206) user='alice' command=LOGIN code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:21,757 INFO peer=('127.0.0.1', 39206) user='alice' command=REGISTER code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:21,757 INFO peer=('127.0.0.1', 39206) user='alice' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:14:21,758 INFO connect peer=('127.0.0.1', 39216)
+2026-12-18 20:14:21,758 INFO peer=('127.0.0.1', 39216) user=None command=LIST code=403 msg_id=- reason=Command not allowed in current session
+
+--- tests.test_part1.PartOneTests.test_accounts_inbox_and_deletion_persist_after_restart ---
+2026-12-18 20:14:21,812 INFO domain=a.test listening on 127.0.0.1:35199
+2026-12-18 20:14:21,828 INFO connect peer=('127.0.0.1', 46872)
+2026-12-18 20:14:21,829 INFO connect peer=('127.0.0.1', 46874)
+2026-12-18 20:14:21,933 INFO peer=('127.0.0.1', 46872) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:22,042 INFO peer=('127.0.0.1', 46872) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:22,131 INFO peer=('127.0.0.1', 46874) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:22,230 INFO peer=('127.0.0.1', 46874) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:22,231 INFO local delivery type=SEND msg_id=1f2054ad-77b0-4b31-be3d-1c366e8cb628 recipient=bob result=stored
+2026-12-18 20:14:22,232 INFO peer=('127.0.0.1', 46872) user='alice' command=SEND code=200 msg_id=1f2054ad-77b0-4b31-be3d-1c366e8cb628 reason=-
+2026-12-18 20:14:22,232 INFO local delivery type=SEND msg_id=7225054e-aee0-4c9b-992c-c7301f0c7547 recipient=bob result=stored
+2026-12-18 20:14:22,232 INFO peer=('127.0.0.1', 46872) user='alice' command=SEND code=200 msg_id=7225054e-aee0-4c9b-992c-c7301f0c7547 reason=-
+2026-12-18 20:14:22,233 INFO peer=('127.0.0.1', 46874) user='bob' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:14:22,233 INFO peer=('127.0.0.1', 46874) user='bob' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:14:22,233 INFO disconnect peer=('127.0.0.1', 46874) user='bob' reason=Connection closed
+2026-12-18 20:14:22,233 INFO disconnect peer=('127.0.0.1', 46872) user='alice' reason=Connection closed
+
+--- tests.test_part1.PartOneTests.test_accounts_inbox_and_deletion_persist_after_restart ---
+2026-12-18 20:14:22,288 INFO domain=a.test listening on 127.0.0.1:46561
+2026-12-18 20:14:22,299 INFO connect peer=('127.0.0.1', 36888)
+2026-12-18 20:14:22,300 INFO connect peer=('127.0.0.1', 36894)
+2026-12-18 20:14:22,397 INFO peer=('127.0.0.1', 36888) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:22,499 INFO peer=('127.0.0.1', 36894) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:22,501 INFO local delivery type=SEND msg_id=7225054e-aee0-4c9b-992c-c7301f0c7547 recipient=bob result=duplicate
+2026-12-18 20:14:22,501 INFO peer=('127.0.0.1', 36888) user='alice' command=SEND code=200 msg_id=7225054e-aee0-4c9b-992c-c7301f0c7547 reason=-
+2026-12-18 20:14:22,502 INFO local delivery type=SEND msg_id=7225054e-aee0-4c9b-992c-c7301f0c7547 recipient=bob result=conflict
+2026-12-18 20:14:22,502 INFO peer=('127.0.0.1', 36888) user='alice' command=SEND code=409 msg_id=7225054e-aee0-4c9b-992c-c7301f0c7547 reason=msg_id already used
+2026-12-18 20:14:22,502 INFO peer=('127.0.0.1', 36894) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:22,503 INFO peer=('127.0.0.1', 36894) user='bob' command=FETCH code=404 msg_id=- reason=Email not found in your inbox
+
+--- tests.test_part1.PartOneTests.test_concurrent_retries_store_one_mail ---
+2026-12-18 20:14:22,551 INFO domain=a.test listening on 127.0.0.1:45611
+2026-12-18 20:14:22,566 INFO connect peer=('127.0.0.1', 50598)
+2026-12-18 20:14:22,567 INFO connect peer=('127.0.0.1', 50604)
+2026-12-18 20:14:22,657 INFO peer=('127.0.0.1', 50598) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:22,752 INFO peer=('127.0.0.1', 50598) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:22,855 INFO peer=('127.0.0.1', 50604) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:22,953 INFO peer=('127.0.0.1', 50604) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:22,954 INFO local delivery type=SEND msg_id=fb94a732-4b0c-4229-b559-8de181353987 recipient=bob result=stored
+2026-12-18 20:14:22,954 INFO peer=('127.0.0.1', 50604) user='alice' command=SEND code=200 msg_id=fb94a732-4b0c-4229-b559-8de181353987 reason=-
+2026-12-18 20:14:22,956 INFO connect peer=('127.0.0.1', 50612)
+2026-12-18 20:14:22,956 INFO connect peer=('127.0.0.1', 50618)
+2026-12-18 20:14:22,957 INFO connect peer=('127.0.0.1', 50630)
+2026-12-18 20:14:23,058 INFO peer=('127.0.0.1', 50630) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:23,074 INFO peer=('127.0.0.1', 50612) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:23,075 INFO peer=('127.0.0.1', 50618) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:23,076 INFO local delivery type=SEND msg_id=fb94a732-4b0c-4229-b559-8de181353987 recipient=bob result=duplicate
+2026-12-18 20:14:23,076 INFO peer=('127.0.0.1', 50612) user='alice' command=SEND code=200 msg_id=fb94a732-4b0c-4229-b559-8de181353987 reason=-
+2026-12-18 20:14:23,076 INFO disconnect peer=('127.0.0.1', 50612) user='alice' reason=Connection closed
+2026-12-18 20:14:23,077 INFO local delivery type=SEND msg_id=fb94a732-4b0c-4229-b559-8de181353987 recipient=bob result=conflict
+2026-12-18 20:14:23,077 INFO peer=('127.0.0.1', 50618) user='alice' command=SEND code=409 msg_id=fb94a732-4b0c-4229-b559-8de181353987 reason=msg_id already used
+2026-12-18 20:14:23,077 INFO disconnect peer=('127.0.0.1', 50618) user='alice' reason=Connection closed
+2026-12-18 20:14:23,079 INFO local delivery type=SEND msg_id=fb94a732-4b0c-4229-b559-8de181353987 recipient=bob result=duplicate
+2026-12-18 20:14:23,079 INFO peer=('127.0.0.1', 50630) user='alice' command=SEND code=200 msg_id=fb94a732-4b0c-4229-b559-8de181353987 reason=-
+2026-12-18 20:14:23,079 INFO disconnect peer=('127.0.0.1', 50630) user='alice' reason=Connection closed
+2026-12-18 20:14:23,080 INFO peer=('127.0.0.1', 50598) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:23,080 INFO disconnect peer=('127.0.0.1', 50604) user='alice' reason=Connection closed
+
+--- tests.test_part1.PartOneTests.test_five_clients_while_another_client_is_slow ---
+2026-12-18 20:14:23,156 INFO domain=a.test listening on 127.0.0.1:40195
+2026-12-18 20:14:23,164 INFO connect peer=('127.0.0.1', 59120)
+2026-12-18 20:14:23,165 INFO connect peer=('127.0.0.1', 59124)
+2026-12-18 20:14:23,165 INFO connect peer=('127.0.0.1', 59136)
+2026-12-18 20:14:23,166 INFO connect peer=('127.0.0.1', 59138)
+2026-12-18 20:14:23,166 INFO connect peer=('127.0.0.1', 59168)
+2026-12-18 20:14:23,167 INFO connect peer=('127.0.0.1', 59152)
+2026-12-18 20:14:23,287 INFO peer=('127.0.0.1', 59138) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:23,288 INFO peer=('127.0.0.1', 59124) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:23,288 INFO peer=('127.0.0.1', 59136) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:23,298 INFO peer=('127.0.0.1', 59168) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:23,344 INFO peer=('127.0.0.1', 59152) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:23,404 INFO peer=('127.0.0.1', 59138) user='user3' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:23,405 INFO peer=('127.0.0.1', 59138) user='user3' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:23,405 INFO disconnect peer=('127.0.0.1', 59138) user='user3' reason=Connection closed
+2026-12-18 20:14:23,416 INFO peer=('127.0.0.1', 59168) user='user4' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:23,417 INFO peer=('127.0.0.1', 59168) user='user4' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:23,417 INFO disconnect peer=('127.0.0.1', 59168) user='user4' reason=Connection closed
+2026-12-18 20:14:23,435 INFO peer=('127.0.0.1', 59124) user='user1' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:23,436 INFO peer=('127.0.0.1', 59124) user='user1' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:23,436 INFO disconnect peer=('127.0.0.1', 59124) user='user1' reason=Connection closed
+2026-12-18 20:14:23,453 INFO peer=('127.0.0.1', 59136) user='user2' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:23,454 INFO peer=('127.0.0.1', 59136) user='user2' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:23,454 INFO disconnect peer=('127.0.0.1', 59136) user='user2' reason=Connection closed
+2026-12-18 20:14:23,500 INFO peer=('127.0.0.1', 59152) user='user5' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:23,501 INFO peer=('127.0.0.1', 59152) user='user5' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:23,501 INFO disconnect peer=('127.0.0.1', 59152) user='user5' reason=Connection closed
+2026-12-18 20:14:23,502 INFO disconnect peer=('127.0.0.1', 59120) user=None reason=Connection closed
+2026-12-18 20:14:23,502 INFO connect peer=('127.0.0.1', 59182)
+2026-12-18 20:14:23,502 INFO peer=('127.0.0.1', 59182) user=None command=QUIT code=200 msg_id=- reason=-
+
+--- tests.test_part1.PartOneTests.test_fragmented_and_concatenated_tcp_frames ---
+2026-12-18 20:14:23,555 INFO domain=a.test listening on 127.0.0.1:46835
+2026-12-18 20:14:23,566 INFO connect peer=('127.0.0.1', 44768)
+2026-12-18 20:14:23,877 INFO peer=('127.0.0.1', 44768) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:24,001 INFO peer=('127.0.0.1', 44768) user='ali' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:24,001 INFO peer=('127.0.0.1', 44768) user='ali' command=LIST code=200 msg_id=- reason=-
+
+--- tests.test_part1.PartOneTests.test_invalid_json_and_length_are_handled ---
+2026-12-18 20:14:24,094 INFO domain=a.test listening on 127.0.0.1:34109
+2026-12-18 20:14:24,106 INFO connect peer=('127.0.0.1', 45014)
+2026-12-18 20:14:24,106 INFO peer=('127.0.0.1', 45014) user=None command=ERROR code=400 msg_id=- reason=Expected a JSON object
+2026-12-18 20:14:24,106 INFO peer=('127.0.0.1', 45014) user=None command=ERROR code=400 msg_id=- reason=Invalid JSON
+2026-12-18 20:14:24,107 INFO peer=('127.0.0.1', 45014) user=None command=ERROR code=400 msg_id=- reason=Invalid JSON
+2026-12-18 20:14:24,107 INFO peer=('127.0.0.1', 45014) user=None command=ERROR code=400 msg_id=- reason=Invalid JSON
+2026-12-18 20:14:24,107 INFO peer=('127.0.0.1', 45014) user=None command=ERROR code=400 msg_id=- reason=Unknown command
+2026-12-18 20:14:24,107 INFO peer=('127.0.0.1', 45014) user=None command=ERROR code=400 msg_id=- reason=Unknown command
+2026-12-18 20:14:24,107 INFO peer=('127.0.0.1', 45014) user=None command=ERROR code=400 msg_id=- reason=Unknown command
+2026-12-18 20:14:24,107 INFO peer=('127.0.0.1', 45014) user=None command=LOGIN code=400 msg_id=- reason=password must be a string
+2026-12-18 20:14:24,107 INFO peer=('127.0.0.1', 45014) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:14:24,107 INFO connect peer=('127.0.0.1', 45028)
+2026-12-18 20:14:24,108 INFO peer=('127.0.0.1', 45028) user=None command=ERROR code=400 msg_id=- reason=Invalid message length
+2026-12-18 20:14:24,108 INFO connect peer=('127.0.0.1', 45034)
+2026-12-18 20:14:24,108 INFO peer=('127.0.0.1', 45034) user=None command=ERROR code=400 msg_id=- reason=Invalid message length
+2026-12-18 20:14:24,109 INFO connect peer=('127.0.0.1', 45036)
+
+--- tests.test_part1.PartOneTests.test_invalid_send_and_unknown_destination ---
+2026-12-18 20:14:24,181 INFO domain=a.test listening on 127.0.0.1:37301
+2026-12-18 20:14:24,195 INFO connect peer=('127.0.0.1', 43788)
+2026-12-18 20:14:24,196 INFO peer=('127.0.0.1', 43788) user=None command=SEND code=403 msg_id=34fa0690-d323-4aa4-842e-949cd5d8495b reason=Command not allowed in current session
+2026-12-18 20:14:24,318 INFO peer=('127.0.0.1', 43788) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:24,440 INFO peer=('127.0.0.1', 43788) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:24,440 INFO peer=('127.0.0.1', 43788) user='alice' command=RELAY code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:24,440 INFO peer=('127.0.0.1', 43788) user='alice' command=SEND code=400 msg_id=bad-id reason=msg_id must be a UUID
+2026-12-18 20:14:24,441 INFO peer=('127.0.0.1', 43788) user='alice' command=SEND code=400 msg_id=4e60de97-36f5-41ea-9382-79e80360c85f reason=body must be a string
+2026-12-18 20:14:24,441 INFO peer=('127.0.0.1', 43788) user='alice' command=SEND code=400 msg_id=acd18332-b918-4cc4-8f95-05990419fbd2 reason=to must be a complete email address
+2026-12-18 20:14:24,441 INFO peer=('127.0.0.1', 43788) user='alice' command=SEND code=400 msg_id=9a3bcbfd-54ec-454f-b7fd-03a677a37a06 reason=attachments must be an array
+2026-12-18 20:14:24,441 INFO peer=('127.0.0.1', 43788) user='alice' command=SEND code=400 msg_id=0d5f111c-1b92-4b34-9803-f7c52b609ec4 reason=Attachment size must be a nonnegative integer
+2026-12-18 20:14:24,441 INFO remote delivery msg_id=b47c84f6-5da3-4ce3-aa0a-ddcfdd0bf6e1 target=another.test code=550 reason=Domain not served (name server not configured)
+2026-12-18 20:14:24,441 INFO peer=('127.0.0.1', 43788) user='alice' command=SEND code=550 msg_id=b47c84f6-5da3-4ce3-aa0a-ddcfdd0bf6e1 reason=Domain not served (name server not configured)
+2026-12-18 20:14:24,442 INFO peer=('127.0.0.1', 43788) user='alice' command=SEND code=550 msg_id=3a50c601-12ac-4742-9a18-58d8ab4d825d reason=Recipient not found
+2026-12-18 20:14:24,442 INFO peer=('127.0.0.1', 43788) user='alice' command=FETCH code=400 msg_id=- reason=msg_id must be a UUID
+2026-12-18 20:14:24,442 INFO peer=('127.0.0.1', 43788) user='alice' command=DELETE code=400 msg_id=- reason=msg_id must be a UUID
+2026-12-18 20:14:24,443 INFO local delivery type=SEND msg_id=bd903974-20ab-4603-bddb-40bc37de27f6 recipient=alice result=stored
+2026-12-18 20:14:24,443 INFO peer=('127.0.0.1', 43788) user='alice' command=SEND code=200 msg_id=bd903974-20ab-4603-bddb-40bc37de27f6 reason=-
+2026-12-18 20:14:24,443 INFO disconnect peer=('127.0.0.1', 43788) user='alice' reason=Connection closed
+
+--- tests.test_part1.PartOneTests.test_mail_too_large_to_fetch_is_not_stored ---
+2026-12-18 20:14:24,536 INFO domain=a.test listening on 127.0.0.1:44725
+2026-12-18 20:14:24,552 INFO connect peer=('127.0.0.1', 50482)
+2026-12-18 20:14:24,666 INFO peer=('127.0.0.1', 50482) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:24,777 INFO peer=('127.0.0.1', 50482) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:24,805 INFO peer=('127.0.0.1', 50482) user='alice' command=SEND code=400 msg_id=764890fe-6190-4bf9-9002-9450c75fb541 reason=Email too large to fetch
+
+--- tests.test_part1.PartOneTests.test_maximum_frame_size ---
+2026-12-18 20:14:24,900 INFO domain=a.test listening on 127.0.0.1:41249
+2026-12-18 20:14:24,911 INFO connect peer=('127.0.0.1', 58060)
+2026-12-18 20:14:24,916 INFO peer=('127.0.0.1', 58060) user=None command=QUIT code=200 msg_id=- reason=-
+
+--- tests.test_part1.PartOneTests.test_partial_frame_timeout_closes_only_its_connection ---
+2026-12-18 20:14:24,965 INFO domain=a.test listening on 127.0.0.1:43407
+2026-12-18 20:14:24,980 INFO connect peer=('127.0.0.1', 51618)
+2026-12-18 20:14:24,981 INFO connect peer=('127.0.0.1', 51624)
+2026-12-18 20:14:24,981 INFO peer=('127.0.0.1', 51624) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:14:34,991 INFO timeout peer=('127.0.0.1', 51618) user=None
+2026-12-18 20:14:34,993 INFO connect peer=('127.0.0.1', 35050)
+2026-12-18 20:14:34,993 INFO peer=('127.0.0.1', 35050) user=None command=QUIT code=200 msg_id=- reason=-
+
+--- tests.test_part1.PartOneTests.test_passwords_use_distinct_salts ---
+2026-12-18 20:14:35,045 INFO domain=a.test listening on 127.0.0.1:35965
+2026-12-18 20:14:35,060 INFO connect peer=('127.0.0.1', 33338)
+2026-12-18 20:14:35,158 INFO peer=('127.0.0.1', 33338) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:35,268 INFO peer=('127.0.0.1', 33338) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:35,268 INFO disconnect peer=('127.0.0.1', 33338) user=None reason=Connection closed
+
+--- tests.test_part1.PartOneTests.test_send_list_fetch_delete_and_mailbox_privacy ---
+2026-12-18 20:14:35,326 INFO domain=a.test listening on 127.0.0.1:43481
+2026-12-18 20:14:35,333 INFO connect peer=('127.0.0.1', 37882)
+2026-12-18 20:14:35,333 INFO connect peer=('127.0.0.1', 37886)
+2026-12-18 20:14:35,434 INFO peer=('127.0.0.1', 37882) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:35,524 INFO peer=('127.0.0.1', 37882) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:35,625 INFO peer=('127.0.0.1', 37886) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:35,723 INFO peer=('127.0.0.1', 37886) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:35,727 INFO local delivery type=SEND msg_id=1d8cfbe1-f699-4000-86ff-9dd59505a7d9 recipient=bob result=stored
+2026-12-18 20:14:35,727 INFO peer=('127.0.0.1', 37882) user='alice' command=SEND code=200 msg_id=1d8cfbe1-f699-4000-86ff-9dd59505a7d9 reason=-
+2026-12-18 20:14:35,730 INFO peer=('127.0.0.1', 37882) user='alice' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:35,731 INFO peer=('127.0.0.1', 37886) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:35,731 INFO peer=('127.0.0.1', 37886) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:35,731 INFO peer=('127.0.0.1', 37882) user='alice' command=FETCH code=404 msg_id=- reason=Email not found in your inbox
+2026-12-18 20:14:35,732 INFO peer=('127.0.0.1', 37882) user='alice' command=DELETE code=404 msg_id=- reason=Email not found in your inbox
+2026-12-18 20:14:35,732 INFO peer=('127.0.0.1', 37886) user='bob' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:14:35,733 INFO peer=('127.0.0.1', 37886) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:35,733 INFO peer=('127.0.0.1', 37886) user='bob' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:14:35,734 INFO peer=('127.0.0.1', 37886) user='bob' command=DELETE code=404 msg_id=- reason=Email not found in your inbox
+2026-12-18 20:14:35,734 INFO peer=('127.0.0.1', 37886) user='bob' command=FETCH code=404 msg_id=- reason=Email not found in your inbox
+2026-12-18 20:14:35,735 INFO peer=('127.0.0.1', 37886) user='bob' command=LIST code=200 msg_id=- reason=-

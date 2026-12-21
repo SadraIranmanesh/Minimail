@@ -46,6 +46,7 @@ services:
         ipv4_address: 10.0.0.3
   reference:
     image: minimail-reference:1.0
+    platform: linux/amd64
     environment:
       DOMAIN: c.test
       NAME_SERVER: 10.0.0.5
@@ -54,9 +55,19 @@ services:
       - nameserver
     ports:
       - "127.0.0.1:2527:2525"
+    volumes:
+      - reference-data:/data
     networks:
       mail:
         ipv4_address: 10.0.0.4
+
+  client:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+    networks:
+      - mail
 
 networks:
   mail:
@@ -68,3 +79,4 @@ networks:
 volumes:
   mail-a-data:
   mail-b-data:
+  reference-data:

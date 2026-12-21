@@ -1,18 +1,16 @@
-# Test evidence
+# Actual test evidence
 
-- part1/: original member-1 outputs and logs, unchanged.
-- part2/part1-regression-output.txt and part1-regression-server.log:
-  actual regression test of member 1 on the extended project.
-- part2/test-output.txt and server.log: actual member-2 socket integration tests.
-- part2/demo-output.txt: actual two-domain smoke test (local loopback).
-- results.csv: header only, reserved for the measured attachment experiments of stage 4.
-  No attachment or packet-loss measurements have been fabricated.
-- part2/reference-local-output.txt and reference-local-server.log: actual tests
-  with the unchanged reference program extracted from the official image provided.
-  All six text delivery paths passed; duplicate/conflict/missing-recipient
-  scenarios passed in all four directions to/from c.test. This used real
-  loopback TCP/UDP and a raw TCP port adapter, not Docker.
-- Docker Compose execution remains to be verified on a Docker-enabled machine.
-  See README.md for exact commands. The original course image is supplied
-  separately; it is not redistributed inside this ZIP.
-- PCAP and network report belong to final-stage experiments.
+- part1/: original member 1 evidence (unchanged).
+- part2/: original member 2 evidence (unchanged).
+- final/: actual tests of completed implementation. 12+8+11 tests passed;
+  separate genuine official-reference smoke test for all six text and
+  six 1-MiB attachment routes. The reference app was extracted unchanged,
+  and real loopback TCP/UDP were used. This is not a Docker run.
+- results.csv: real measured successful local transfers and expected failure
+  on inter-server disconnect. Conditions explicitly identify local loopback.
+- network-report.pdf: report based only on measured evidence; required Docker
+  normal/loss comparison and PCAP frame numbers are marked pending.
+- docker/: created by tests.run_docker_experiment on the user's Docker host;
+  actual PCAP, packet frame numbers, qdisc configurations and logs.
+  No dummy PCAP or invented results are included. After running that script
+  the report is regenerated.

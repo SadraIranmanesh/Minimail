@@ -1,0 +1,57 @@
+test_cli_end_to_end (tests.test_part3.PartThreeTests.test_cli_end_to_end) ... {
+  "type": "LOGIN",
+  "code": 200
+}
+
+msg_id: 559946b0-56b7-4379-8cac-720b7c3a89f9
+{
+  "type": "SEND",
+  "code": 200,
+  "msg_id": "559946b0-56b7-4379-8cac-720b7c3a89f9"
+}
+
+{
+  "type": "FETCH",
+  "code": 200,
+  "mail": {
+    "msg_id": "559946b0-56b7-4379-8cac-720b7c3a89f9",
+    "from": "alice@a.test",
+    "to": "bob@b.test",
+    "subject": "CLI",
+    "body": "",
+    "attachments": [
+      {
+        "name": "cli.bin",
+        "sha256": "2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2",
+        "size": 5
+      }
+    ],
+    "read": true
+  }
+}
+Verified attachment: /tmp/tmpz3yfo9bu/cli-download/559946b0-56b7-4379-8cac-720b7c3a89f9-ac1d9dfc/1/cli.bin
+
+ok
+test_client_bad_download_drains_and_publishes_nothing (tests.test_part3.PartThreeTests.test_client_bad_download_drains_and_publishes_nothing) ... Bad download: nothing published; connection synchronized
+ok
+test_disconnect_during_send_and_relay_cleans_staging (tests.test_part3.PartThreeTests.test_disconnect_during_send_and_relay_cleans_staging) ... SEND and RELAY early disconnect: no incomplete email, no temporary files
+ok
+test_email_invisible_until_complete_and_failed_download_preserves_copy (tests.test_part3.PartThreeTests.test_email_invisible_until_complete_and_failed_download_preserves_copy) ... Inbox invisible before final byte; retry FETCH verified original file
+ok
+test_interserver_disconnect_returns_451_no_retry (tests.test_part3.PartThreeTests.test_interserver_disconnect_returns_451_no_retry) ... Peer cut connection during raw bytes: {'type': 'SEND', 'code': 451, 'message': 'Destination RELAY attachment transfer failed: [Errno 32] Broken pipe', 'msg_id': 'c479f3f9-fcac-44d2-830a-65da5d736300'} one RELAY only
+ok
+test_invalid_metadata_and_missing_recipient_no_202 (tests.test_part3.PartThreeTests.test_invalid_metadata_and_missing_recipient_no_202) ... ok
+test_local_attachment (tests.test_part3.PartThreeTests.test_local_attachment) ... ok
+test_one_mib_and_multiple_files_persistence_duplicate (tests.test_part3.PartThreeTests.test_one_mib_and_multiple_files_persistence_duplicate) ... 1 MiB, empty file, repeated basename, SHA-256, restart, duplicate and delete: PASS [{'name': 'binary.bin', 'size': 1048576, 'sha256': '20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125'}, {'name': 'empty.txt', 'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, {'name': 'binary.bin', 'size': 3, 'sha256': '712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50'}]
+ok
+test_partial_download_cleanup (tests.test_part3.PartThreeTests.test_partial_download_cleanup) ... Partial FETCH: no published file; connection closed
+ok
+test_partial_timeout_connection_closed_and_no_mail (tests.test_part3.PartThreeTests.test_partial_timeout_connection_closed_and_no_mail) ... Partial file: EOF after 10.01s; no mail; staging clean
+ok
+test_wrong_hash_drains_all_and_same_socket_list (tests.test_part3.PartThreeTests.test_wrong_hash_drains_all_and_same_socket_list) ... Wrong SHA-256: 451; LIST on SAME TCP: 200; no stored mail
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 16.437s
+
+OK

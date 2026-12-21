@@ -1,0 +1,713 @@
+Official image SHA-256: 38aeffb5afa38dab4f213551cbab721409e2e62f4b3a2a07d37bce79fcd44539
+Unmodified minimail_ref; Python 3.12.16; c.test TCP port 2525 forwarded to reference port 2527 using raw TCP; DNS UDP 5353. Not Docker.
+2026-12-18 20:21:52,891 INFO DNS listening on 127.0.0.1:5353
+2026-12-18 20:21:52,931 INFO domain=b.test listening on 127.0.0.3:2525
+2026-12-18 20:21:52,937 [c.test] INFO created account carol@c.test
+2026-12-18 20:21:52,944 INFO domain=a.test listening on 127.0.0.2:2525
+2026-12-18 20:21:52,952 INFO connect peer=('127.0.0.1', 34706)
+2026-12-18 20:21:52,952 INFO disconnect peer=('127.0.0.1', 34706) user=None reason=Connection closed
+2026-12-18 20:21:52,953 [c.test] INFO created account dave@c.test
+2026-12-18 20:21:52,953 [c.test] INFO reference server for c.test listening on 0.0.0.0:2527 (TCP), name server 127.0.0.1:5353
+2026-12-18 20:21:52,953 INFO connect peer=('127.0.0.1', 41376)
+2026-12-18 20:21:52,954 INFO disconnect peer=('127.0.0.1', 41376) user=None reason=Connection closed
+2026-12-18 20:21:53,004 [c.test] INFO 127.0.0.1:47130 connected
+2026-12-18 20:21:53,005 [c.test] INFO 127.0.0.1:47130 closing: client closed the connection
+2026-12-18 20:21:53,005 [c.test] INFO 127.0.0.1:47130 disconnected
+2026-12-18 20:21:53,057 INFO connect peer=('127.0.0.1', 34718)
+2026-12-18 20:21:53,158 INFO peer=('127.0.0.1', 34718) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:21:53,268 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:53,269 INFO connect peer=('127.0.0.1', 41380)
+2026-12-18 20:21:53,371 INFO peer=('127.0.0.1', 41380) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:21:53,477 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:53,478 [c.test] INFO 127.0.0.1:47132 connected
+2026-12-18 20:21:53,496 [c.test] INFO 127.0.0.1:47132 [carol@c.test] LOGIN -> 200
+2026-12-18 20:21:53,497 INFO cache MISS name=b.test type=MX
+2026-12-18 20:21:53,497 INFO DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:21:53,499 INFO DNS peer=('127.0.0.1', 33540) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:21:53,499 INFO DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=30
+2026-12-18 20:21:53,499 INFO cache MISS name=mail.b.test type=A
+2026-12-18 20:21:53,499 INFO DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:21:53,499 INFO DNS peer=('127.0.0.1', 54241) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:21:53,499 INFO DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=30
+2026-12-18 20:21:53,500 INFO relay msg_id=0100331c-4f9b-464c-a53d-db5654099418 target=b.test ip=127.0.0.3 port=2525
+2026-12-18 20:21:53,503 INFO connect peer=('127.0.0.1', 41394)
+2026-12-18 20:21:53,503 INFO peer=('127.0.0.1', 41394) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:53,505 INFO local delivery type=RELAY msg_id=0100331c-4f9b-464c-a53d-db5654099418 recipient=bob-9fb9c767 result=stored
+2026-12-18 20:21:53,505 INFO peer=('127.0.0.1', 41394) user=None command=RELAY code=250 msg_id=0100331c-4f9b-464c-a53d-db5654099418 reason=-
+2026-12-18 20:21:53,505 INFO relay accepted msg_id=0100331c-4f9b-464c-a53d-db5654099418 code=250
+2026-12-18 20:21:53,505 INFO remote delivery msg_id=0100331c-4f9b-464c-a53d-db5654099418 target=b.test code=200 reason=None
+2026-12-18 20:21:53,505 INFO disconnect peer=('127.0.0.1', 41394) user=None reason=Connection closed
+2026-12-18 20:21:53,505 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=SEND code=200 msg_id=0100331c-4f9b-464c-a53d-db5654099418 reason=-
+2026-12-18 20:21:53,506 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:53,506 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:21:53,507 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:21:53,507 INFO cache MISS name=c.test type=MX
+2026-12-18 20:21:53,507 INFO DNS query name=c.test type=MX attempt=1/4
+2026-12-18 20:21:53,508 INFO DNS peer=('127.0.0.1', 34212) name=c.test type=MX rcode=0 answers=1
+2026-12-18 20:21:53,508 INFO DNS result name=c.test type=MX records=((10, 'mail.c.test'),) ttl=30
+2026-12-18 20:21:53,508 INFO cache MISS name=mail.c.test type=A
+2026-12-18 20:21:53,508 INFO DNS query name=mail.c.test type=A attempt=1/4
+2026-12-18 20:21:53,508 INFO DNS peer=('127.0.0.1', 56585) name=mail.c.test type=A rcode=0 answers=1
+2026-12-18 20:21:53,508 INFO DNS result name=mail.c.test type=A records=('127.0.0.4',) ttl=30
+2026-12-18 20:21:53,508 INFO relay msg_id=d3c23f75-c913-4424-adb9-d1f0a7a17915 target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:53,510 [c.test] INFO 127.0.0.1:47138 connected
+2026-12-18 20:21:53,510 [c.test] INFO 127.0.0.1:47138 [server a.test] HELLO -> 200
+2026-12-18 20:21:53,511 [c.test] INFO 127.0.0.1:47138 [server a.test] RELAY -> 250
+2026-12-18 20:21:53,511 INFO relay accepted msg_id=d3c23f75-c913-4424-adb9-d1f0a7a17915 code=250
+2026-12-18 20:21:53,511 INFO remote delivery msg_id=d3c23f75-c913-4424-adb9-d1f0a7a17915 target=c.test code=200 reason=None
+2026-12-18 20:21:53,511 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=SEND code=200 msg_id=d3c23f75-c913-4424-adb9-d1f0a7a17915 reason=-
+2026-12-18 20:21:53,511 [c.test] INFO 127.0.0.1:47138 closing: client closed the connection
+2026-12-18 20:21:53,511 [c.test] INFO 127.0.0.1:47132 [carol@c.test] LIST -> 200
+2026-12-18 20:21:53,511 [c.test] INFO 127.0.0.1:47138 disconnected
+2026-12-18 20:21:53,512 [c.test] INFO 127.0.0.1:47132 [carol@c.test] FETCH -> 200
+2026-12-18 20:21:53,512 [c.test] INFO 127.0.0.1:47132 [carol@c.test] DELETE -> 200
+2026-12-18 20:21:53,513 INFO cache MISS name=a.test type=MX
+2026-12-18 20:21:53,513 INFO DNS query name=a.test type=MX attempt=1/4
+2026-12-18 20:21:53,513 INFO DNS peer=('127.0.0.1', 43800) name=a.test type=MX rcode=0 answers=1
+2026-12-18 20:21:53,513 INFO DNS result name=a.test type=MX records=((10, 'mail.a.test'),) ttl=30
+2026-12-18 20:21:53,513 INFO cache MISS name=mail.a.test type=A
+2026-12-18 20:21:53,513 INFO DNS query name=mail.a.test type=A attempt=1/4
+2026-12-18 20:21:53,514 INFO DNS peer=('127.0.0.1', 36468) name=mail.a.test type=A rcode=0 answers=1
+2026-12-18 20:21:53,514 INFO DNS result name=mail.a.test type=A records=('127.0.0.2',) ttl=30
+2026-12-18 20:21:53,514 INFO relay msg_id=3c2915e4-a72e-41e9-b754-4cce5c7693b4 target=a.test ip=127.0.0.2 port=2525
+2026-12-18 20:21:53,516 INFO connect peer=('127.0.0.1', 34730)
+2026-12-18 20:21:53,517 INFO peer=('127.0.0.1', 34730) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:53,519 INFO local delivery type=RELAY msg_id=3c2915e4-a72e-41e9-b754-4cce5c7693b4 recipient=alice-9fb9c767 result=stored
+2026-12-18 20:21:53,519 INFO peer=('127.0.0.1', 34730) user=None command=RELAY code=250 msg_id=3c2915e4-a72e-41e9-b754-4cce5c7693b4 reason=-
+2026-12-18 20:21:53,519 INFO relay accepted msg_id=3c2915e4-a72e-41e9-b754-4cce5c7693b4 code=250
+2026-12-18 20:21:53,519 INFO remote delivery msg_id=3c2915e4-a72e-41e9-b754-4cce5c7693b4 target=a.test code=200 reason=None
+2026-12-18 20:21:53,519 INFO disconnect peer=('127.0.0.1', 34730) user=None reason=Connection closed
+2026-12-18 20:21:53,519 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=SEND code=200 msg_id=3c2915e4-a72e-41e9-b754-4cce5c7693b4 reason=-
+2026-12-18 20:21:53,520 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:53,520 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:21:53,521 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:21:53,522 INFO cache MISS name=c.test type=MX
+2026-12-18 20:21:53,522 INFO DNS query name=c.test type=MX attempt=1/4
+2026-12-18 20:21:53,523 INFO DNS peer=('127.0.0.1', 44979) name=c.test type=MX rcode=0 answers=1
+2026-12-18 20:21:53,523 INFO DNS result name=c.test type=MX records=((10, 'mail.c.test'),) ttl=30
+2026-12-18 20:21:53,523 INFO cache MISS name=mail.c.test type=A
+2026-12-18 20:21:53,523 INFO DNS query name=mail.c.test type=A attempt=1/4
+2026-12-18 20:21:53,523 INFO DNS peer=('127.0.0.1', 42603) name=mail.c.test type=A rcode=0 answers=1
+2026-12-18 20:21:53,523 INFO DNS result name=mail.c.test type=A records=('127.0.0.4',) ttl=30
+2026-12-18 20:21:53,524 INFO relay msg_id=bdda1562-4ecb-470c-95dd-964020757eea target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:53,525 [c.test] INFO 127.0.0.1:47148 connected
+2026-12-18 20:21:53,525 [c.test] INFO 127.0.0.1:47148 [server b.test] HELLO -> 200
+2026-12-18 20:21:53,525 [c.test] INFO 127.0.0.1:47148 [server b.test] RELAY -> 250
+2026-12-18 20:21:53,526 INFO relay accepted msg_id=bdda1562-4ecb-470c-95dd-964020757eea code=250
+2026-12-18 20:21:53,526 INFO remote delivery msg_id=bdda1562-4ecb-470c-95dd-964020757eea target=c.test code=200 reason=None
+2026-12-18 20:21:53,526 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=SEND code=200 msg_id=bdda1562-4ecb-470c-95dd-964020757eea reason=-
+2026-12-18 20:21:53,526 [c.test] INFO 127.0.0.1:47148 closing: client closed the connection
+2026-12-18 20:21:53,526 [c.test] INFO 127.0.0.1:47148 disconnected
+2026-12-18 20:21:53,526 [c.test] INFO 127.0.0.1:47132 [carol@c.test] LIST -> 200
+2026-12-18 20:21:53,526 [c.test] INFO 127.0.0.1:47132 [carol@c.test] FETCH -> 200
+2026-12-18 20:21:53,527 [c.test] INFO 127.0.0.1:47132 [carol@c.test] DELETE -> 200
+2026-12-18 20:21:53,527 INFO DNS peer=('127.0.0.1', 45376) name=a.test type=MX rcode=0 answers=1
+2026-12-18 20:21:53,527 [c.test] INFO query a.test MX -> rcode 0, 1 answer(s) (attempt 1)
+2026-12-18 20:21:53,528 INFO DNS peer=('127.0.0.1', 44227) name=mail.a.test type=A rcode=0 answers=1
+2026-12-18 20:21:53,528 [c.test] INFO query mail.a.test A -> rcode 0, 1 answer(s) (attempt 1)
+2026-12-18 20:21:53,528 [c.test] INFO relaying 68fa7794-7e54-42b4-89c7-b04eca65e5e1 to mail.a.test (127.0.0.2:2525)
+2026-12-18 20:21:53,530 INFO connect peer=('127.0.0.1', 34738)
+2026-12-18 20:21:53,530 INFO peer=('127.0.0.1', 34738) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:53,531 INFO local delivery type=RELAY msg_id=68fa7794-7e54-42b4-89c7-b04eca65e5e1 recipient=alice-9fb9c767 result=stored
+2026-12-18 20:21:53,531 INFO peer=('127.0.0.1', 34738) user=None command=RELAY code=250 msg_id=68fa7794-7e54-42b4-89c7-b04eca65e5e1 reason=-
+2026-12-18 20:21:53,531 [c.test] INFO relay of 68fa7794-7e54-42b4-89c7-b04eca65e5e1 accepted by mail.a.test
+2026-12-18 20:21:53,531 INFO peer=('127.0.0.1', 34738) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,531 [c.test] INFO 127.0.0.1:47132 [carol@c.test] SEND -> 200
+2026-12-18 20:21:53,532 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:53,532 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:21:53,532 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:21:53,533 INFO DNS peer=('127.0.0.1', 51698) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:21:53,533 [c.test] INFO query b.test MX -> rcode 0, 1 answer(s) (attempt 1)
+2026-12-18 20:21:53,534 INFO DNS peer=('127.0.0.1', 43563) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:21:53,534 [c.test] INFO query mail.b.test A -> rcode 0, 1 answer(s) (attempt 1)
+2026-12-18 20:21:53,534 [c.test] INFO relaying 1ecf3fb4-3788-4944-9b11-64ac10dd28a4 to mail.b.test (127.0.0.3:2525)
+2026-12-18 20:21:53,534 INFO connect peer=('127.0.0.1', 41396)
+2026-12-18 20:21:53,534 INFO peer=('127.0.0.1', 41396) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:53,535 INFO local delivery type=RELAY msg_id=1ecf3fb4-3788-4944-9b11-64ac10dd28a4 recipient=bob-9fb9c767 result=stored
+2026-12-18 20:21:53,535 [c.test] INFO relay of 1ecf3fb4-3788-4944-9b11-64ac10dd28a4 accepted by mail.b.test
+2026-12-18 20:21:53,535 INFO peer=('127.0.0.1', 41396) user=None command=RELAY code=250 msg_id=1ecf3fb4-3788-4944-9b11-64ac10dd28a4 reason=-
+2026-12-18 20:21:53,536 INFO peer=('127.0.0.1', 41396) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,536 [c.test] INFO 127.0.0.1:47132 [carol@c.test] SEND -> 200
+2026-12-18 20:21:53,537 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:53,537 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:21:53,538 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:21:53,538 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:53,538 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:53,538 INFO relay msg_id=da20bcde-819f-4853-83f2-17ca58f7f6cb target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:53,540 [c.test] INFO 127.0.0.1:47160 connected
+2026-12-18 20:21:53,540 [c.test] INFO 127.0.0.1:47160 [server a.test] HELLO -> 200
+2026-12-18 20:21:53,540 [c.test] INFO 127.0.0.1:47160 [server a.test] RELAY -> 250
+2026-12-18 20:21:53,541 INFO relay accepted msg_id=da20bcde-819f-4853-83f2-17ca58f7f6cb code=250
+2026-12-18 20:21:53,541 INFO remote delivery msg_id=da20bcde-819f-4853-83f2-17ca58f7f6cb target=c.test code=200 reason=None
+2026-12-18 20:21:53,541 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=SEND code=200 msg_id=da20bcde-819f-4853-83f2-17ca58f7f6cb reason=-
+2026-12-18 20:21:53,542 [c.test] INFO 127.0.0.1:47160 closing: client closed the connection
+2026-12-18 20:21:53,542 [c.test] INFO 127.0.0.1:47160 disconnected
+2026-12-18 20:21:53,542 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:53,542 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:53,542 INFO relay msg_id=da20bcde-819f-4853-83f2-17ca58f7f6cb target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:53,543 [c.test] INFO 127.0.0.1:47172 connected
+2026-12-18 20:21:53,544 [c.test] INFO 127.0.0.1:47172 [server a.test] HELLO -> 200
+2026-12-18 20:21:53,544 [c.test] INFO 127.0.0.1:47172 da20bcde-819f-4853-83f2-17ca58f7f6cb already delivered; no second copy
+2026-12-18 20:21:53,544 [c.test] INFO 127.0.0.1:47172 [server a.test] RELAY -> 250
+2026-12-18 20:21:53,544 INFO relay accepted msg_id=da20bcde-819f-4853-83f2-17ca58f7f6cb code=250
+2026-12-18 20:21:53,544 INFO remote delivery msg_id=da20bcde-819f-4853-83f2-17ca58f7f6cb target=c.test code=200 reason=None
+2026-12-18 20:21:53,544 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=SEND code=200 msg_id=da20bcde-819f-4853-83f2-17ca58f7f6cb reason=-
+2026-12-18 20:21:53,545 [c.test] INFO 127.0.0.1:47172 closing: client closed the connection
+2026-12-18 20:21:53,545 [c.test] INFO 127.0.0.1:47172 disconnected
+2026-12-18 20:21:53,545 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:53,545 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:53,545 INFO relay msg_id=da20bcde-819f-4853-83f2-17ca58f7f6cb target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:53,545 [c.test] INFO 127.0.0.1:47184 connected
+2026-12-18 20:21:53,546 [c.test] INFO 127.0.0.1:47184 [server a.test] HELLO -> 200
+2026-12-18 20:21:53,546 [c.test] INFO 127.0.0.1:47184 [server a.test] RELAY -> 409 (msg_id already used for a different email)
+2026-12-18 20:21:53,546 INFO remote delivery msg_id=da20bcde-819f-4853-83f2-17ca58f7f6cb target=c.test code=409 reason=msg_id already used for a different email
+2026-12-18 20:21:53,546 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=SEND code=409 msg_id=da20bcde-819f-4853-83f2-17ca58f7f6cb reason=msg_id already used for a different email
+2026-12-18 20:21:53,546 [c.test] INFO 127.0.0.1:47184 closing: client closed the connection
+2026-12-18 20:21:53,547 [c.test] INFO 127.0.0.1:47184 disconnected
+2026-12-18 20:21:53,547 [c.test] INFO 127.0.0.1:47132 [carol@c.test] LIST -> 200
+2026-12-18 20:21:53,547 [c.test] INFO 127.0.0.1:47132 [carol@c.test] FETCH -> 200
+2026-12-18 20:21:53,548 [c.test] INFO 127.0.0.1:47132 [carol@c.test] DELETE -> 200
+2026-12-18 20:21:53,548 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:53,548 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:53,548 INFO relay msg_id=925d656a-db55-4005-bbc6-0e13ae2e851b target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:53,549 [c.test] INFO 127.0.0.1:47198 connected
+2026-12-18 20:21:53,549 [c.test] INFO 127.0.0.1:47198 [server a.test] HELLO -> 200
+2026-12-18 20:21:53,549 [c.test] INFO 127.0.0.1:47198 [server a.test] RELAY -> 550 (Recipient not found)
+2026-12-18 20:21:53,550 [c.test] INFO 127.0.0.1:47198 closing: client closed the connection
+2026-12-18 20:21:53,550 [c.test] INFO 127.0.0.1:47198 disconnected
+2026-12-18 20:21:53,550 INFO remote delivery msg_id=925d656a-db55-4005-bbc6-0e13ae2e851b target=c.test code=550 reason=Recipient not found
+2026-12-18 20:21:53,551 [c.test] INFO cache hit a.test MX
+2026-12-18 20:21:53,551 [c.test] INFO cache hit mail.a.test A
+2026-12-18 20:21:53,551 [c.test] INFO relaying 3f034d3a-d72f-47cb-96e9-b7ae8a900572 to mail.a.test (127.0.0.2:2525)
+2026-12-18 20:21:53,551 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=SEND code=550 msg_id=925d656a-db55-4005-bbc6-0e13ae2e851b reason=Recipient not found
+2026-12-18 20:21:53,551 INFO connect peer=('127.0.0.1', 34740)
+2026-12-18 20:21:53,551 INFO peer=('127.0.0.1', 34740) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:53,552 INFO local delivery type=RELAY msg_id=3f034d3a-d72f-47cb-96e9-b7ae8a900572 recipient=alice-9fb9c767 result=stored
+2026-12-18 20:21:53,552 INFO peer=('127.0.0.1', 34740) user=None command=RELAY code=250 msg_id=3f034d3a-d72f-47cb-96e9-b7ae8a900572 reason=-
+2026-12-18 20:21:53,552 [c.test] INFO relay of 3f034d3a-d72f-47cb-96e9-b7ae8a900572 accepted by mail.a.test
+2026-12-18 20:21:53,552 INFO peer=('127.0.0.1', 34740) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,552 [c.test] INFO 127.0.0.1:47132 [carol@c.test] SEND -> 200
+2026-12-18 20:21:53,552 [c.test] INFO cache hit a.test MX
+2026-12-18 20:21:53,552 [c.test] INFO cache hit mail.a.test A
+2026-12-18 20:21:53,552 [c.test] INFO relaying 3f034d3a-d72f-47cb-96e9-b7ae8a900572 to mail.a.test (127.0.0.2:2525)
+2026-12-18 20:21:53,553 INFO connect peer=('127.0.0.1', 34748)
+2026-12-18 20:21:53,553 INFO peer=('127.0.0.1', 34748) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:53,554 INFO local delivery type=RELAY msg_id=3f034d3a-d72f-47cb-96e9-b7ae8a900572 recipient=alice-9fb9c767 result=duplicate
+2026-12-18 20:21:53,555 INFO peer=('127.0.0.1', 34748) user=None command=RELAY code=250 msg_id=3f034d3a-d72f-47cb-96e9-b7ae8a900572 reason=-
+2026-12-18 20:21:53,555 [c.test] INFO relay of 3f034d3a-d72f-47cb-96e9-b7ae8a900572 accepted by mail.a.test
+2026-12-18 20:21:53,555 INFO peer=('127.0.0.1', 34748) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,555 [c.test] INFO 127.0.0.1:47132 [carol@c.test] SEND -> 200
+2026-12-18 20:21:53,556 [c.test] INFO cache hit a.test MX
+2026-12-18 20:21:53,556 [c.test] INFO cache hit mail.a.test A
+2026-12-18 20:21:53,556 [c.test] INFO relaying 3f034d3a-d72f-47cb-96e9-b7ae8a900572 to mail.a.test (127.0.0.2:2525)
+2026-12-18 20:21:53,556 INFO connect peer=('127.0.0.1', 34754)
+2026-12-18 20:21:53,556 INFO peer=('127.0.0.1', 34754) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:53,557 INFO local delivery type=RELAY msg_id=3f034d3a-d72f-47cb-96e9-b7ae8a900572 recipient=alice-9fb9c767 result=conflict
+2026-12-18 20:21:53,557 INFO peer=('127.0.0.1', 34754) user=None command=RELAY code=409 msg_id=3f034d3a-d72f-47cb-96e9-b7ae8a900572 reason=msg_id already used
+2026-12-18 20:21:53,557 INFO peer=('127.0.0.1', 34754) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,557 [c.test] INFO 127.0.0.1:47132 [carol@c.test] SEND -> 409 (msg_id already used)
+2026-12-18 20:21:53,559 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:53,560 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:21:53,561 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:21:53,562 [c.test] INFO cache hit a.test MX
+2026-12-18 20:21:53,562 [c.test] INFO cache hit mail.a.test A
+2026-12-18 20:21:53,562 [c.test] INFO relaying bd1e8f3b-3d3a-4949-af82-6dd6ca96f025 to mail.a.test (127.0.0.2:2525)
+2026-12-18 20:21:53,562 INFO connect peer=('127.0.0.1', 34766)
+2026-12-18 20:21:53,562 INFO peer=('127.0.0.1', 34766) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:53,563 INFO peer=('127.0.0.1', 34766) user=None command=RELAY code=550 msg_id=bd1e8f3b-3d3a-4949-af82-6dd6ca96f025 reason=Recipient not found
+2026-12-18 20:21:53,563 INFO peer=('127.0.0.1', 34766) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,563 [c.test] INFO 127.0.0.1:47132 [carol@c.test] SEND -> 550 (Recipient not found)
+2026-12-18 20:21:53,563 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:53,563 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:53,563 INFO relay msg_id=84a89862-80be-497a-8e35-b3b11fd12d7d target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:53,565 [c.test] INFO 127.0.0.1:47204 connected
+2026-12-18 20:21:53,565 [c.test] INFO 127.0.0.1:47204 [server b.test] HELLO -> 200
+2026-12-18 20:21:53,566 [c.test] INFO 127.0.0.1:47204 [server b.test] RELAY -> 250
+2026-12-18 20:21:53,566 INFO relay accepted msg_id=84a89862-80be-497a-8e35-b3b11fd12d7d code=250
+2026-12-18 20:21:53,566 INFO remote delivery msg_id=84a89862-80be-497a-8e35-b3b11fd12d7d target=c.test code=200 reason=None
+2026-12-18 20:21:53,566 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=SEND code=200 msg_id=84a89862-80be-497a-8e35-b3b11fd12d7d reason=-
+2026-12-18 20:21:53,567 [c.test] INFO 127.0.0.1:47204 closing: client closed the connection
+2026-12-18 20:21:53,567 [c.test] INFO 127.0.0.1:47204 disconnected
+2026-12-18 20:21:53,567 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:53,567 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:53,567 INFO relay msg_id=84a89862-80be-497a-8e35-b3b11fd12d7d target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:53,568 [c.test] INFO 127.0.0.1:47208 connected
+2026-12-18 20:21:53,568 [c.test] INFO 127.0.0.1:47208 [server b.test] HELLO -> 200
+2026-12-18 20:21:53,568 [c.test] INFO 127.0.0.1:47208 84a89862-80be-497a-8e35-b3b11fd12d7d already delivered; no second copy
+2026-12-18 20:21:53,568 [c.test] INFO 127.0.0.1:47208 [server b.test] RELAY -> 250
+2026-12-18 20:21:53,568 INFO relay accepted msg_id=84a89862-80be-497a-8e35-b3b11fd12d7d code=250
+2026-12-18 20:21:53,568 INFO remote delivery msg_id=84a89862-80be-497a-8e35-b3b11fd12d7d target=c.test code=200 reason=None
+2026-12-18 20:21:53,568 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=SEND code=200 msg_id=84a89862-80be-497a-8e35-b3b11fd12d7d reason=-
+2026-12-18 20:21:53,568 [c.test] INFO 127.0.0.1:47208 closing: client closed the connection
+2026-12-18 20:21:53,568 [c.test] INFO 127.0.0.1:47208 disconnected
+2026-12-18 20:21:53,568 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:53,568 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:53,569 INFO relay msg_id=84a89862-80be-497a-8e35-b3b11fd12d7d target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:53,570 [c.test] INFO 127.0.0.1:47220 connected
+2026-12-18 20:21:53,570 [c.test] INFO 127.0.0.1:47220 [server b.test] HELLO -> 200
+2026-12-18 20:21:53,570 [c.test] INFO 127.0.0.1:47220 [server b.test] RELAY -> 409 (msg_id already used for a different email)
+2026-12-18 20:21:53,571 INFO remote delivery msg_id=84a89862-80be-497a-8e35-b3b11fd12d7d target=c.test code=409 reason=msg_id already used for a different email
+2026-12-18 20:21:53,571 [c.test] INFO 127.0.0.1:47220 closing: client closed the connection
+2026-12-18 20:21:53,571 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=SEND code=409 msg_id=84a89862-80be-497a-8e35-b3b11fd12d7d reason=msg_id already used for a different email
+2026-12-18 20:21:53,571 [c.test] INFO 127.0.0.1:47220 disconnected
+2026-12-18 20:21:53,571 [c.test] INFO 127.0.0.1:47132 [carol@c.test] LIST -> 200
+2026-12-18 20:21:53,571 [c.test] INFO 127.0.0.1:47132 [carol@c.test] FETCH -> 200
+2026-12-18 20:21:53,571 [c.test] INFO 127.0.0.1:47132 [carol@c.test] DELETE -> 200
+2026-12-18 20:21:53,572 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:53,572 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:53,572 INFO relay msg_id=d488cc30-f55c-475c-9a0b-d0d25a51fb99 target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:53,573 [c.test] INFO 127.0.0.1:47236 connected
+2026-12-18 20:21:53,573 [c.test] INFO 127.0.0.1:47236 [server b.test] HELLO -> 200
+2026-12-18 20:21:53,573 [c.test] INFO 127.0.0.1:47236 [server b.test] RELAY -> 550 (Recipient not found)
+2026-12-18 20:21:53,574 [c.test] INFO 127.0.0.1:47236 closing: client closed the connection
+2026-12-18 20:21:53,574 [c.test] INFO 127.0.0.1:47236 disconnected
+2026-12-18 20:21:53,574 INFO remote delivery msg_id=d488cc30-f55c-475c-9a0b-d0d25a51fb99 target=c.test code=550 reason=Recipient not found
+2026-12-18 20:21:53,574 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=SEND code=550 msg_id=d488cc30-f55c-475c-9a0b-d0d25a51fb99 reason=Recipient not found
+2026-12-18 20:21:53,574 [c.test] INFO cache hit b.test MX
+2026-12-18 20:21:53,574 [c.test] INFO cache hit mail.b.test A
+2026-12-18 20:21:53,574 [c.test] INFO relaying c64f2f05-e30a-4304-875e-562854d2796d to mail.b.test (127.0.0.3:2525)
+2026-12-18 20:21:53,575 INFO connect peer=('127.0.0.1', 41398)
+2026-12-18 20:21:53,575 INFO peer=('127.0.0.1', 41398) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:53,576 INFO local delivery type=RELAY msg_id=c64f2f05-e30a-4304-875e-562854d2796d recipient=bob-9fb9c767 result=stored
+2026-12-18 20:21:53,576 INFO peer=('127.0.0.1', 41398) user=None command=RELAY code=250 msg_id=c64f2f05-e30a-4304-875e-562854d2796d reason=-
+2026-12-18 20:21:53,576 [c.test] INFO relay of c64f2f05-e30a-4304-875e-562854d2796d accepted by mail.b.test
+2026-12-18 20:21:53,577 INFO peer=('127.0.0.1', 41398) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,577 [c.test] INFO 127.0.0.1:47132 [carol@c.test] SEND -> 200
+2026-12-18 20:21:53,577 [c.test] INFO cache hit b.test MX
+2026-12-18 20:21:53,577 [c.test] INFO cache hit mail.b.test A
+2026-12-18 20:21:53,577 [c.test] INFO relaying c64f2f05-e30a-4304-875e-562854d2796d to mail.b.test (127.0.0.3:2525)
+2026-12-18 20:21:53,578 INFO connect peer=('127.0.0.1', 41402)
+2026-12-18 20:21:53,578 INFO peer=('127.0.0.1', 41402) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:53,578 INFO local delivery type=RELAY msg_id=c64f2f05-e30a-4304-875e-562854d2796d recipient=bob-9fb9c767 result=duplicate
+2026-12-18 20:21:53,578 INFO peer=('127.0.0.1', 41402) user=None command=RELAY code=250 msg_id=c64f2f05-e30a-4304-875e-562854d2796d reason=-
+2026-12-18 20:21:53,578 [c.test] INFO relay of c64f2f05-e30a-4304-875e-562854d2796d accepted by mail.b.test
+2026-12-18 20:21:53,579 INFO peer=('127.0.0.1', 41402) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,579 [c.test] INFO 127.0.0.1:47132 [carol@c.test] SEND -> 200
+2026-12-18 20:21:53,579 [c.test] INFO cache hit b.test MX
+2026-12-18 20:21:53,579 [c.test] INFO cache hit mail.b.test A
+2026-12-18 20:21:53,579 [c.test] INFO relaying c64f2f05-e30a-4304-875e-562854d2796d to mail.b.test (127.0.0.3:2525)
+2026-12-18 20:21:53,579 INFO connect peer=('127.0.0.1', 41408)
+2026-12-18 20:21:53,580 INFO peer=('127.0.0.1', 41408) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:53,580 INFO local delivery type=RELAY msg_id=c64f2f05-e30a-4304-875e-562854d2796d recipient=bob-9fb9c767 result=conflict
+2026-12-18 20:21:53,580 INFO peer=('127.0.0.1', 41408) user=None command=RELAY code=409 msg_id=c64f2f05-e30a-4304-875e-562854d2796d reason=msg_id already used
+2026-12-18 20:21:53,580 INFO peer=('127.0.0.1', 41408) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,580 [c.test] INFO 127.0.0.1:47132 [carol@c.test] SEND -> 409 (msg_id already used)
+2026-12-18 20:21:53,581 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:53,581 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:21:53,582 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:21:53,582 [c.test] INFO cache hit b.test MX
+2026-12-18 20:21:53,582 [c.test] INFO cache hit mail.b.test A
+2026-12-18 20:21:53,582 [c.test] INFO relaying bde3979b-70f0-43c8-a1bd-9c2e3dd3b945 to mail.b.test (127.0.0.3:2525)
+2026-12-18 20:21:53,582 INFO connect peer=('127.0.0.1', 41424)
+2026-12-18 20:21:53,582 INFO peer=('127.0.0.1', 41424) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:53,583 INFO peer=('127.0.0.1', 41424) user=None command=RELAY code=550 msg_id=bde3979b-70f0-43c8-a1bd-9c2e3dd3b945 reason=Recipient not found
+2026-12-18 20:21:53,583 INFO peer=('127.0.0.1', 41424) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,583 [c.test] INFO 127.0.0.1:47132 [carol@c.test] SEND -> 550 (Recipient not found)
+2026-12-18 20:21:53,583 INFO peer=('127.0.0.1', 34718) user='alice-9fb9c767' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,583 INFO peer=('127.0.0.1', 41380) user='bob-9fb9c767' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,584 [c.test] INFO 127.0.0.1:47132 [carol@c.test] QUIT -> 200
+2026-12-18 20:21:53,584 [c.test] INFO 127.0.0.1:47132 disconnected
+2026-12-18 20:21:53,665 INFO connect peer=('127.0.0.1', 34774)
+2026-12-18 20:21:53,778 INFO peer=('127.0.0.1', 34774) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:21:53,778 INFO peer=('127.0.0.1', 34774) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,779 INFO connect peer=('127.0.0.1', 34780)
+2026-12-18 20:21:53,896 INFO peer=('127.0.0.1', 34780) user='alice-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:53,896 INFO peer=('127.0.0.1', 34780) user='alice-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:53,897 INFO connect peer=('127.0.0.1', 41426)
+2026-12-18 20:21:54,001 INFO peer=('127.0.0.1', 41426) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:21:54,001 INFO peer=('127.0.0.1', 41426) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:54,002 INFO connect peer=('127.0.0.1', 41430)
+2026-12-18 20:21:54,114 INFO peer=('127.0.0.1', 41430) user='bob-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:54,114 INFO peer=('127.0.0.1', 41430) user='bob-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:54,115 [c.test] INFO 127.0.0.1:47244 connected
+2026-12-18 20:21:54,132 [c.test] INFO 127.0.0.1:47244 [carol@c.test] LOGIN -> 200
+2026-12-18 20:21:54,132 [c.test] INFO 127.0.0.1:47244 [carol@c.test] QUIT -> 200
+2026-12-18 20:21:54,132 [c.test] INFO 127.0.0.1:47244 disconnected
+2026-12-18 20:21:54,143 INFO connect peer=('127.0.0.1', 34786)
+2026-12-18 20:21:54,249 INFO peer=('127.0.0.1', 34786) user='alice-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:54,251 INFO peer=('127.0.0.1', 34786) user='alice-6cb7c8ff' command=SEND code=202 msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b reason=-
+2026-12-18 20:21:54,255 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:54,255 INFO cache HIT name=b.test type=MX
+2026-12-18 20:21:54,255 INFO cache HIT name=mail.b.test type=A
+2026-12-18 20:21:54,255 INFO relay msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b target=b.test ip=127.0.0.3 port=2525
+2026-12-18 20:21:54,256 INFO connect peer=('127.0.0.1', 41446)
+2026-12-18 20:21:54,256 INFO peer=('127.0.0.1', 41446) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:54,257 INFO peer=('127.0.0.1', 41446) user=None command=RELAY code=202 msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b reason=-
+2026-12-18 20:21:54,259 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:54,262 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:54,263 INFO local delivery type=RELAY msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b recipient=bob-6cb7c8ff result=stored
+2026-12-18 20:21:54,263 INFO peer=('127.0.0.1', 41446) user=None command=RELAY code=250 msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b reason=-
+2026-12-18 20:21:54,263 INFO relay accepted msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b code=250
+2026-12-18 20:21:54,263 INFO remote delivery msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b target=b.test code=200 reason=None
+2026-12-18 20:21:54,263 INFO disconnect peer=('127.0.0.1', 41446) user=None reason=Connection closed
+2026-12-18 20:21:54,263 INFO peer=('127.0.0.1', 34786) user='alice-6cb7c8ff' command=SEND code=200 msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b reason=-
+2026-12-18 20:21:54,264 INFO peer=('127.0.0.1', 34786) user='alice-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:54,264 INFO connect peer=('127.0.0.1', 41458)
+2026-12-18 20:21:54,386 INFO peer=('127.0.0.1', 41458) user='bob-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:54,387 INFO peer=('127.0.0.1', 41458) user='bob-6cb7c8ff' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:54,387 INFO peer=('127.0.0.1', 41458) user='bob-6cb7c8ff' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:21:54,389 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:54,391 INFO peer=('127.0.0.1', 41458) user='bob-6cb7c8ff' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:21:54,391 INFO peer=('127.0.0.1', 41458) user='bob-6cb7c8ff' command=FETCH code=404 msg_id=- reason=Email not found in your inbox
+2026-12-18 20:21:54,391 INFO peer=('127.0.0.1', 41458) user='bob-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:54,392 INFO connect peer=('127.0.0.1', 34800)
+2026-12-18 20:21:54,510 INFO peer=('127.0.0.1', 34800) user='alice-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:54,512 INFO peer=('127.0.0.1', 34800) user='alice-6cb7c8ff' command=SEND code=202 msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b reason=-
+2026-12-18 20:21:54,516 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:54,516 INFO cache HIT name=b.test type=MX
+2026-12-18 20:21:54,516 INFO cache HIT name=mail.b.test type=A
+2026-12-18 20:21:54,516 INFO relay msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b target=b.test ip=127.0.0.3 port=2525
+2026-12-18 20:21:54,517 INFO connect peer=('127.0.0.1', 46252)
+2026-12-18 20:21:54,518 INFO peer=('127.0.0.1', 46252) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:54,518 INFO peer=('127.0.0.1', 46252) user=None command=RELAY code=202 msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b reason=-
+2026-12-18 20:21:54,521 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:54,525 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:54,525 INFO local delivery type=RELAY msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b recipient=bob-6cb7c8ff result=duplicate
+2026-12-18 20:21:54,527 INFO peer=('127.0.0.1', 46252) user=None command=RELAY code=250 msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b reason=-
+2026-12-18 20:21:54,528 INFO relay accepted msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b code=250
+2026-12-18 20:21:54,528 INFO remote delivery msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b target=b.test code=200 reason=None
+2026-12-18 20:21:54,528 INFO disconnect peer=('127.0.0.1', 46252) user=None reason=Connection closed
+2026-12-18 20:21:54,529 INFO peer=('127.0.0.1', 34800) user='alice-6cb7c8ff' command=SEND code=200 msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b reason=-
+2026-12-18 20:21:54,530 INFO peer=('127.0.0.1', 34800) user='alice-6cb7c8ff' command=SEND code=202 msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b reason=-
+2026-12-18 20:21:54,532 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:54,532 INFO cache HIT name=b.test type=MX
+2026-12-18 20:21:54,532 INFO cache HIT name=mail.b.test type=A
+2026-12-18 20:21:54,532 INFO relay msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b target=b.test ip=127.0.0.3 port=2525
+2026-12-18 20:21:54,533 INFO connect peer=('127.0.0.1', 46254)
+2026-12-18 20:21:54,533 INFO peer=('127.0.0.1', 46254) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:54,534 INFO peer=('127.0.0.1', 46254) user=None command=RELAY code=202 msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b reason=-
+2026-12-18 20:21:54,534 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:54,536 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:54,537 INFO local delivery type=RELAY msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b recipient=bob-6cb7c8ff result=conflict
+2026-12-18 20:21:54,537 INFO peer=('127.0.0.1', 46254) user=None command=RELAY code=409 msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b reason=msg_id already used
+2026-12-18 20:21:54,537 INFO remote delivery msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b target=b.test code=409 reason=msg_id already used
+2026-12-18 20:21:54,537 INFO disconnect peer=('127.0.0.1', 46254) user=None reason=Connection closed
+2026-12-18 20:21:54,537 INFO peer=('127.0.0.1', 34800) user='alice-6cb7c8ff' command=SEND code=409 msg_id=e1681a10-c5a3-4a1f-84cb-3ae29b7c2c4b reason=msg_id already used
+2026-12-18 20:21:54,538 INFO peer=('127.0.0.1', 34800) user='alice-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:54,538 INFO connect peer=('127.0.0.1', 46266)
+2026-12-18 20:21:54,672 INFO peer=('127.0.0.1', 46266) user='bob-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:54,673 INFO peer=('127.0.0.1', 46266) user='bob-6cb7c8ff' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:54,673 INFO peer=('127.0.0.1', 46266) user='bob-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:54,675 INFO connect peer=('127.0.0.1', 46268)
+2026-12-18 20:21:54,788 INFO peer=('127.0.0.1', 46268) user='bob-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:54,790 INFO peer=('127.0.0.1', 46268) user='bob-6cb7c8ff' command=SEND code=202 msg_id=458778df-9d60-475b-972f-25b510e1163a reason=-
+2026-12-18 20:21:54,792 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:54,792 INFO cache HIT name=a.test type=MX
+2026-12-18 20:21:54,792 INFO cache HIT name=mail.a.test type=A
+2026-12-18 20:21:54,792 INFO relay msg_id=458778df-9d60-475b-972f-25b510e1163a target=a.test ip=127.0.0.2 port=2525
+2026-12-18 20:21:54,793 INFO connect peer=('127.0.0.1', 42314)
+2026-12-18 20:21:54,793 INFO peer=('127.0.0.1', 42314) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:54,794 INFO peer=('127.0.0.1', 42314) user=None command=RELAY code=202 msg_id=458778df-9d60-475b-972f-25b510e1163a reason=-
+2026-12-18 20:21:54,798 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:54,798 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:54,799 INFO local delivery type=RELAY msg_id=458778df-9d60-475b-972f-25b510e1163a recipient=alice-6cb7c8ff result=stored
+2026-12-18 20:21:54,799 INFO peer=('127.0.0.1', 42314) user=None command=RELAY code=250 msg_id=458778df-9d60-475b-972f-25b510e1163a reason=-
+2026-12-18 20:21:54,799 INFO relay accepted msg_id=458778df-9d60-475b-972f-25b510e1163a code=250
+2026-12-18 20:21:54,799 INFO remote delivery msg_id=458778df-9d60-475b-972f-25b510e1163a target=a.test code=200 reason=None
+2026-12-18 20:21:54,799 INFO disconnect peer=('127.0.0.1', 42314) user=None reason=Connection closed
+2026-12-18 20:21:54,800 INFO peer=('127.0.0.1', 46268) user='bob-6cb7c8ff' command=SEND code=200 msg_id=458778df-9d60-475b-972f-25b510e1163a reason=-
+2026-12-18 20:21:54,800 INFO peer=('127.0.0.1', 46268) user='bob-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:54,801 INFO connect peer=('127.0.0.1', 42320)
+2026-12-18 20:21:54,920 INFO peer=('127.0.0.1', 42320) user='alice-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:54,922 INFO peer=('127.0.0.1', 42320) user='alice-6cb7c8ff' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:54,923 INFO peer=('127.0.0.1', 42320) user='alice-6cb7c8ff' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:21:54,924 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:54,933 INFO peer=('127.0.0.1', 42320) user='alice-6cb7c8ff' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:21:54,934 INFO peer=('127.0.0.1', 42320) user='alice-6cb7c8ff' command=FETCH code=404 msg_id=- reason=Email not found in your inbox
+2026-12-18 20:21:54,934 INFO peer=('127.0.0.1', 42320) user='alice-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:54,935 INFO connect peer=('127.0.0.1', 46270)
+2026-12-18 20:21:55,059 INFO peer=('127.0.0.1', 46270) user='bob-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:55,061 INFO peer=('127.0.0.1', 46270) user='bob-6cb7c8ff' command=SEND code=202 msg_id=458778df-9d60-475b-972f-25b510e1163a reason=-
+2026-12-18 20:21:55,064 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:55,064 INFO cache HIT name=a.test type=MX
+2026-12-18 20:21:55,065 INFO cache HIT name=mail.a.test type=A
+2026-12-18 20:21:55,065 INFO relay msg_id=458778df-9d60-475b-972f-25b510e1163a target=a.test ip=127.0.0.2 port=2525
+2026-12-18 20:21:55,067 INFO connect peer=('127.0.0.1', 42324)
+2026-12-18 20:21:55,067 INFO peer=('127.0.0.1', 42324) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:55,070 INFO peer=('127.0.0.1', 42324) user=None command=RELAY code=202 msg_id=458778df-9d60-475b-972f-25b510e1163a reason=-
+2026-12-18 20:21:55,071 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:55,073 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:55,073 INFO local delivery type=RELAY msg_id=458778df-9d60-475b-972f-25b510e1163a recipient=alice-6cb7c8ff result=duplicate
+2026-12-18 20:21:55,074 INFO peer=('127.0.0.1', 42324) user=None command=RELAY code=250 msg_id=458778df-9d60-475b-972f-25b510e1163a reason=-
+2026-12-18 20:21:55,075 INFO relay accepted msg_id=458778df-9d60-475b-972f-25b510e1163a code=250
+2026-12-18 20:21:55,075 INFO remote delivery msg_id=458778df-9d60-475b-972f-25b510e1163a target=a.test code=200 reason=None
+2026-12-18 20:21:55,075 INFO disconnect peer=('127.0.0.1', 42324) user=None reason=Connection closed
+2026-12-18 20:21:55,075 INFO peer=('127.0.0.1', 46270) user='bob-6cb7c8ff' command=SEND code=200 msg_id=458778df-9d60-475b-972f-25b510e1163a reason=-
+2026-12-18 20:21:55,077 INFO peer=('127.0.0.1', 46270) user='bob-6cb7c8ff' command=SEND code=202 msg_id=458778df-9d60-475b-972f-25b510e1163a reason=-
+2026-12-18 20:21:55,079 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:55,079 INFO cache HIT name=a.test type=MX
+2026-12-18 20:21:55,079 INFO cache HIT name=mail.a.test type=A
+2026-12-18 20:21:55,080 INFO relay msg_id=458778df-9d60-475b-972f-25b510e1163a target=a.test ip=127.0.0.2 port=2525
+2026-12-18 20:21:55,080 INFO connect peer=('127.0.0.1', 42326)
+2026-12-18 20:21:55,080 INFO peer=('127.0.0.1', 42326) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:55,081 INFO peer=('127.0.0.1', 42326) user=None command=RELAY code=202 msg_id=458778df-9d60-475b-972f-25b510e1163a reason=-
+2026-12-18 20:21:55,083 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:55,091 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:55,094 INFO local delivery type=RELAY msg_id=458778df-9d60-475b-972f-25b510e1163a recipient=alice-6cb7c8ff result=conflict
+2026-12-18 20:21:55,094 INFO peer=('127.0.0.1', 42326) user=None command=RELAY code=409 msg_id=458778df-9d60-475b-972f-25b510e1163a reason=msg_id already used
+2026-12-18 20:21:55,094 INFO disconnect peer=('127.0.0.1', 42326) user=None reason=Connection closed
+2026-12-18 20:21:55,094 INFO remote delivery msg_id=458778df-9d60-475b-972f-25b510e1163a target=a.test code=409 reason=msg_id already used
+2026-12-18 20:21:55,094 INFO peer=('127.0.0.1', 46270) user='bob-6cb7c8ff' command=SEND code=409 msg_id=458778df-9d60-475b-972f-25b510e1163a reason=msg_id already used
+2026-12-18 20:21:55,095 INFO peer=('127.0.0.1', 46270) user='bob-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:55,096 INFO connect peer=('127.0.0.1', 42336)
+2026-12-18 20:21:55,223 INFO peer=('127.0.0.1', 42336) user='alice-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:55,224 INFO peer=('127.0.0.1', 42336) user='alice-6cb7c8ff' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:55,224 INFO peer=('127.0.0.1', 42336) user='alice-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:55,227 INFO connect peer=('127.0.0.1', 42340)
+2026-12-18 20:21:55,335 INFO peer=('127.0.0.1', 42340) user='alice-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:55,336 INFO peer=('127.0.0.1', 42340) user='alice-6cb7c8ff' command=SEND code=202 msg_id=366fc124-5e23-4840-89cd-34886d89f158 reason=-
+2026-12-18 20:21:55,340 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:55,340 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:55,340 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:55,340 INFO relay msg_id=366fc124-5e23-4840-89cd-34886d89f158 target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:55,342 [c.test] INFO 127.0.0.1:55628 connected
+2026-12-18 20:21:55,342 [c.test] INFO 127.0.0.1:55628 [server a.test] HELLO -> 200
+2026-12-18 20:21:55,343 [c.test] INFO 127.0.0.1:55628 [server a.test] RELAY -> 202
+2026-12-18 20:21:55,344 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:55,347 [c.test] INFO 127.0.0.1:55628 RELAY 366fc124-5e23-4840-89cd-34886d89f158: received 1 attachment(s), 1048576 bytes, hashes OK
+2026-12-18 20:21:55,347 [c.test] INFO 127.0.0.1:55628 [server a.test] RELAY -> 250
+2026-12-18 20:21:55,347 INFO relay accepted msg_id=366fc124-5e23-4840-89cd-34886d89f158 code=250
+2026-12-18 20:21:55,348 INFO remote delivery msg_id=366fc124-5e23-4840-89cd-34886d89f158 target=c.test code=200 reason=None
+2026-12-18 20:21:55,348 [c.test] INFO 127.0.0.1:55628 closing: client closed the connection
+2026-12-18 20:21:55,348 [c.test] INFO 127.0.0.1:55628 disconnected
+2026-12-18 20:21:55,348 INFO peer=('127.0.0.1', 42340) user='alice-6cb7c8ff' command=SEND code=200 msg_id=366fc124-5e23-4840-89cd-34886d89f158 reason=-
+2026-12-18 20:21:55,348 INFO peer=('127.0.0.1', 42340) user='alice-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:55,349 [c.test] INFO 127.0.0.1:55632 connected
+2026-12-18 20:21:55,365 [c.test] INFO 127.0.0.1:55632 [carol@c.test] LOGIN -> 200
+2026-12-18 20:21:55,365 [c.test] INFO 127.0.0.1:55632 [carol@c.test] LIST -> 200
+2026-12-18 20:21:55,366 [c.test] INFO 127.0.0.1:55632 [carol@c.test] FETCH -> 200
+2026-12-18 20:21:55,369 [c.test] INFO 127.0.0.1:55632 [carol@c.test] FETCH sent 1 attachment(s) of 366fc124-5e23-4840-89cd-34886d89f158
+2026-12-18 20:21:55,372 [c.test] INFO 127.0.0.1:55632 [carol@c.test] DELETE -> 200
+2026-12-18 20:21:55,372 [c.test] INFO 127.0.0.1:55632 [carol@c.test] FETCH -> 404 (No such email)
+2026-12-18 20:21:55,373 [c.test] INFO 127.0.0.1:55632 [carol@c.test] QUIT -> 200
+2026-12-18 20:21:55,373 [c.test] INFO 127.0.0.1:55632 disconnected
+2026-12-18 20:21:55,373 INFO connect peer=('127.0.0.1', 42342)
+2026-12-18 20:21:55,479 INFO peer=('127.0.0.1', 42342) user='alice-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:55,481 INFO peer=('127.0.0.1', 42342) user='alice-6cb7c8ff' command=SEND code=202 msg_id=366fc124-5e23-4840-89cd-34886d89f158 reason=-
+2026-12-18 20:21:55,483 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:55,483 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:55,483 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:55,483 INFO relay msg_id=366fc124-5e23-4840-89cd-34886d89f158 target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:55,484 [c.test] INFO 127.0.0.1:55638 connected
+2026-12-18 20:21:55,484 [c.test] INFO 127.0.0.1:55638 [server a.test] HELLO -> 200
+2026-12-18 20:21:55,484 [c.test] INFO 127.0.0.1:55638 [server a.test] RELAY -> 202
+2026-12-18 20:21:55,485 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:55,490 [c.test] INFO 127.0.0.1:55638 RELAY 366fc124-5e23-4840-89cd-34886d89f158: received 1 attachment(s), 1048576 bytes, hashes OK
+2026-12-18 20:21:55,490 [c.test] INFO 127.0.0.1:55638 366fc124-5e23-4840-89cd-34886d89f158 already delivered; no second copy
+2026-12-18 20:21:55,490 [c.test] INFO 127.0.0.1:55638 [server a.test] RELAY -> 250
+2026-12-18 20:21:55,491 INFO relay accepted msg_id=366fc124-5e23-4840-89cd-34886d89f158 code=250
+2026-12-18 20:21:55,491 INFO remote delivery msg_id=366fc124-5e23-4840-89cd-34886d89f158 target=c.test code=200 reason=None
+2026-12-18 20:21:55,491 [c.test] INFO 127.0.0.1:55638 closing: client closed the connection
+2026-12-18 20:21:55,491 [c.test] INFO 127.0.0.1:55638 disconnected
+2026-12-18 20:21:55,491 INFO peer=('127.0.0.1', 42342) user='alice-6cb7c8ff' command=SEND code=200 msg_id=366fc124-5e23-4840-89cd-34886d89f158 reason=-
+2026-12-18 20:21:55,492 INFO peer=('127.0.0.1', 42342) user='alice-6cb7c8ff' command=SEND code=202 msg_id=366fc124-5e23-4840-89cd-34886d89f158 reason=-
+2026-12-18 20:21:55,493 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:55,494 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:55,494 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:55,494 INFO relay msg_id=366fc124-5e23-4840-89cd-34886d89f158 target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:55,494 [c.test] INFO 127.0.0.1:55648 connected
+2026-12-18 20:21:55,494 [c.test] INFO 127.0.0.1:55648 [server a.test] HELLO -> 200
+2026-12-18 20:21:55,495 [c.test] INFO 127.0.0.1:55648 [server a.test] RELAY -> 202
+2026-12-18 20:21:55,496 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:55,497 [c.test] INFO 127.0.0.1:55648 RELAY 366fc124-5e23-4840-89cd-34886d89f158: received 1 attachment(s), 1048576 bytes, hashes OK
+2026-12-18 20:21:55,497 [c.test] INFO 127.0.0.1:55648 [server a.test] RELAY -> 409 (msg_id already used for a different email)
+2026-12-18 20:21:55,497 INFO remote delivery msg_id=366fc124-5e23-4840-89cd-34886d89f158 target=c.test code=409 reason=msg_id already used for a different email
+2026-12-18 20:21:55,497 [c.test] INFO 127.0.0.1:55648 closing: client closed the connection
+2026-12-18 20:21:55,497 INFO peer=('127.0.0.1', 42342) user='alice-6cb7c8ff' command=SEND code=409 msg_id=366fc124-5e23-4840-89cd-34886d89f158 reason=msg_id already used for a different email
+2026-12-18 20:21:55,497 [c.test] INFO 127.0.0.1:55648 disconnected
+2026-12-18 20:21:55,498 INFO peer=('127.0.0.1', 42342) user='alice-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:55,498 [c.test] INFO 127.0.0.1:55660 connected
+2026-12-18 20:21:55,515 [c.test] INFO 127.0.0.1:55660 [carol@c.test] LOGIN -> 200
+2026-12-18 20:21:55,515 [c.test] INFO 127.0.0.1:55660 [carol@c.test] LIST -> 200
+2026-12-18 20:21:55,517 [c.test] INFO 127.0.0.1:55660 [carol@c.test] QUIT -> 200
+2026-12-18 20:21:55,517 [c.test] INFO 127.0.0.1:55660 disconnected
+2026-12-18 20:21:55,521 [c.test] INFO 127.0.0.1:55666 connected
+2026-12-18 20:21:55,543 [c.test] INFO 127.0.0.1:55666 [carol@c.test] LOGIN -> 200
+2026-12-18 20:21:55,545 [c.test] INFO 127.0.0.1:55666 [carol@c.test] SEND -> 202
+2026-12-18 20:21:55,546 [c.test] INFO 127.0.0.1:55666 SEND 294467cf-e102-4ec7-96af-ec22c18b1f6f: received 1 attachment(s), 1048576 bytes, hashes OK
+2026-12-18 20:21:55,547 [c.test] INFO cache hit a.test MX
+2026-12-18 20:21:55,547 [c.test] INFO cache hit mail.a.test A
+2026-12-18 20:21:55,547 [c.test] INFO relaying 294467cf-e102-4ec7-96af-ec22c18b1f6f to mail.a.test (127.0.0.2:2525)
+2026-12-18 20:21:55,547 INFO connect peer=('127.0.0.1', 42350)
+2026-12-18 20:21:55,547 INFO peer=('127.0.0.1', 42350) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:55,548 INFO peer=('127.0.0.1', 42350) user=None command=RELAY code=202 msg_id=294467cf-e102-4ec7-96af-ec22c18b1f6f reason=-
+2026-12-18 20:21:55,550 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:55,550 INFO local delivery type=RELAY msg_id=294467cf-e102-4ec7-96af-ec22c18b1f6f recipient=alice-6cb7c8ff result=stored
+2026-12-18 20:21:55,551 INFO peer=('127.0.0.1', 42350) user=None command=RELAY code=250 msg_id=294467cf-e102-4ec7-96af-ec22c18b1f6f reason=-
+2026-12-18 20:21:55,551 [c.test] INFO relay of 294467cf-e102-4ec7-96af-ec22c18b1f6f accepted by mail.a.test
+2026-12-18 20:21:55,551 INFO peer=('127.0.0.1', 42350) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:55,551 [c.test] INFO 127.0.0.1:55666 [carol@c.test] SEND -> 200
+2026-12-18 20:21:55,551 [c.test] INFO 127.0.0.1:55666 [carol@c.test] QUIT -> 200
+2026-12-18 20:21:55,551 [c.test] INFO 127.0.0.1:55666 disconnected
+2026-12-18 20:21:55,552 INFO connect peer=('127.0.0.1', 42356)
+2026-12-18 20:21:55,668 INFO peer=('127.0.0.1', 42356) user='alice-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:55,668 INFO peer=('127.0.0.1', 42356) user='alice-6cb7c8ff' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:55,669 INFO peer=('127.0.0.1', 42356) user='alice-6cb7c8ff' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:21:55,670 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:55,674 INFO peer=('127.0.0.1', 42356) user='alice-6cb7c8ff' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:21:55,674 INFO peer=('127.0.0.1', 42356) user='alice-6cb7c8ff' command=FETCH code=404 msg_id=- reason=Email not found in your inbox
+2026-12-18 20:21:55,675 INFO peer=('127.0.0.1', 42356) user='alice-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:55,675 [c.test] INFO 127.0.0.1:55678 connected
+2026-12-18 20:21:55,693 [c.test] INFO 127.0.0.1:55678 [carol@c.test] LOGIN -> 200
+2026-12-18 20:21:55,695 [c.test] INFO 127.0.0.1:55678 [carol@c.test] SEND -> 202
+2026-12-18 20:21:55,697 [c.test] INFO 127.0.0.1:55678 SEND 294467cf-e102-4ec7-96af-ec22c18b1f6f: received 1 attachment(s), 1048576 bytes, hashes OK
+2026-12-18 20:21:55,697 [c.test] INFO cache hit a.test MX
+2026-12-18 20:21:55,697 [c.test] INFO cache hit mail.a.test A
+2026-12-18 20:21:55,697 [c.test] INFO relaying 294467cf-e102-4ec7-96af-ec22c18b1f6f to mail.a.test (127.0.0.2:2525)
+2026-12-18 20:21:55,698 INFO connect peer=('127.0.0.1', 42368)
+2026-12-18 20:21:55,698 INFO peer=('127.0.0.1', 42368) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:55,699 INFO peer=('127.0.0.1', 42368) user=None command=RELAY code=202 msg_id=294467cf-e102-4ec7-96af-ec22c18b1f6f reason=-
+2026-12-18 20:21:55,704 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:55,706 INFO local delivery type=RELAY msg_id=294467cf-e102-4ec7-96af-ec22c18b1f6f recipient=alice-6cb7c8ff result=duplicate
+2026-12-18 20:21:55,706 INFO peer=('127.0.0.1', 42368) user=None command=RELAY code=250 msg_id=294467cf-e102-4ec7-96af-ec22c18b1f6f reason=-
+2026-12-18 20:21:55,706 [c.test] INFO relay of 294467cf-e102-4ec7-96af-ec22c18b1f6f accepted by mail.a.test
+2026-12-18 20:21:55,707 INFO peer=('127.0.0.1', 42368) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:55,707 [c.test] INFO 127.0.0.1:55678 [carol@c.test] SEND -> 200
+2026-12-18 20:21:55,711 [c.test] INFO 127.0.0.1:55678 [carol@c.test] SEND -> 202
+2026-12-18 20:21:55,713 [c.test] INFO 127.0.0.1:55678 SEND 294467cf-e102-4ec7-96af-ec22c18b1f6f: received 1 attachment(s), 1048576 bytes, hashes OK
+2026-12-18 20:21:55,713 [c.test] INFO cache hit a.test MX
+2026-12-18 20:21:55,713 [c.test] INFO cache hit mail.a.test A
+2026-12-18 20:21:55,713 [c.test] INFO relaying 294467cf-e102-4ec7-96af-ec22c18b1f6f to mail.a.test (127.0.0.2:2525)
+2026-12-18 20:21:55,714 INFO connect peer=('127.0.0.1', 42376)
+2026-12-18 20:21:55,714 INFO peer=('127.0.0.1', 42376) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:55,715 INFO peer=('127.0.0.1', 42376) user=None command=RELAY code=202 msg_id=294467cf-e102-4ec7-96af-ec22c18b1f6f reason=-
+2026-12-18 20:21:55,716 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:55,716 INFO local delivery type=RELAY msg_id=294467cf-e102-4ec7-96af-ec22c18b1f6f recipient=alice-6cb7c8ff result=conflict
+2026-12-18 20:21:55,717 INFO peer=('127.0.0.1', 42376) user=None command=RELAY code=409 msg_id=294467cf-e102-4ec7-96af-ec22c18b1f6f reason=msg_id already used
+2026-12-18 20:21:55,717 INFO peer=('127.0.0.1', 42376) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:55,717 [c.test] INFO 127.0.0.1:55678 [carol@c.test] SEND -> 409 (msg_id already used)
+2026-12-18 20:21:55,717 [c.test] INFO 127.0.0.1:55678 [carol@c.test] QUIT -> 200
+2026-12-18 20:21:55,717 [c.test] INFO 127.0.0.1:55678 disconnected
+2026-12-18 20:21:55,718 INFO connect peer=('127.0.0.1', 42378)
+2026-12-18 20:21:55,828 INFO peer=('127.0.0.1', 42378) user='alice-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:55,829 INFO peer=('127.0.0.1', 42378) user='alice-6cb7c8ff' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:55,830 INFO peer=('127.0.0.1', 42378) user='alice-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:55,833 INFO connect peer=('127.0.0.1', 46276)
+2026-12-18 20:21:55,940 INFO peer=('127.0.0.1', 46276) user='bob-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:55,942 INFO peer=('127.0.0.1', 46276) user='bob-6cb7c8ff' command=SEND code=202 msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 reason=-
+2026-12-18 20:21:55,945 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:55,945 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:55,945 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:55,945 INFO relay msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:55,946 [c.test] INFO 127.0.0.1:55680 connected
+2026-12-18 20:21:55,946 [c.test] INFO 127.0.0.1:55680 [server b.test] HELLO -> 200
+2026-12-18 20:21:55,946 [c.test] INFO 127.0.0.1:55680 [server b.test] RELAY -> 202
+2026-12-18 20:21:55,948 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:55,950 [c.test] INFO 127.0.0.1:55680 RELAY 9f1e6c04-50d9-4cab-811d-d48db36f14c9: received 1 attachment(s), 1048576 bytes, hashes OK
+2026-12-18 20:21:55,950 [c.test] INFO 127.0.0.1:55680 [server b.test] RELAY -> 250
+2026-12-18 20:21:55,951 INFO relay accepted msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 code=250
+2026-12-18 20:21:55,951 INFO remote delivery msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 target=c.test code=200 reason=None
+2026-12-18 20:21:55,951 INFO peer=('127.0.0.1', 46276) user='bob-6cb7c8ff' command=SEND code=200 msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 reason=-
+2026-12-18 20:21:55,951 [c.test] INFO 127.0.0.1:55680 closing: client closed the connection
+2026-12-18 20:21:55,951 [c.test] INFO 127.0.0.1:55680 disconnected
+2026-12-18 20:21:55,951 INFO peer=('127.0.0.1', 46276) user='bob-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:55,952 [c.test] INFO 127.0.0.1:55692 connected
+2026-12-18 20:21:55,968 [c.test] INFO 127.0.0.1:55692 [carol@c.test] LOGIN -> 200
+2026-12-18 20:21:55,969 [c.test] INFO 127.0.0.1:55692 [carol@c.test] LIST -> 200
+2026-12-18 20:21:55,969 [c.test] INFO 127.0.0.1:55692 [carol@c.test] FETCH -> 200
+2026-12-18 20:21:55,970 [c.test] INFO 127.0.0.1:55692 [carol@c.test] FETCH sent 1 attachment(s) of 9f1e6c04-50d9-4cab-811d-d48db36f14c9
+2026-12-18 20:21:55,973 [c.test] INFO 127.0.0.1:55692 [carol@c.test] DELETE -> 200
+2026-12-18 20:21:55,973 [c.test] INFO 127.0.0.1:55692 [carol@c.test] FETCH -> 404 (No such email)
+2026-12-18 20:21:55,973 [c.test] INFO 127.0.0.1:55692 [carol@c.test] QUIT -> 200
+2026-12-18 20:21:55,973 [c.test] INFO 127.0.0.1:55692 disconnected
+2026-12-18 20:21:55,974 INFO connect peer=('127.0.0.1', 46292)
+2026-12-18 20:21:56,080 INFO peer=('127.0.0.1', 46292) user='bob-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:56,081 INFO peer=('127.0.0.1', 46292) user='bob-6cb7c8ff' command=SEND code=202 msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 reason=-
+2026-12-18 20:21:56,087 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:56,087 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:56,087 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:56,087 INFO relay msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:56,088 [c.test] INFO 127.0.0.1:55704 connected
+2026-12-18 20:21:56,088 [c.test] INFO 127.0.0.1:55704 [server b.test] HELLO -> 200
+2026-12-18 20:21:56,088 [c.test] INFO 127.0.0.1:55704 [server b.test] RELAY -> 202
+2026-12-18 20:21:56,090 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:56,094 [c.test] INFO 127.0.0.1:55704 RELAY 9f1e6c04-50d9-4cab-811d-d48db36f14c9: received 1 attachment(s), 1048576 bytes, hashes OK
+2026-12-18 20:21:56,095 [c.test] INFO 127.0.0.1:55704 9f1e6c04-50d9-4cab-811d-d48db36f14c9 already delivered; no second copy
+2026-12-18 20:21:56,095 [c.test] INFO 127.0.0.1:55704 [server b.test] RELAY -> 250
+2026-12-18 20:21:56,095 INFO relay accepted msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 code=250
+2026-12-18 20:21:56,095 INFO remote delivery msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 target=c.test code=200 reason=None
+2026-12-18 20:21:56,095 [c.test] INFO 127.0.0.1:55704 closing: client closed the connection
+2026-12-18 20:21:56,095 [c.test] INFO 127.0.0.1:55704 disconnected
+2026-12-18 20:21:56,095 INFO peer=('127.0.0.1', 46292) user='bob-6cb7c8ff' command=SEND code=200 msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 reason=-
+2026-12-18 20:21:56,097 INFO peer=('127.0.0.1', 46292) user='bob-6cb7c8ff' command=SEND code=202 msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 reason=-
+2026-12-18 20:21:56,099 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:56,099 INFO cache HIT name=c.test type=MX
+2026-12-18 20:21:56,099 INFO cache HIT name=mail.c.test type=A
+2026-12-18 20:21:56,099 INFO relay msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 target=c.test ip=127.0.0.4 port=2525
+2026-12-18 20:21:56,100 [c.test] INFO 127.0.0.1:55712 connected
+2026-12-18 20:21:56,100 [c.test] INFO 127.0.0.1:55712 [server b.test] HELLO -> 200
+2026-12-18 20:21:56,101 [c.test] INFO 127.0.0.1:55712 [server b.test] RELAY -> 202
+2026-12-18 20:21:56,102 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:56,102 [c.test] INFO 127.0.0.1:55712 RELAY 9f1e6c04-50d9-4cab-811d-d48db36f14c9: received 1 attachment(s), 1048576 bytes, hashes OK
+2026-12-18 20:21:56,102 [c.test] INFO 127.0.0.1:55712 [server b.test] RELAY -> 409 (msg_id already used for a different email)
+2026-12-18 20:21:56,103 INFO remote delivery msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 target=c.test code=409 reason=msg_id already used for a different email
+2026-12-18 20:21:56,103 [c.test] INFO 127.0.0.1:55712 closing: client closed the connection
+2026-12-18 20:21:56,103 [c.test] INFO 127.0.0.1:55712 disconnected
+2026-12-18 20:21:56,103 INFO peer=('127.0.0.1', 46292) user='bob-6cb7c8ff' command=SEND code=409 msg_id=9f1e6c04-50d9-4cab-811d-d48db36f14c9 reason=msg_id already used for a different email
+2026-12-18 20:21:56,103 INFO peer=('127.0.0.1', 46292) user='bob-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:56,104 [c.test] INFO 127.0.0.1:55720 connected
+2026-12-18 20:21:56,126 [c.test] INFO 127.0.0.1:55720 [carol@c.test] LOGIN -> 200
+2026-12-18 20:21:56,127 [c.test] INFO 127.0.0.1:55720 [carol@c.test] LIST -> 200
+2026-12-18 20:21:56,127 [c.test] INFO 127.0.0.1:55720 [carol@c.test] QUIT -> 200
+2026-12-18 20:21:56,127 [c.test] INFO 127.0.0.1:55720 disconnected
+2026-12-18 20:21:56,129 [c.test] INFO 127.0.0.1:55724 connected
+2026-12-18 20:21:56,146 [c.test] INFO 127.0.0.1:55724 [carol@c.test] LOGIN -> 200
+2026-12-18 20:21:56,147 [c.test] INFO 127.0.0.1:55724 [carol@c.test] SEND -> 202
+2026-12-18 20:21:56,148 [c.test] INFO 127.0.0.1:55724 SEND c271abbb-0b1f-40a2-8bda-13ca48242c14: received 1 attachment(s), 1048576 bytes, hashes OK
+2026-12-18 20:21:56,149 [c.test] INFO cache hit b.test MX
+2026-12-18 20:21:56,149 [c.test] INFO cache hit mail.b.test A
+2026-12-18 20:21:56,149 [c.test] INFO relaying c271abbb-0b1f-40a2-8bda-13ca48242c14 to mail.b.test (127.0.0.3:2525)
+2026-12-18 20:21:56,149 INFO connect peer=('127.0.0.1', 46306)
+2026-12-18 20:21:56,150 INFO peer=('127.0.0.1', 46306) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:56,150 INFO peer=('127.0.0.1', 46306) user=None command=RELAY code=202 msg_id=c271abbb-0b1f-40a2-8bda-13ca48242c14 reason=-
+2026-12-18 20:21:56,152 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:56,152 INFO local delivery type=RELAY msg_id=c271abbb-0b1f-40a2-8bda-13ca48242c14 recipient=bob-6cb7c8ff result=stored
+2026-12-18 20:21:56,152 INFO peer=('127.0.0.1', 46306) user=None command=RELAY code=250 msg_id=c271abbb-0b1f-40a2-8bda-13ca48242c14 reason=-
+2026-12-18 20:21:56,152 [c.test] INFO relay of c271abbb-0b1f-40a2-8bda-13ca48242c14 accepted by mail.b.test
+2026-12-18 20:21:56,153 INFO peer=('127.0.0.1', 46306) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:56,153 [c.test] INFO 127.0.0.1:55724 [carol@c.test] SEND -> 200
+2026-12-18 20:21:56,153 [c.test] INFO 127.0.0.1:55724 [carol@c.test] QUIT -> 200
+2026-12-18 20:21:56,153 [c.test] INFO 127.0.0.1:55724 disconnected
+2026-12-18 20:21:56,154 INFO connect peer=('127.0.0.1', 46310)
+2026-12-18 20:21:56,255 INFO peer=('127.0.0.1', 46310) user='bob-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:56,256 INFO peer=('127.0.0.1', 46310) user='bob-6cb7c8ff' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:56,257 INFO peer=('127.0.0.1', 46310) user='bob-6cb7c8ff' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:21:56,259 INFO send file='sample-1MiB.bin' bytes=1048576 sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be
+2026-12-18 20:21:56,264 INFO peer=('127.0.0.1', 46310) user='bob-6cb7c8ff' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:21:56,265 INFO peer=('127.0.0.1', 46310) user='bob-6cb7c8ff' command=FETCH code=404 msg_id=- reason=Email not found in your inbox
+2026-12-18 20:21:56,265 INFO peer=('127.0.0.1', 46310) user='bob-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:56,265 [c.test] INFO 127.0.0.1:55740 connected
+2026-12-18 20:21:56,282 [c.test] INFO 127.0.0.1:55740 [carol@c.test] LOGIN -> 200
+2026-12-18 20:21:56,284 [c.test] INFO 127.0.0.1:55740 [carol@c.test] SEND -> 202
+2026-12-18 20:21:56,287 [c.test] INFO 127.0.0.1:55740 SEND c271abbb-0b1f-40a2-8bda-13ca48242c14: received 1 attachment(s), 1048576 bytes, hashes OK
+2026-12-18 20:21:56,287 [c.test] INFO cache hit b.test MX
+2026-12-18 20:21:56,287 [c.test] INFO cache hit mail.b.test A
+2026-12-18 20:21:56,287 [c.test] INFO relaying c271abbb-0b1f-40a2-8bda-13ca48242c14 to mail.b.test (127.0.0.3:2525)
+2026-12-18 20:21:56,288 INFO connect peer=('127.0.0.1', 46326)
+2026-12-18 20:21:56,288 INFO peer=('127.0.0.1', 46326) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:56,289 INFO peer=('127.0.0.1', 46326) user=None command=RELAY code=202 msg_id=c271abbb-0b1f-40a2-8bda-13ca48242c14 reason=-
+2026-12-18 20:21:56,291 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:56,291 INFO local delivery type=RELAY msg_id=c271abbb-0b1f-40a2-8bda-13ca48242c14 recipient=bob-6cb7c8ff result=duplicate
+2026-12-18 20:21:56,292 INFO peer=('127.0.0.1', 46326) user=None command=RELAY code=250 msg_id=c271abbb-0b1f-40a2-8bda-13ca48242c14 reason=-
+2026-12-18 20:21:56,292 [c.test] INFO relay of c271abbb-0b1f-40a2-8bda-13ca48242c14 accepted by mail.b.test
+2026-12-18 20:21:56,292 INFO peer=('127.0.0.1', 46326) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:56,292 [c.test] INFO 127.0.0.1:55740 [carol@c.test] SEND -> 200
+2026-12-18 20:21:56,294 [c.test] INFO 127.0.0.1:55740 [carol@c.test] SEND -> 202
+2026-12-18 20:21:56,296 [c.test] INFO 127.0.0.1:55740 SEND c271abbb-0b1f-40a2-8bda-13ca48242c14: received 1 attachment(s), 1048576 bytes, hashes OK
+2026-12-18 20:21:56,296 [c.test] INFO cache hit b.test MX
+2026-12-18 20:21:56,296 [c.test] INFO cache hit mail.b.test A
+2026-12-18 20:21:56,296 [c.test] INFO relaying c271abbb-0b1f-40a2-8bda-13ca48242c14 to mail.b.test (127.0.0.3:2525)
+2026-12-18 20:21:56,296 INFO connect peer=('127.0.0.1', 46336)
+2026-12-18 20:21:56,296 INFO peer=('127.0.0.1', 46336) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:21:56,297 INFO peer=('127.0.0.1', 46336) user=None command=RELAY code=202 msg_id=c271abbb-0b1f-40a2-8bda-13ca48242c14 reason=-
+2026-12-18 20:21:56,299 INFO receive file='sample-1MiB.bin' bytes=1048576 expected_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be actual_sha256=1538c64346ecf8bdcea9fdba59b8ffe6f3ddfce2d9470e3a0c346347b9a3c4be result=ok
+2026-12-18 20:21:56,299 INFO local delivery type=RELAY msg_id=c271abbb-0b1f-40a2-8bda-13ca48242c14 recipient=bob-6cb7c8ff result=conflict
+2026-12-18 20:21:56,299 INFO peer=('127.0.0.1', 46336) user=None command=RELAY code=409 msg_id=c271abbb-0b1f-40a2-8bda-13ca48242c14 reason=msg_id already used
+2026-12-18 20:21:56,300 INFO peer=('127.0.0.1', 46336) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:21:56,300 [c.test] INFO 127.0.0.1:55740 [carol@c.test] SEND -> 409 (msg_id already used)
+2026-12-18 20:21:56,300 [c.test] INFO 127.0.0.1:55740 [carol@c.test] QUIT -> 200
+2026-12-18 20:21:56,300 [c.test] INFO 127.0.0.1:55740 disconnected
+2026-12-18 20:21:56,301 INFO connect peer=('127.0.0.1', 46342)
+2026-12-18 20:21:56,418 INFO peer=('127.0.0.1', 46342) user='bob-6cb7c8ff' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:21:56,418 INFO peer=('127.0.0.1', 46342) user='bob-6cb7c8ff' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:21:56,419 INFO peer=('127.0.0.1', 46342) user='bob-6cb7c8ff' command=QUIT code=200 msg_id=- reason=-

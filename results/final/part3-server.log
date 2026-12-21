@@ -1,0 +1,676 @@
+2026-12-18 20:16:00,357 INFO minimail connect peer=('127.0.0.1', 35070)
+2026-12-18 20:16:00,485 INFO minimail peer=('127.0.0.1', 35070) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:00,486 INFO minimail peer=('127.0.0.1', 35070) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:00,487 INFO minimail connect peer=('127.0.0.1', 43268)
+2026-12-18 20:16:00,623 INFO minimail peer=('127.0.0.1', 43268) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:00,624 INFO minimail peer=('127.0.0.1', 43268) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:00,716 INFO minimail connect peer=('127.0.0.1', 35086)
+2026-12-18 20:16:00,848 INFO minimail peer=('127.0.0.1', 35086) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:00,849 INFO minimail peer=('127.0.0.1', 35086) user='alice' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:00,963 INFO minimail connect peer=('127.0.0.1', 35090)
+2026-12-18 20:16:01,093 INFO minimail peer=('127.0.0.1', 35090) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:01,094 INFO minimail peer=('127.0.0.1', 35090) user='alice' command=SEND code=202 msg_id=98e6abac-8fd7-4469-8e82-175dd2214f42 reason=-
+2026-12-18 20:16:01,094 INFO minimail.attachments receive file='cli.bin' bytes=5 expected_sha256=2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2 actual_sha256=2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2 result=ok
+2026-12-18 20:16:01,094 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:16:01,094 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:16:01,096 INFO minimail.nameserver DNS peer=('127.0.0.1', 39590) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:16:01,097 INFO minimail.dns DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=30
+2026-12-18 20:16:01,097 INFO minimail.dns cache MISS name=mail.b.test type=A
+2026-12-18 20:16:01,097 INFO minimail.dns DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:16:01,097 INFO minimail.nameserver DNS peer=('127.0.0.1', 43924) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:16:01,098 INFO minimail.dns DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=30
+2026-12-18 20:16:01,098 INFO minimail.relay relay msg_id=98e6abac-8fd7-4469-8e82-175dd2214f42 target=b.test ip=127.0.0.3 port=38891
+2026-12-18 20:16:01,098 INFO minimail connect peer=('127.0.0.1', 43278)
+2026-12-18 20:16:01,099 INFO minimail peer=('127.0.0.1', 43278) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:16:01,099 INFO minimail peer=('127.0.0.1', 43278) user=None command=RELAY code=202 msg_id=98e6abac-8fd7-4469-8e82-175dd2214f42 reason=-
+2026-12-18 20:16:01,099 INFO minimail.attachments send file='cli.bin' bytes=5 sha256=2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2
+2026-12-18 20:16:01,100 INFO minimail.attachments receive file='cli.bin' bytes=5 expected_sha256=2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2 actual_sha256=2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2 result=ok
+2026-12-18 20:16:01,100 INFO minimail local delivery type=RELAY msg_id=98e6abac-8fd7-4469-8e82-175dd2214f42 recipient=bob result=stored
+2026-12-18 20:16:01,100 INFO minimail peer=('127.0.0.1', 43278) user=None command=RELAY code=250 msg_id=98e6abac-8fd7-4469-8e82-175dd2214f42 reason=-
+2026-12-18 20:16:01,100 INFO minimail.relay relay accepted msg_id=98e6abac-8fd7-4469-8e82-175dd2214f42 code=250
+2026-12-18 20:16:01,100 INFO minimail remote delivery msg_id=98e6abac-8fd7-4469-8e82-175dd2214f42 target=b.test code=200 reason=None
+2026-12-18 20:16:01,101 INFO minimail peer=('127.0.0.1', 35090) user='alice' command=SEND code=200 msg_id=98e6abac-8fd7-4469-8e82-175dd2214f42 reason=-
+2026-12-18 20:16:01,101 INFO minimail disconnect peer=('127.0.0.1', 43278) user=None reason=Connection closed
+2026-12-18 20:16:01,101 INFO minimail peer=('127.0.0.1', 35090) user='alice' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:01,209 INFO minimail connect peer=('127.0.0.1', 43292)
+2026-12-18 20:16:01,346 INFO minimail peer=('127.0.0.1', 43292) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:01,347 INFO minimail peer=('127.0.0.1', 43292) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:16:01,348 INFO minimail peer=('127.0.0.1', 43292) user='bob' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:01,417 INFO minimail connect peer=('127.0.0.1', 43304)
+2026-12-18 20:16:01,530 INFO minimail peer=('127.0.0.1', 43304) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:01,531 INFO minimail peer=('127.0.0.1', 43304) user='bob' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:16:01,531 INFO minimail.attachments send file='cli.bin' bytes=5 sha256=2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2
+2026-12-18 20:16:01,574 INFO minimail peer=('127.0.0.1', 43304) user='bob' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:01,644 INFO minimail connect peer=('127.0.0.1', 43308)
+2026-12-18 20:16:01,759 INFO minimail peer=('127.0.0.1', 43308) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:01,760 INFO minimail peer=('127.0.0.1', 43308) user='bob' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:16:01,760 INFO minimail peer=('127.0.0.1', 43308) user='bob' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:01,826 INFO minimail connect peer=('127.0.0.1', 34994)
+2026-12-18 20:16:01,932 INFO minimail peer=('127.0.0.1', 34994) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:01,932 INFO minimail peer=('127.0.0.1', 34994) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:01,933 INFO minimail connect peer=('127.0.0.1', 34358)
+2026-12-18 20:16:02,034 INFO minimail peer=('127.0.0.1', 34358) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:02,034 INFO minimail peer=('127.0.0.1', 34358) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:02,037 INFO minimail.attachments receive file='test.bin' bytes=4 expected_sha256=770e607624d689265ca6c44884d0807d9b054d23c473c106c72be9de08b7376c actual_sha256=b5c1fb2efc6d6b4674c2fdcc48ce01b43a3b7c03763c0c3355de0099ee0f8c73 result=hash_mismatch
+2026-12-18 20:16:02,037 INFO minimail.attachments receive file='empty' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:16:02,037 ERROR minimail.client FETCH hash verification failed msg_id=3302f7fc-f7ff-4bdd-9edc-5faaf634f714
+Traceback (most recent call last):
+  File "/workspace/scratch/7a37c964e514/final-work/minimail/client/api.py", line 113, in fetch
+    paths = receive_files(self.sock, metadata, staging)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/7a37c964e514/final-work/minimail/mailserver/attachments.py", line 78, in receive_files
+    raise HashMismatch("SHA-256 mismatch: " + ", ".join(bad))
+mailserver.attachments.HashMismatch: SHA-256 mismatch: test.bin
+2026-12-18 20:16:02,129 INFO minimail connect peer=('127.0.0.1', 40514)
+2026-12-18 20:16:02,244 INFO minimail peer=('127.0.0.1', 40514) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:02,245 INFO minimail peer=('127.0.0.1', 40514) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:02,246 INFO minimail connect peer=('127.0.0.1', 50998)
+2026-12-18 20:16:02,349 INFO minimail peer=('127.0.0.1', 50998) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:02,349 INFO minimail peer=('127.0.0.1', 50998) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:02,350 INFO minimail connect peer=('127.0.0.1', 40524)
+2026-12-18 20:16:02,448 INFO minimail peer=('127.0.0.1', 40524) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:02,449 INFO minimail peer=('127.0.0.1', 40524) user='alice' command=SEND code=202 msg_id=5d9482f3-8f36-4a7e-bea0-f67d52f05214 reason=-
+2026-12-18 20:16:02,449 WARNING minimail attachment receive interrupted msg_id=5d9482f3-8f36-4a7e-bea0-f67d52f05214 reason=Connection closed during attachment receive
+2026-12-18 20:16:02,449 INFO minimail disconnect peer=('127.0.0.1', 40524) user='alice' reason=Connection closed during attachment receive
+2026-12-18 20:16:02,450 INFO minimail connect peer=('127.0.0.1', 51002)
+2026-12-18 20:16:02,450 INFO minimail peer=('127.0.0.1', 51002) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:16:02,451 INFO minimail peer=('127.0.0.1', 51002) user=None command=RELAY code=202 msg_id=0af02d90-9348-473c-afbd-dd3ff1985d37 reason=-
+2026-12-18 20:16:02,451 WARNING minimail attachment receive interrupted msg_id=0af02d90-9348-473c-afbd-dd3ff1985d37 reason=Connection closed during attachment receive
+2026-12-18 20:16:02,451 INFO minimail disconnect peer=('127.0.0.1', 51002) user=None reason=Connection closed during attachment receive
+2026-12-18 20:16:02,472 INFO minimail connect peer=('127.0.0.1', 40532)
+2026-12-18 20:16:02,577 INFO minimail peer=('127.0.0.1', 40532) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:02,577 INFO minimail peer=('127.0.0.1', 40532) user='alice' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:16:02,578 INFO minimail connect peer=('127.0.0.1', 51014)
+2026-12-18 20:16:02,677 INFO minimail peer=('127.0.0.1', 51014) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:02,680 INFO minimail peer=('127.0.0.1', 51014) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:16:02,680 INFO minimail disconnect peer=('127.0.0.1', 51014) user='bob' reason=Connection closed
+2026-12-18 20:16:02,680 INFO minimail disconnect peer=('127.0.0.1', 40532) user='alice' reason=Connection closed
+2026-12-18 20:16:02,735 INFO minimail connect peer=('127.0.0.1', 40004)
+2026-12-18 20:16:02,836 INFO minimail peer=('127.0.0.1', 40004) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:02,836 INFO minimail peer=('127.0.0.1', 40004) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:02,837 INFO minimail connect peer=('127.0.0.1', 49708)
+2026-12-18 20:16:02,958 INFO minimail peer=('127.0.0.1', 49708) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:02,959 INFO minimail peer=('127.0.0.1', 49708) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:02,993 INFO minimail connect peer=('127.0.0.1', 40020)
+2026-12-18 20:16:03,090 INFO minimail peer=('127.0.0.1', 40020) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:03,092 INFO minimail.client SEND msg_id=5e8675c5-5e81-4d47-ae7f-418d6190cd09 recipient=bob@b.test attachments=[{'name': 'file.bin', 'size': 1048576, 'sha256': '3d20c028785fca0e8479ae68aa894748b48dc0b6a37d315cde97c9bf831fbf1a'}]
+2026-12-18 20:16:03,092 INFO minimail peer=('127.0.0.1', 40020) user='alice' command=SEND code=202 msg_id=5e8675c5-5e81-4d47-ae7f-418d6190cd09 reason=-
+2026-12-18 20:16:03,097 INFO minimail.attachments send file='file.bin' bytes=1048576 sha256=3d20c028785fca0e8479ae68aa894748b48dc0b6a37d315cde97c9bf831fbf1a
+2026-12-18 20:16:03,099 INFO minimail.attachments receive file='file.bin' bytes=1048576 expected_sha256=3d20c028785fca0e8479ae68aa894748b48dc0b6a37d315cde97c9bf831fbf1a actual_sha256=3d20c028785fca0e8479ae68aa894748b48dc0b6a37d315cde97c9bf831fbf1a result=ok
+2026-12-18 20:16:03,099 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:16:03,099 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:16:03,100 INFO minimail.nameserver DNS peer=('127.0.0.1', 34314) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:16:03,100 INFO minimail.dns DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=30
+2026-12-18 20:16:03,100 INFO minimail.dns cache MISS name=mail.b.test type=A
+2026-12-18 20:16:03,100 INFO minimail.dns DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:16:03,100 INFO minimail.nameserver DNS peer=('127.0.0.1', 47551) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:16:03,100 INFO minimail.dns DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=30
+2026-12-18 20:16:03,101 INFO minimail.relay relay msg_id=5e8675c5-5e81-4d47-ae7f-418d6190cd09 target=b.test ip=127.0.0.3 port=46001
+2026-12-18 20:16:03,102 INFO minimail remote delivery msg_id=5e8675c5-5e81-4d47-ae7f-418d6190cd09 target=b.test code=451 reason=Destination RELAY attachment transfer failed: [Errno 32] Broken pipe
+2026-12-18 20:16:03,103 INFO minimail peer=('127.0.0.1', 40020) user='alice' command=SEND code=451 msg_id=5e8675c5-5e81-4d47-ae7f-418d6190cd09 reason=Destination RELAY attachment transfer failed: [Errno 32] Broken pipe
+2026-12-18 20:16:03,103 INFO minimail.client SEND result msg_id=5e8675c5-5e81-4d47-ae7f-418d6190cd09 code=451 reason=Destination RELAY attachment transfer failed: [Errno 32] Broken pipe
+2026-12-18 20:16:03,105 INFO minimail disconnect peer=('127.0.0.1', 40020) user='alice' reason=Connection closed
+2026-12-18 20:16:03,169 INFO minimail connect peer=('127.0.0.1', 51496)
+2026-12-18 20:16:03,301 INFO minimail peer=('127.0.0.1', 51496) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:03,302 INFO minimail peer=('127.0.0.1', 51496) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:03,302 INFO minimail connect peer=('127.0.0.1', 43598)
+2026-12-18 20:16:03,422 INFO minimail peer=('127.0.0.1', 43598) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:03,422 INFO minimail peer=('127.0.0.1', 43598) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:03,425 INFO minimail connect peer=('127.0.0.1', 51512)
+2026-12-18 20:16:03,541 INFO minimail peer=('127.0.0.1', 51512) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:03,541 INFO minimail peer=('127.0.0.1', 51512) user='alice' command=SEND code=400 msg_id=35240127-8015-4f3d-9475-b50bd869938a reason=Attachment name must be a filename without a path
+2026-12-18 20:16:03,542 INFO minimail peer=('127.0.0.1', 51512) user='alice' command=SEND code=400 msg_id=950e64d6-1af3-4d2b-8aaa-9cd096b9eb68 reason=Attachment size must be a nonnegative integer
+2026-12-18 20:16:03,543 INFO minimail peer=('127.0.0.1', 51512) user='alice' command=SEND code=400 msg_id=5a31eea3-7a87-4bd0-a3d9-d7490da54e72 reason=Attachment size must be a nonnegative integer
+2026-12-18 20:16:03,543 INFO minimail peer=('127.0.0.1', 51512) user='alice' command=SEND code=400 msg_id=ba4755d3-8ba4-4632-af07-2189b15abb91 reason=Attachment sha256 must be 64 lowercase hex characters
+2026-12-18 20:16:03,543 INFO minimail peer=('127.0.0.1', 51512) user='alice' command=SEND code=400 msg_id=52a66a03-df87-40bd-9028-0a10f2639983 reason=Attachment size must be a nonnegative integer
+2026-12-18 20:16:03,544 INFO minimail peer=('127.0.0.1', 51512) user='alice' command=SEND code=550 msg_id=3d748e50-6f3c-45e5-abf5-0e690fe6cc4b reason=Recipient not found
+2026-12-18 20:16:03,544 INFO minimail peer=('127.0.0.1', 51512) user='alice' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:16:03,544 INFO minimail disconnect peer=('127.0.0.1', 51512) user='alice' reason=Connection closed
+2026-12-18 20:16:03,596 INFO minimail connect peer=('127.0.0.1', 56586)
+2026-12-18 20:16:03,739 INFO minimail peer=('127.0.0.1', 56586) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:03,741 INFO minimail peer=('127.0.0.1', 56586) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:03,745 INFO minimail connect peer=('127.0.0.1', 43254)
+2026-12-18 20:16:03,853 INFO minimail peer=('127.0.0.1', 43254) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:03,854 INFO minimail peer=('127.0.0.1', 43254) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:03,855 INFO minimail connect peer=('127.0.0.1', 56590)
+2026-12-18 20:16:03,982 INFO minimail peer=('127.0.0.1', 56590) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:03,983 INFO minimail.client SEND msg_id=fd53ecd1-2d05-4b6c-aafc-cfafa65231ad recipient=alice@a.test attachments=[{'name': 'local.txt', 'size': 16, 'sha256': '46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5'}]
+2026-12-18 20:16:03,984 INFO minimail peer=('127.0.0.1', 56590) user='alice' command=SEND code=202 msg_id=fd53ecd1-2d05-4b6c-aafc-cfafa65231ad reason=-
+2026-12-18 20:16:03,984 INFO minimail.attachments send file='local.txt' bytes=16 sha256=46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5
+2026-12-18 20:16:03,984 INFO minimail.attachments receive file='local.txt' bytes=16 expected_sha256=46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5 actual_sha256=46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5 result=ok
+2026-12-18 20:16:03,985 INFO minimail local delivery type=SEND msg_id=fd53ecd1-2d05-4b6c-aafc-cfafa65231ad recipient=alice result=stored
+2026-12-18 20:16:03,985 INFO minimail peer=('127.0.0.1', 56590) user='alice' command=SEND code=200 msg_id=fd53ecd1-2d05-4b6c-aafc-cfafa65231ad reason=-
+2026-12-18 20:16:03,985 INFO minimail.client SEND result msg_id=fd53ecd1-2d05-4b6c-aafc-cfafa65231ad code=200 reason=-
+2026-12-18 20:16:03,986 INFO minimail peer=('127.0.0.1', 56590) user='alice' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:16:03,986 INFO minimail.attachments send file='local.txt' bytes=16 sha256=46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5
+2026-12-18 20:16:04,030 INFO minimail.attachments receive file='local.txt' bytes=16 expected_sha256=46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5 actual_sha256=46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5 result=ok
+2026-12-18 20:16:04,030 INFO minimail disconnect peer=('127.0.0.1', 56590) user='alice' reason=Connection closed
+2026-12-18 20:16:04,078 INFO minimail connect peer=('127.0.0.1', 52480)
+2026-12-18 20:16:04,215 INFO minimail peer=('127.0.0.1', 52480) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:04,215 INFO minimail peer=('127.0.0.1', 52480) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:04,216 INFO minimail connect peer=('127.0.0.1', 51114)
+2026-12-18 20:16:04,340 INFO minimail peer=('127.0.0.1', 51114) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:04,340 INFO minimail peer=('127.0.0.1', 51114) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:04,348 INFO minimail connect peer=('127.0.0.1', 52484)
+2026-12-18 20:16:04,462 INFO minimail peer=('127.0.0.1', 52484) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:04,464 INFO minimail connect peer=('127.0.0.1', 51116)
+2026-12-18 20:16:04,591 INFO minimail peer=('127.0.0.1', 51116) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:04,592 INFO minimail.client SEND msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 recipient=bob@b.test attachments=[{'name': 'binary.bin', 'size': 1048576, 'sha256': 'cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99'}, {'name': 'empty.txt', 'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, {'name': 'binary.bin', 'size': 3, 'sha256': '712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50'}]
+2026-12-18 20:16:04,593 INFO minimail peer=('127.0.0.1', 52484) user='alice' command=SEND code=202 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,594 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99
+2026-12-18 20:16:04,595 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:16:04,595 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:16:04,595 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 actual_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 result=ok
+2026-12-18 20:16:04,595 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:16:04,595 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:16:04,595 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:16:04,596 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:16:04,596 INFO minimail.nameserver DNS peer=('127.0.0.1', 47073) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:16:04,596 INFO minimail.dns DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=30
+2026-12-18 20:16:04,596 INFO minimail.dns cache MISS name=mail.b.test type=A
+2026-12-18 20:16:04,596 INFO minimail.dns DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:16:04,597 INFO minimail.nameserver DNS peer=('127.0.0.1', 45655) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:16:04,597 INFO minimail.dns DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=30
+2026-12-18 20:16:04,597 INFO minimail.relay relay msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 target=b.test ip=127.0.0.3 port=44259
+2026-12-18 20:16:04,598 INFO minimail connect peer=('127.0.0.1', 34318)
+2026-12-18 20:16:04,598 INFO minimail peer=('127.0.0.1', 34318) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:16:04,598 INFO minimail peer=('127.0.0.1', 34318) user=None command=RELAY code=202 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,600 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99
+2026-12-18 20:16:04,600 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:16:04,600 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:16:04,600 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 actual_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 result=ok
+2026-12-18 20:16:04,600 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:16:04,600 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:16:04,601 INFO minimail local delivery type=RELAY msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 recipient=bob result=stored
+2026-12-18 20:16:04,601 INFO minimail peer=('127.0.0.1', 34318) user=None command=RELAY code=250 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,601 INFO minimail.relay relay accepted msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 code=250
+2026-12-18 20:16:04,601 INFO minimail disconnect peer=('127.0.0.1', 34318) user=None reason=Connection closed
+2026-12-18 20:16:04,602 INFO minimail remote delivery msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 target=b.test code=200 reason=None
+2026-12-18 20:16:04,602 INFO minimail peer=('127.0.0.1', 52484) user='alice' command=SEND code=200 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,602 INFO minimail.client SEND result msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 code=200 reason=-
+2026-12-18 20:16:04,603 INFO minimail.client SEND msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 recipient=bob@b.test attachments=[{'name': 'binary.bin', 'size': 1048576, 'sha256': 'cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99'}, {'name': 'empty.txt', 'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, {'name': 'binary.bin', 'size': 3, 'sha256': '712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50'}]
+2026-12-18 20:16:04,603 INFO minimail peer=('127.0.0.1', 52484) user='alice' command=SEND code=202 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,605 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99
+2026-12-18 20:16:04,605 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:16:04,605 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:16:04,606 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 actual_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 result=ok
+2026-12-18 20:16:04,606 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:16:04,606 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:16:04,606 INFO minimail.dns cache HIT name=b.test type=MX
+2026-12-18 20:16:04,606 INFO minimail.dns cache HIT name=mail.b.test type=A
+2026-12-18 20:16:04,606 INFO minimail.relay relay msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 target=b.test ip=127.0.0.3 port=44259
+2026-12-18 20:16:04,606 INFO minimail connect peer=('127.0.0.1', 34328)
+2026-12-18 20:16:04,606 INFO minimail peer=('127.0.0.1', 34328) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:16:04,609 INFO minimail peer=('127.0.0.1', 34328) user=None command=RELAY code=202 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,611 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99
+2026-12-18 20:16:04,611 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:16:04,611 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:16:04,612 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 actual_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 result=ok
+2026-12-18 20:16:04,612 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:16:04,612 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:16:04,612 INFO minimail local delivery type=RELAY msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 recipient=bob result=duplicate
+2026-12-18 20:16:04,613 INFO minimail peer=('127.0.0.1', 34328) user=None command=RELAY code=250 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,613 INFO minimail.relay relay accepted msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 code=250
+2026-12-18 20:16:04,613 INFO minimail remote delivery msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 target=b.test code=200 reason=None
+2026-12-18 20:16:04,613 INFO minimail disconnect peer=('127.0.0.1', 34328) user=None reason=Connection closed
+2026-12-18 20:16:04,613 INFO minimail peer=('127.0.0.1', 52484) user='alice' command=SEND code=200 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,613 INFO minimail.client SEND result msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 code=200 reason=-
+2026-12-18 20:16:04,614 INFO minimail peer=('127.0.0.1', 51116) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:16:04,615 INFO minimail.client SEND msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 recipient=bob@b.test attachments=[{'name': 'binary.bin', 'size': 1048576, 'sha256': 'cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99'}, {'name': 'empty.txt', 'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, {'name': 'binary.bin', 'size': 3, 'sha256': '712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50'}]
+2026-12-18 20:16:04,615 INFO minimail peer=('127.0.0.1', 52484) user='alice' command=SEND code=202 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,617 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99
+2026-12-18 20:16:04,617 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:16:04,617 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:16:04,619 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 actual_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 result=ok
+2026-12-18 20:16:04,619 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:16:04,619 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:16:04,619 INFO minimail.dns cache HIT name=b.test type=MX
+2026-12-18 20:16:04,619 INFO minimail.dns cache HIT name=mail.b.test type=A
+2026-12-18 20:16:04,619 INFO minimail.relay relay msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 target=b.test ip=127.0.0.3 port=44259
+2026-12-18 20:16:04,621 INFO minimail connect peer=('127.0.0.1', 34344)
+2026-12-18 20:16:04,621 INFO minimail peer=('127.0.0.1', 34344) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:16:04,623 INFO minimail peer=('127.0.0.1', 34344) user=None command=RELAY code=202 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,624 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99
+2026-12-18 20:16:04,624 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:16:04,624 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:16:04,626 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 actual_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 result=ok
+2026-12-18 20:16:04,626 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:16:04,626 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:16:04,626 INFO minimail local delivery type=RELAY msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 recipient=bob result=conflict
+2026-12-18 20:16:04,626 INFO minimail peer=('127.0.0.1', 34344) user=None command=RELAY code=409 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=msg_id already used
+2026-12-18 20:16:04,626 INFO minimail remote delivery msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 target=b.test code=409 reason=msg_id already used
+2026-12-18 20:16:04,626 INFO minimail disconnect peer=('127.0.0.1', 34344) user=None reason=Connection closed
+2026-12-18 20:16:04,627 INFO minimail peer=('127.0.0.1', 52484) user='alice' command=SEND code=409 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=msg_id already used
+2026-12-18 20:16:04,627 INFO minimail.client SEND result msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 code=409 reason=msg_id already used
+2026-12-18 20:16:04,627 INFO minimail disconnect peer=('127.0.0.1', 51116) user='bob' reason=Connection closed
+2026-12-18 20:16:04,652 INFO minimail connect peer=('127.0.0.1', 34354)
+2026-12-18 20:16:04,762 INFO minimail peer=('127.0.0.1', 34354) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:04,763 INFO minimail peer=('127.0.0.1', 34354) user='bob' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:16:04,765 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99
+2026-12-18 20:16:04,765 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:16:04,765 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:16:04,766 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 actual_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 result=ok
+2026-12-18 20:16:04,766 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:16:04,806 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:16:04,811 INFO minimail peer=('127.0.0.1', 34354) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:16:04,811 INFO minimail peer=('127.0.0.1', 34354) user='bob' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:16:04,812 INFO minimail peer=('127.0.0.1', 34354) user='bob' command=FETCH code=404 msg_id=- reason=Email not found in your inbox
+2026-12-18 20:16:04,813 INFO minimail.client SEND msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 recipient=bob@b.test attachments=[{'name': 'binary.bin', 'size': 1048576, 'sha256': 'cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99'}, {'name': 'empty.txt', 'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, {'name': 'binary.bin', 'size': 3, 'sha256': '712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50'}]
+2026-12-18 20:16:04,813 INFO minimail peer=('127.0.0.1', 52484) user='alice' command=SEND code=202 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,814 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99
+2026-12-18 20:16:04,814 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:16:04,814 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:16:04,815 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 actual_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 result=ok
+2026-12-18 20:16:04,815 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:16:04,858 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:16:04,858 INFO minimail.dns cache HIT name=b.test type=MX
+2026-12-18 20:16:04,858 INFO minimail.dns cache HIT name=mail.b.test type=A
+2026-12-18 20:16:04,858 INFO minimail.relay relay msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 target=b.test ip=127.0.0.3 port=44259
+2026-12-18 20:16:04,858 INFO minimail connect peer=('127.0.0.1', 34370)
+2026-12-18 20:16:04,859 INFO minimail peer=('127.0.0.1', 34370) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:16:04,859 INFO minimail peer=('127.0.0.1', 34370) user=None command=RELAY code=202 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,860 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99
+2026-12-18 20:16:04,860 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:16:04,860 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:16:04,861 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 actual_sha256=cc1af7b2bb863f1d58aec026eb1331885b407f0c40190254a7ab7411772e4c99 result=ok
+2026-12-18 20:16:04,861 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:16:04,861 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:16:04,862 INFO minimail local delivery type=RELAY msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 recipient=bob result=duplicate
+2026-12-18 20:16:04,862 INFO minimail peer=('127.0.0.1', 34370) user=None command=RELAY code=250 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,862 INFO minimail.relay relay accepted msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 code=250
+2026-12-18 20:16:04,862 INFO minimail remote delivery msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 target=b.test code=200 reason=None
+2026-12-18 20:16:04,862 INFO minimail disconnect peer=('127.0.0.1', 34370) user=None reason=Connection closed
+2026-12-18 20:16:04,862 INFO minimail peer=('127.0.0.1', 52484) user='alice' command=SEND code=200 msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 reason=-
+2026-12-18 20:16:04,862 INFO minimail.client SEND result msg_id=cd71b445-0419-470e-88a3-20ef6ee23984 code=200 reason=-
+2026-12-18 20:16:04,863 INFO minimail peer=('127.0.0.1', 34354) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:16:04,863 INFO minimail disconnect peer=('127.0.0.1', 34354) user='bob' reason=Connection closed
+2026-12-18 20:16:04,863 INFO minimail disconnect peer=('127.0.0.1', 52484) user='alice' reason=Connection closed
+2026-12-18 20:16:04,904 INFO minimail connect peer=('127.0.0.1', 58260)
+2026-12-18 20:16:05,007 INFO minimail peer=('127.0.0.1', 58260) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:05,007 INFO minimail peer=('127.0.0.1', 58260) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:05,008 INFO minimail connect peer=('127.0.0.1', 52080)
+2026-12-18 20:16:05,115 INFO minimail peer=('127.0.0.1', 52080) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:05,115 INFO minimail peer=('127.0.0.1', 52080) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:05,116 INFO minimail connect peer=('127.0.0.1', 58264)
+2026-12-18 20:16:05,214 INFO minimail peer=('127.0.0.1', 58264) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:05,216 INFO minimail peer=('127.0.0.1', 58264) user='alice' command=SEND code=202 msg_id=1598777a-3749-408b-9408-a55df6a31c2c reason=-
+2026-12-18 20:16:15,228 WARNING minimail attachment receive interrupted msg_id=1598777a-3749-408b-9408-a55df6a31c2c reason=timed out
+2026-12-18 20:16:15,229 INFO minimail timeout peer=('127.0.0.1', 58264) user='alice'
+2026-12-18 20:16:15,230 INFO minimail connect peer=('127.0.0.1', 36622)
+2026-12-18 20:16:15,333 INFO minimail peer=('127.0.0.1', 36622) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:15,333 INFO minimail peer=('127.0.0.1', 36622) user='alice' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:16:15,334 INFO minimail disconnect peer=('127.0.0.1', 36622) user='alice' reason=Connection closed
+2026-12-18 20:16:15,365 INFO minimail connect peer=('127.0.0.1', 42042)
+2026-12-18 20:16:15,464 INFO minimail peer=('127.0.0.1', 42042) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:15,465 INFO minimail peer=('127.0.0.1', 42042) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:15,465 INFO minimail connect peer=('127.0.0.1', 52206)
+2026-12-18 20:16:15,566 INFO minimail peer=('127.0.0.1', 52206) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:16:15,566 INFO minimail peer=('127.0.0.1', 52206) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:16:15,567 INFO minimail connect peer=('127.0.0.1', 42050)
+2026-12-18 20:16:15,671 INFO minimail peer=('127.0.0.1', 42050) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:16:15,672 INFO minimail peer=('127.0.0.1', 42050) user='alice' command=SEND code=202 msg_id=71f302c1-acec-442d-86cf-6b44130d77b5 reason=-
+2026-12-18 20:16:15,673 INFO minimail.attachments receive file='wrong' bytes=3 expected_sha256=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad actual_sha256=2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1 result=hash_mismatch
+2026-12-18 20:16:15,673 INFO minimail.attachments receive file='second' bytes=5 expected_sha256=5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5 actual_sha256=5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5 result=ok
+2026-12-18 20:16:15,673 WARNING minimail attachment hash failure msg_id=71f302c1-acec-442d-86cf-6b44130d77b5 reason=SHA-256 mismatch: wrong
+2026-12-18 20:16:15,673 INFO minimail peer=('127.0.0.1', 42050) user='alice' command=SEND code=451 msg_id=71f302c1-acec-442d-86cf-6b44130d77b5 reason=SHA-256 mismatch: wrong
+2026-12-18 20:16:15,673 INFO minimail peer=('127.0.0.1', 42050) user='alice' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:16:15,714 INFO minimail disconnect peer=('127.0.0.1', 42050) user='alice' reason=Connection closed
+2026-12-18 20:17:23,050 INFO minimail connect peer=('127.0.0.1', 46206)
+2026-12-18 20:17:23,157 INFO minimail peer=('127.0.0.1', 46206) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:23,157 INFO minimail peer=('127.0.0.1', 46206) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:23,158 INFO minimail connect peer=('127.0.0.1', 40758)
+2026-12-18 20:17:23,255 INFO minimail peer=('127.0.0.1', 40758) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:23,256 INFO minimail peer=('127.0.0.1', 40758) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:23,363 INFO minimail connect peer=('127.0.0.1', 46212)
+2026-12-18 20:17:23,482 INFO minimail peer=('127.0.0.1', 46212) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:23,482 INFO minimail peer=('127.0.0.1', 46212) user='alice' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:23,600 INFO minimail connect peer=('127.0.0.1', 46222)
+2026-12-18 20:17:23,700 INFO minimail peer=('127.0.0.1', 46222) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:23,701 INFO minimail peer=('127.0.0.1', 46222) user='alice' command=SEND code=202 msg_id=559946b0-56b7-4379-8cac-720b7c3a89f9 reason=-
+2026-12-18 20:17:23,701 INFO minimail.attachments receive file='cli.bin' bytes=5 expected_sha256=2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2 actual_sha256=2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2 result=ok
+2026-12-18 20:17:23,701 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:17:23,701 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:17:23,702 INFO minimail.nameserver DNS peer=('127.0.0.1', 58807) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:17:23,702 INFO minimail.dns DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=30
+2026-12-18 20:17:23,702 INFO minimail.dns cache MISS name=mail.b.test type=A
+2026-12-18 20:17:23,702 INFO minimail.dns DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:17:23,703 INFO minimail.nameserver DNS peer=('127.0.0.1', 57914) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:17:23,703 INFO minimail.dns DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=30
+2026-12-18 20:17:23,703 INFO minimail.relay relay msg_id=559946b0-56b7-4379-8cac-720b7c3a89f9 target=b.test ip=127.0.0.3 port=40209
+2026-12-18 20:17:23,703 INFO minimail connect peer=('127.0.0.1', 40770)
+2026-12-18 20:17:23,704 INFO minimail peer=('127.0.0.1', 40770) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:17:23,704 INFO minimail peer=('127.0.0.1', 40770) user=None command=RELAY code=202 msg_id=559946b0-56b7-4379-8cac-720b7c3a89f9 reason=-
+2026-12-18 20:17:23,704 INFO minimail.attachments send file='cli.bin' bytes=5 sha256=2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2
+2026-12-18 20:17:23,704 INFO minimail.attachments receive file='cli.bin' bytes=5 expected_sha256=2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2 actual_sha256=2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2 result=ok
+2026-12-18 20:17:23,705 INFO minimail local delivery type=RELAY msg_id=559946b0-56b7-4379-8cac-720b7c3a89f9 recipient=bob result=stored
+2026-12-18 20:17:23,705 INFO minimail peer=('127.0.0.1', 40770) user=None command=RELAY code=250 msg_id=559946b0-56b7-4379-8cac-720b7c3a89f9 reason=-
+2026-12-18 20:17:23,705 INFO minimail.relay relay accepted msg_id=559946b0-56b7-4379-8cac-720b7c3a89f9 code=250
+2026-12-18 20:17:23,705 INFO minimail remote delivery msg_id=559946b0-56b7-4379-8cac-720b7c3a89f9 target=b.test code=200 reason=None
+2026-12-18 20:17:23,705 INFO minimail disconnect peer=('127.0.0.1', 40770) user=None reason=Connection closed
+2026-12-18 20:17:23,706 INFO minimail peer=('127.0.0.1', 46222) user='alice' command=SEND code=200 msg_id=559946b0-56b7-4379-8cac-720b7c3a89f9 reason=-
+2026-12-18 20:17:23,706 INFO minimail peer=('127.0.0.1', 46222) user='alice' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:23,772 INFO minimail connect peer=('127.0.0.1', 40774)
+2026-12-18 20:17:23,882 INFO minimail peer=('127.0.0.1', 40774) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:23,884 INFO minimail peer=('127.0.0.1', 40774) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:17:23,884 INFO minimail peer=('127.0.0.1', 40774) user='bob' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:23,953 INFO minimail connect peer=('127.0.0.1', 40776)
+2026-12-18 20:17:24,072 INFO minimail peer=('127.0.0.1', 40776) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:24,073 INFO minimail peer=('127.0.0.1', 40776) user='bob' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:17:24,073 INFO minimail.attachments send file='cli.bin' bytes=5 sha256=2ba7789f6d68e79d16d05174cb49dadb6176395696d970aaad56d9a2a75532b2
+2026-12-18 20:17:24,117 INFO minimail peer=('127.0.0.1', 40776) user='bob' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:24,225 INFO minimail connect peer=('127.0.0.1', 40788)
+2026-12-18 20:17:24,342 INFO minimail peer=('127.0.0.1', 40788) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:24,343 INFO minimail peer=('127.0.0.1', 40788) user='bob' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:17:24,343 INFO minimail peer=('127.0.0.1', 40788) user='bob' command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:24,405 INFO minimail connect peer=('127.0.0.1', 43240)
+2026-12-18 20:17:24,510 INFO minimail peer=('127.0.0.1', 43240) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:24,510 INFO minimail peer=('127.0.0.1', 43240) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:24,511 INFO minimail connect peer=('127.0.0.1', 47156)
+2026-12-18 20:17:24,624 INFO minimail peer=('127.0.0.1', 47156) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:24,624 INFO minimail peer=('127.0.0.1', 47156) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:24,626 INFO minimail.attachments receive file='test.bin' bytes=4 expected_sha256=770e607624d689265ca6c44884d0807d9b054d23c473c106c72be9de08b7376c actual_sha256=b5c1fb2efc6d6b4674c2fdcc48ce01b43a3b7c03763c0c3355de0099ee0f8c73 result=hash_mismatch
+2026-12-18 20:17:24,626 INFO minimail.attachments receive file='empty' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:17:24,626 ERROR minimail.client FETCH hash verification failed msg_id=7d0eff9d-745d-4580-a5a8-5fc239ed0729
+Traceback (most recent call last):
+  File "/workspace/scratch/7a37c964e514/final-work/minimail/client/api.py", line 113, in fetch
+    paths = receive_files(self.sock, metadata, staging)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/7a37c964e514/final-work/minimail/mailserver/attachments.py", line 78, in receive_files
+    raise HashMismatch("SHA-256 mismatch: " + ", ".join(bad))
+mailserver.attachments.HashMismatch: SHA-256 mismatch: test.bin
+2026-12-18 20:17:24,704 INFO minimail connect peer=('127.0.0.1', 33208)
+2026-12-18 20:17:24,833 INFO minimail peer=('127.0.0.1', 33208) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:24,834 INFO minimail peer=('127.0.0.1', 33208) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:24,836 INFO minimail connect peer=('127.0.0.1', 36198)
+2026-12-18 20:17:24,964 INFO minimail peer=('127.0.0.1', 36198) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:24,964 INFO minimail peer=('127.0.0.1', 36198) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:24,965 INFO minimail connect peer=('127.0.0.1', 33214)
+2026-12-18 20:17:25,074 INFO minimail peer=('127.0.0.1', 33214) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:25,075 INFO minimail peer=('127.0.0.1', 33214) user='alice' command=SEND code=202 msg_id=042d694b-791b-4ce7-849a-c957b213d50d reason=-
+2026-12-18 20:17:25,076 WARNING minimail attachment receive interrupted msg_id=042d694b-791b-4ce7-849a-c957b213d50d reason=Connection closed during attachment receive
+2026-12-18 20:17:25,076 INFO minimail disconnect peer=('127.0.0.1', 33214) user='alice' reason=Connection closed during attachment receive
+2026-12-18 20:17:25,076 INFO minimail connect peer=('127.0.0.1', 36212)
+2026-12-18 20:17:25,077 INFO minimail peer=('127.0.0.1', 36212) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:17:25,078 INFO minimail peer=('127.0.0.1', 36212) user=None command=RELAY code=202 msg_id=f952d18a-5e69-46fa-a55e-76d5d1c97e2c reason=-
+2026-12-18 20:17:25,079 WARNING minimail attachment receive interrupted msg_id=f952d18a-5e69-46fa-a55e-76d5d1c97e2c reason=Connection closed during attachment receive
+2026-12-18 20:17:25,079 INFO minimail disconnect peer=('127.0.0.1', 36212) user=None reason=Connection closed during attachment receive
+2026-12-18 20:17:25,080 INFO minimail connect peer=('127.0.0.1', 33218)
+2026-12-18 20:17:25,180 INFO minimail peer=('127.0.0.1', 33218) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:25,181 INFO minimail peer=('127.0.0.1', 33218) user='alice' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:17:25,181 INFO minimail connect peer=('127.0.0.1', 36218)
+2026-12-18 20:17:25,294 INFO minimail peer=('127.0.0.1', 36218) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:25,296 INFO minimail peer=('127.0.0.1', 36218) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:17:25,296 INFO minimail disconnect peer=('127.0.0.1', 36218) user='bob' reason=Connection closed
+2026-12-18 20:17:25,296 INFO minimail disconnect peer=('127.0.0.1', 33218) user='alice' reason=Connection closed
+2026-12-18 20:17:25,339 INFO minimail connect peer=('127.0.0.1', 37990)
+2026-12-18 20:17:25,465 INFO minimail peer=('127.0.0.1', 37990) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:25,466 INFO minimail peer=('127.0.0.1', 37990) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:25,467 INFO minimail connect peer=('127.0.0.1', 39724)
+2026-12-18 20:17:25,587 INFO minimail peer=('127.0.0.1', 39724) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:25,588 INFO minimail peer=('127.0.0.1', 39724) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:25,608 INFO minimail connect peer=('127.0.0.1', 39734)
+2026-12-18 20:17:25,608 INFO minimail peer=('127.0.0.1', 39734) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:17:25,609 INFO minimail peer=('127.0.0.1', 39734) user=None command=RELAY code=202 msg_id=c2b45607-6881-4317-96b6-6b5af6252f9f reason=-
+2026-12-18 20:17:25,610 INFO minimail connect peer=('127.0.0.1', 39750)
+2026-12-18 20:17:25,784 INFO minimail peer=('127.0.0.1', 39750) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:25,785 INFO minimail peer=('127.0.0.1', 39750) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:17:25,789 INFO minimail disconnect peer=('127.0.0.1', 39750) user='bob' reason=Connection closed
+2026-12-18 20:17:25,802 INFO minimail.attachments receive file='large.bin' bytes=2097152 expected_sha256=0e62d9856c18cf9512a8f204a37aed87afaba5550d2e868670b83685402a32de actual_sha256=0e62d9856c18cf9512a8f204a37aed87afaba5550d2e868670b83685402a32de result=ok
+2026-12-18 20:17:25,804 INFO minimail local delivery type=RELAY msg_id=c2b45607-6881-4317-96b6-6b5af6252f9f recipient=bob result=stored
+2026-12-18 20:17:25,804 INFO minimail peer=('127.0.0.1', 39734) user=None command=RELAY code=250 msg_id=c2b45607-6881-4317-96b6-6b5af6252f9f reason=-
+2026-12-18 20:17:25,805 INFO minimail disconnect peer=('127.0.0.1', 39734) user=None reason=Connection closed
+2026-12-18 20:17:25,806 INFO minimail connect peer=('127.0.0.1', 39760)
+2026-12-18 20:17:25,954 INFO minimail peer=('127.0.0.1', 39760) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:25,956 INFO minimail peer=('127.0.0.1', 39760) user='bob' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:17:25,957 WARNING minimail FETCH interrupted msg_id=c2b45607-6881-4317-96b6-6b5af6252f9f reason=[Errno 104] Connection reset by peer
+2026-12-18 20:17:25,958 INFO minimail disconnect peer=('127.0.0.1', 39760) user='bob' reason=[Errno 104] Connection reset by peer
+2026-12-18 20:17:25,959 INFO minimail connect peer=('127.0.0.1', 39770)
+2026-12-18 20:17:26,125 INFO minimail peer=('127.0.0.1', 39770) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:26,129 INFO minimail peer=('127.0.0.1', 39770) user='bob' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:17:26,133 INFO minimail.attachments send file='large.bin' bytes=2097152 sha256=0e62d9856c18cf9512a8f204a37aed87afaba5550d2e868670b83685402a32de
+2026-12-18 20:17:26,134 INFO minimail.attachments receive file='large.bin' bytes=2097152 expected_sha256=0e62d9856c18cf9512a8f204a37aed87afaba5550d2e868670b83685402a32de actual_sha256=0e62d9856c18cf9512a8f204a37aed87afaba5550d2e868670b83685402a32de result=ok
+2026-12-18 20:17:26,150 INFO minimail disconnect peer=('127.0.0.1', 39770) user='bob' reason=Connection closed
+2026-12-18 20:17:26,219 INFO minimail connect peer=('127.0.0.1', 36902)
+2026-12-18 20:17:26,351 INFO minimail peer=('127.0.0.1', 36902) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:26,352 INFO minimail peer=('127.0.0.1', 36902) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:26,353 INFO minimail connect peer=('127.0.0.1', 56464)
+2026-12-18 20:17:26,477 INFO minimail peer=('127.0.0.1', 56464) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:26,477 INFO minimail peer=('127.0.0.1', 56464) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:26,511 INFO minimail connect peer=('127.0.0.1', 36906)
+2026-12-18 20:17:26,666 INFO minimail peer=('127.0.0.1', 36906) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:26,668 INFO minimail.client SEND msg_id=c479f3f9-fcac-44d2-830a-65da5d736300 recipient=bob@b.test attachments=[{'name': 'file.bin', 'size': 1048576, 'sha256': 'f71679b890cacc75db114073d05b2396b931aa55aade24f23e82a46cd12053d6'}]
+2026-12-18 20:17:26,669 INFO minimail peer=('127.0.0.1', 36906) user='alice' command=SEND code=202 msg_id=c479f3f9-fcac-44d2-830a-65da5d736300 reason=-
+2026-12-18 20:17:26,670 INFO minimail.attachments send file='file.bin' bytes=1048576 sha256=f71679b890cacc75db114073d05b2396b931aa55aade24f23e82a46cd12053d6
+2026-12-18 20:17:26,671 INFO minimail.attachments receive file='file.bin' bytes=1048576 expected_sha256=f71679b890cacc75db114073d05b2396b931aa55aade24f23e82a46cd12053d6 actual_sha256=f71679b890cacc75db114073d05b2396b931aa55aade24f23e82a46cd12053d6 result=ok
+2026-12-18 20:17:26,671 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:17:26,671 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:17:26,672 INFO minimail.nameserver DNS peer=('127.0.0.1', 43470) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:17:26,672 INFO minimail.dns DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=30
+2026-12-18 20:17:26,672 INFO minimail.dns cache MISS name=mail.b.test type=A
+2026-12-18 20:17:26,672 INFO minimail.dns DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:17:26,673 INFO minimail.nameserver DNS peer=('127.0.0.1', 43850) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:17:26,673 INFO minimail.dns DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=30
+2026-12-18 20:17:26,673 INFO minimail.relay relay msg_id=c479f3f9-fcac-44d2-830a-65da5d736300 target=b.test ip=127.0.0.3 port=40357
+2026-12-18 20:17:26,675 INFO minimail remote delivery msg_id=c479f3f9-fcac-44d2-830a-65da5d736300 target=b.test code=451 reason=Destination RELAY attachment transfer failed: [Errno 32] Broken pipe
+2026-12-18 20:17:26,676 INFO minimail peer=('127.0.0.1', 36906) user='alice' command=SEND code=451 msg_id=c479f3f9-fcac-44d2-830a-65da5d736300 reason=Destination RELAY attachment transfer failed: [Errno 32] Broken pipe
+2026-12-18 20:17:26,676 INFO minimail.client SEND result msg_id=c479f3f9-fcac-44d2-830a-65da5d736300 code=451 reason=Destination RELAY attachment transfer failed: [Errno 32] Broken pipe
+2026-12-18 20:17:26,678 INFO minimail disconnect peer=('127.0.0.1', 36906) user='alice' reason=Connection closed
+2026-12-18 20:17:26,738 INFO minimail connect peer=('127.0.0.1', 58578)
+2026-12-18 20:17:26,860 INFO minimail peer=('127.0.0.1', 58578) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:26,861 INFO minimail peer=('127.0.0.1', 58578) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:26,862 INFO minimail connect peer=('127.0.0.1', 60150)
+2026-12-18 20:17:26,992 INFO minimail peer=('127.0.0.1', 60150) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:26,992 INFO minimail peer=('127.0.0.1', 60150) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:26,993 INFO minimail connect peer=('127.0.0.1', 58584)
+2026-12-18 20:17:27,139 INFO minimail peer=('127.0.0.1', 58584) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:27,141 INFO minimail peer=('127.0.0.1', 58584) user='alice' command=SEND code=400 msg_id=775bd49e-197c-4bb8-adb4-79d1ab40e864 reason=Attachment name must be a filename without a path
+2026-12-18 20:17:27,141 INFO minimail peer=('127.0.0.1', 58584) user='alice' command=SEND code=400 msg_id=b3f5bc76-93d4-4ed9-9f1c-1b4c76e47dd4 reason=Attachment size must be a nonnegative integer
+2026-12-18 20:17:27,142 INFO minimail peer=('127.0.0.1', 58584) user='alice' command=SEND code=400 msg_id=c905a61c-cfa8-4944-9199-be29243242d6 reason=Attachment size must be a nonnegative integer
+2026-12-18 20:17:27,142 INFO minimail peer=('127.0.0.1', 58584) user='alice' command=SEND code=400 msg_id=bc251ca0-7152-4452-8525-23767196fe2c reason=Attachment sha256 must be 64 lowercase hex characters
+2026-12-18 20:17:27,142 INFO minimail peer=('127.0.0.1', 58584) user='alice' command=SEND code=400 msg_id=2548d9c3-4c66-43ff-a761-58beef609353 reason=Attachment size must be a nonnegative integer
+2026-12-18 20:17:27,143 INFO minimail peer=('127.0.0.1', 58584) user='alice' command=SEND code=550 msg_id=93b2ac56-39d0-47b7-bac9-251a9fb8323f reason=Recipient not found
+2026-12-18 20:17:27,143 INFO minimail peer=('127.0.0.1', 58584) user='alice' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:17:27,143 INFO minimail disconnect peer=('127.0.0.1', 58584) user='alice' reason=Connection closed
+2026-12-18 20:17:27,193 INFO minimail connect peer=('127.0.0.1', 35922)
+2026-12-18 20:17:27,308 INFO minimail peer=('127.0.0.1', 35922) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:27,309 INFO minimail peer=('127.0.0.1', 35922) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:27,309 INFO minimail connect peer=('127.0.0.1', 54890)
+2026-12-18 20:17:27,416 INFO minimail peer=('127.0.0.1', 54890) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:27,417 INFO minimail peer=('127.0.0.1', 54890) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:27,418 INFO minimail connect peer=('127.0.0.1', 35930)
+2026-12-18 20:17:27,526 INFO minimail peer=('127.0.0.1', 35930) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:27,526 INFO minimail.client SEND msg_id=3f8675f4-53ba-49e5-bdae-84a94544dc7f recipient=alice@a.test attachments=[{'name': 'local.txt', 'size': 16, 'sha256': '46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5'}]
+2026-12-18 20:17:27,527 INFO minimail peer=('127.0.0.1', 35930) user='alice' command=SEND code=202 msg_id=3f8675f4-53ba-49e5-bdae-84a94544dc7f reason=-
+2026-12-18 20:17:27,527 INFO minimail.attachments send file='local.txt' bytes=16 sha256=46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5
+2026-12-18 20:17:27,527 INFO minimail.attachments receive file='local.txt' bytes=16 expected_sha256=46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5 actual_sha256=46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5 result=ok
+2026-12-18 20:17:27,527 INFO minimail local delivery type=SEND msg_id=3f8675f4-53ba-49e5-bdae-84a94544dc7f recipient=alice result=stored
+2026-12-18 20:17:27,528 INFO minimail peer=('127.0.0.1', 35930) user='alice' command=SEND code=200 msg_id=3f8675f4-53ba-49e5-bdae-84a94544dc7f reason=-
+2026-12-18 20:17:27,528 INFO minimail.client SEND result msg_id=3f8675f4-53ba-49e5-bdae-84a94544dc7f code=200 reason=-
+2026-12-18 20:17:27,528 INFO minimail peer=('127.0.0.1', 35930) user='alice' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:17:27,529 INFO minimail.attachments send file='local.txt' bytes=16 sha256=46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5
+2026-12-18 20:17:27,573 INFO minimail.attachments receive file='local.txt' bytes=16 expected_sha256=46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5 actual_sha256=46b3d343c6a8e1d662d68cd193b4310d33ff19da3b1057c66c0fb08839f067e5 result=ok
+2026-12-18 20:17:27,577 INFO minimail disconnect peer=('127.0.0.1', 35930) user='alice' reason=Connection closed
+2026-12-18 20:17:27,617 INFO minimail connect peer=('127.0.0.1', 53472)
+2026-12-18 20:17:27,731 INFO minimail peer=('127.0.0.1', 53472) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:27,731 INFO minimail peer=('127.0.0.1', 53472) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:27,732 INFO minimail connect peer=('127.0.0.1', 51058)
+2026-12-18 20:17:27,827 INFO minimail peer=('127.0.0.1', 51058) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:27,827 INFO minimail peer=('127.0.0.1', 51058) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:27,832 INFO minimail connect peer=('127.0.0.1', 53484)
+2026-12-18 20:17:27,941 INFO minimail peer=('127.0.0.1', 53484) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:27,942 INFO minimail connect peer=('127.0.0.1', 51070)
+2026-12-18 20:17:28,047 INFO minimail peer=('127.0.0.1', 51070) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:28,048 INFO minimail.client SEND msg_id=904dbedd-142e-42a5-a839-17209a95b17d recipient=bob@b.test attachments=[{'name': 'binary.bin', 'size': 1048576, 'sha256': '20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125'}, {'name': 'empty.txt', 'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, {'name': 'binary.bin', 'size': 3, 'sha256': '712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50'}]
+2026-12-18 20:17:28,051 INFO minimail peer=('127.0.0.1', 53484) user='alice' command=SEND code=202 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,052 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125
+2026-12-18 20:17:28,052 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:17:28,052 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:17:28,055 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 actual_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 result=ok
+2026-12-18 20:17:28,055 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:17:28,055 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:17:28,055 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:17:28,055 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:17:28,055 INFO minimail.nameserver DNS peer=('127.0.0.1', 56047) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:17:28,056 INFO minimail.dns DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=30
+2026-12-18 20:17:28,056 INFO minimail.dns cache MISS name=mail.b.test type=A
+2026-12-18 20:17:28,056 INFO minimail.dns DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:17:28,056 INFO minimail.nameserver DNS peer=('127.0.0.1', 44807) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:17:28,056 INFO minimail.dns DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=30
+2026-12-18 20:17:28,056 INFO minimail.relay relay msg_id=904dbedd-142e-42a5-a839-17209a95b17d target=b.test ip=127.0.0.3 port=34187
+2026-12-18 20:17:28,068 INFO minimail connect peer=('127.0.0.1', 51074)
+2026-12-18 20:17:28,068 INFO minimail peer=('127.0.0.1', 51074) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:17:28,069 INFO minimail peer=('127.0.0.1', 51074) user=None command=RELAY code=202 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,072 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125
+2026-12-18 20:17:28,072 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:17:28,072 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:17:28,073 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 actual_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 result=ok
+2026-12-18 20:17:28,073 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:17:28,073 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:17:28,074 INFO minimail local delivery type=RELAY msg_id=904dbedd-142e-42a5-a839-17209a95b17d recipient=bob result=stored
+2026-12-18 20:17:28,074 INFO minimail peer=('127.0.0.1', 51074) user=None command=RELAY code=250 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,075 INFO minimail.relay relay accepted msg_id=904dbedd-142e-42a5-a839-17209a95b17d code=250
+2026-12-18 20:17:28,075 INFO minimail remote delivery msg_id=904dbedd-142e-42a5-a839-17209a95b17d target=b.test code=200 reason=None
+2026-12-18 20:17:28,075 INFO minimail disconnect peer=('127.0.0.1', 51074) user=None reason=Connection closed
+2026-12-18 20:17:28,075 INFO minimail peer=('127.0.0.1', 53484) user='alice' command=SEND code=200 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,075 INFO minimail.client SEND result msg_id=904dbedd-142e-42a5-a839-17209a95b17d code=200 reason=-
+2026-12-18 20:17:28,077 INFO minimail.client SEND msg_id=904dbedd-142e-42a5-a839-17209a95b17d recipient=bob@b.test attachments=[{'name': 'binary.bin', 'size': 1048576, 'sha256': '20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125'}, {'name': 'empty.txt', 'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, {'name': 'binary.bin', 'size': 3, 'sha256': '712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50'}]
+2026-12-18 20:17:28,077 INFO minimail peer=('127.0.0.1', 53484) user='alice' command=SEND code=202 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,078 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125
+2026-12-18 20:17:28,079 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:17:28,079 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:17:28,079 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 actual_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 result=ok
+2026-12-18 20:17:28,079 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:17:28,079 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:17:28,079 INFO minimail.dns cache HIT name=b.test type=MX
+2026-12-18 20:17:28,079 INFO minimail.dns cache HIT name=mail.b.test type=A
+2026-12-18 20:17:28,079 INFO minimail.relay relay msg_id=904dbedd-142e-42a5-a839-17209a95b17d target=b.test ip=127.0.0.3 port=34187
+2026-12-18 20:17:28,080 INFO minimail connect peer=('127.0.0.1', 51090)
+2026-12-18 20:17:28,080 INFO minimail peer=('127.0.0.1', 51090) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:17:28,081 INFO minimail peer=('127.0.0.1', 51090) user=None command=RELAY code=202 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,082 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125
+2026-12-18 20:17:28,082 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:17:28,082 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:17:28,083 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 actual_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 result=ok
+2026-12-18 20:17:28,083 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:17:28,083 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:17:28,083 INFO minimail local delivery type=RELAY msg_id=904dbedd-142e-42a5-a839-17209a95b17d recipient=bob result=duplicate
+2026-12-18 20:17:28,083 INFO minimail peer=('127.0.0.1', 51090) user=None command=RELAY code=250 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,084 INFO minimail.relay relay accepted msg_id=904dbedd-142e-42a5-a839-17209a95b17d code=250
+2026-12-18 20:17:28,084 INFO minimail remote delivery msg_id=904dbedd-142e-42a5-a839-17209a95b17d target=b.test code=200 reason=None
+2026-12-18 20:17:28,084 INFO minimail disconnect peer=('127.0.0.1', 51090) user=None reason=Connection closed
+2026-12-18 20:17:28,084 INFO minimail peer=('127.0.0.1', 53484) user='alice' command=SEND code=200 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,084 INFO minimail.client SEND result msg_id=904dbedd-142e-42a5-a839-17209a95b17d code=200 reason=-
+2026-12-18 20:17:28,085 INFO minimail peer=('127.0.0.1', 51070) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:17:28,089 INFO minimail.client SEND msg_id=904dbedd-142e-42a5-a839-17209a95b17d recipient=bob@b.test attachments=[{'name': 'binary.bin', 'size': 1048576, 'sha256': '20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125'}, {'name': 'empty.txt', 'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, {'name': 'binary.bin', 'size': 3, 'sha256': '712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50'}]
+2026-12-18 20:17:28,089 INFO minimail peer=('127.0.0.1', 53484) user='alice' command=SEND code=202 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,090 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125
+2026-12-18 20:17:28,090 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:17:28,090 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:17:28,092 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 actual_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 result=ok
+2026-12-18 20:17:28,093 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:17:28,093 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:17:28,093 INFO minimail.dns cache HIT name=b.test type=MX
+2026-12-18 20:17:28,093 INFO minimail.dns cache HIT name=mail.b.test type=A
+2026-12-18 20:17:28,093 INFO minimail.relay relay msg_id=904dbedd-142e-42a5-a839-17209a95b17d target=b.test ip=127.0.0.3 port=34187
+2026-12-18 20:17:28,094 INFO minimail connect peer=('127.0.0.1', 51094)
+2026-12-18 20:17:28,095 INFO minimail peer=('127.0.0.1', 51094) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:17:28,096 INFO minimail peer=('127.0.0.1', 51094) user=None command=RELAY code=202 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,097 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125
+2026-12-18 20:17:28,097 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:17:28,097 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:17:28,099 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 actual_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 result=ok
+2026-12-18 20:17:28,099 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:17:28,099 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:17:28,100 INFO minimail local delivery type=RELAY msg_id=904dbedd-142e-42a5-a839-17209a95b17d recipient=bob result=conflict
+2026-12-18 20:17:28,100 INFO minimail peer=('127.0.0.1', 51094) user=None command=RELAY code=409 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=msg_id already used
+2026-12-18 20:17:28,100 INFO minimail remote delivery msg_id=904dbedd-142e-42a5-a839-17209a95b17d target=b.test code=409 reason=msg_id already used
+2026-12-18 20:17:28,100 INFO minimail disconnect peer=('127.0.0.1', 51094) user=None reason=Connection closed
+2026-12-18 20:17:28,100 INFO minimail peer=('127.0.0.1', 53484) user='alice' command=SEND code=409 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=msg_id already used
+2026-12-18 20:17:28,101 INFO minimail.client SEND result msg_id=904dbedd-142e-42a5-a839-17209a95b17d code=409 reason=msg_id already used
+2026-12-18 20:17:28,101 INFO minimail disconnect peer=('127.0.0.1', 51070) user='bob' reason=Connection closed
+2026-12-18 20:17:28,128 INFO minimail connect peer=('127.0.0.1', 51100)
+2026-12-18 20:17:28,231 INFO minimail peer=('127.0.0.1', 51100) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:28,232 INFO minimail peer=('127.0.0.1', 51100) user='bob' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:17:28,234 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125
+2026-12-18 20:17:28,234 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:17:28,235 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:17:28,235 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 actual_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 result=ok
+2026-12-18 20:17:28,235 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:17:28,235 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:17:28,238 INFO minimail peer=('127.0.0.1', 51100) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:17:28,238 INFO minimail peer=('127.0.0.1', 51100) user='bob' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:17:28,239 INFO minimail peer=('127.0.0.1', 51100) user='bob' command=FETCH code=404 msg_id=- reason=Email not found in your inbox
+2026-12-18 20:17:28,240 INFO minimail.client SEND msg_id=904dbedd-142e-42a5-a839-17209a95b17d recipient=bob@b.test attachments=[{'name': 'binary.bin', 'size': 1048576, 'sha256': '20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125'}, {'name': 'empty.txt', 'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, {'name': 'binary.bin', 'size': 3, 'sha256': '712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50'}]
+2026-12-18 20:17:28,241 INFO minimail peer=('127.0.0.1', 53484) user='alice' command=SEND code=202 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,241 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125
+2026-12-18 20:17:28,242 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:17:28,242 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:17:28,243 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 actual_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 result=ok
+2026-12-18 20:17:28,243 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:17:28,243 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:17:28,243 INFO minimail.dns cache HIT name=b.test type=MX
+2026-12-18 20:17:28,243 INFO minimail.dns cache HIT name=mail.b.test type=A
+2026-12-18 20:17:28,243 INFO minimail.relay relay msg_id=904dbedd-142e-42a5-a839-17209a95b17d target=b.test ip=127.0.0.3 port=34187
+2026-12-18 20:17:28,243 INFO minimail connect peer=('127.0.0.1', 51106)
+2026-12-18 20:17:28,244 INFO minimail peer=('127.0.0.1', 51106) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:17:28,244 INFO minimail peer=('127.0.0.1', 51106) user=None command=RELAY code=202 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,244 INFO minimail.attachments send file='binary.bin' bytes=1048576 sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125
+2026-12-18 20:17:28,245 INFO minimail.attachments send file='empty.txt' bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-18 20:17:28,245 INFO minimail.attachments send file='binary.bin' bytes=3 sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50
+2026-12-18 20:17:28,245 INFO minimail.attachments receive file='binary.bin' bytes=1048576 expected_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 actual_sha256=20888839213fdf79b47dc83d8be1653fe12bf86c6f1be764b0a2837d39c46125 result=ok
+2026-12-18 20:17:28,245 INFO minimail.attachments receive file='empty.txt' bytes=0 expected_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 actual_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 result=ok
+2026-12-18 20:17:28,246 INFO minimail.attachments receive file='binary.bin' bytes=3 expected_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 actual_sha256=712450d3c4a79eea9509e75dc1dacdeff58034df538536cfae2da882bd8a0c50 result=ok
+2026-12-18 20:17:28,246 INFO minimail local delivery type=RELAY msg_id=904dbedd-142e-42a5-a839-17209a95b17d recipient=bob result=duplicate
+2026-12-18 20:17:28,246 INFO minimail peer=('127.0.0.1', 51106) user=None command=RELAY code=250 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,246 INFO minimail.relay relay accepted msg_id=904dbedd-142e-42a5-a839-17209a95b17d code=250
+2026-12-18 20:17:28,246 INFO minimail remote delivery msg_id=904dbedd-142e-42a5-a839-17209a95b17d target=b.test code=200 reason=None
+2026-12-18 20:17:28,246 INFO minimail disconnect peer=('127.0.0.1', 51106) user=None reason=Connection closed
+2026-12-18 20:17:28,247 INFO minimail peer=('127.0.0.1', 53484) user='alice' command=SEND code=200 msg_id=904dbedd-142e-42a5-a839-17209a95b17d reason=-
+2026-12-18 20:17:28,247 INFO minimail.client SEND result msg_id=904dbedd-142e-42a5-a839-17209a95b17d code=200 reason=-
+2026-12-18 20:17:28,247 INFO minimail peer=('127.0.0.1', 51100) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:17:28,247 INFO minimail disconnect peer=('127.0.0.1', 51100) user='bob' reason=Connection closed
+2026-12-18 20:17:28,247 INFO minimail disconnect peer=('127.0.0.1', 53484) user='alice' reason=Connection closed
+2026-12-18 20:17:28,302 INFO minimail connect peer=('127.0.0.1', 38366)
+2026-12-18 20:17:28,411 INFO minimail peer=('127.0.0.1', 38366) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:28,411 INFO minimail peer=('127.0.0.1', 38366) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:28,412 INFO minimail connect peer=('127.0.0.1', 47518)
+2026-12-18 20:17:28,515 INFO minimail peer=('127.0.0.1', 47518) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:28,515 INFO minimail peer=('127.0.0.1', 47518) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:28,517 ERROR minimail.client FETCH failed msg_id=971afa9a-eba4-418f-88a7-182783ab85bf
+Traceback (most recent call last):
+  File "/workspace/scratch/7a37c964e514/final-work/minimail/client/api.py", line 113, in fetch
+    paths = receive_files(self.sock, metadata, staging)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/7a37c964e514/final-work/minimail/mailserver/attachments.py", line 66, in receive_files
+    raise ConnectionError("Connection closed during attachment receive")
+ConnectionError: Connection closed during attachment receive
+2026-12-18 20:17:28,608 INFO minimail connect peer=('127.0.0.1', 54888)
+2026-12-18 20:17:28,710 INFO minimail peer=('127.0.0.1', 54888) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:28,710 INFO minimail peer=('127.0.0.1', 54888) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:28,711 INFO minimail connect peer=('127.0.0.1', 52530)
+2026-12-18 20:17:28,819 INFO minimail peer=('127.0.0.1', 52530) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:28,820 INFO minimail peer=('127.0.0.1', 52530) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:28,821 INFO minimail connect peer=('127.0.0.1', 54894)
+2026-12-18 20:17:28,922 INFO minimail peer=('127.0.0.1', 54894) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:28,923 INFO minimail peer=('127.0.0.1', 54894) user='alice' command=SEND code=202 msg_id=32f92098-e90c-4c6e-99f2-7f7813455c87 reason=-
+2026-12-18 20:17:38,936 WARNING minimail attachment receive interrupted msg_id=32f92098-e90c-4c6e-99f2-7f7813455c87 reason=timed out
+2026-12-18 20:17:38,937 INFO minimail timeout peer=('127.0.0.1', 54894) user='alice'
+2026-12-18 20:17:38,939 INFO minimail connect peer=('127.0.0.1', 35842)
+2026-12-18 20:17:39,038 INFO minimail peer=('127.0.0.1', 35842) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:39,039 INFO minimail peer=('127.0.0.1', 35842) user='alice' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:17:39,039 INFO minimail disconnect peer=('127.0.0.1', 35842) user='alice' reason=Connection closed
+2026-12-18 20:17:39,090 INFO minimail connect peer=('127.0.0.1', 40944)
+2026-12-18 20:17:39,188 INFO minimail peer=('127.0.0.1', 40944) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:39,188 INFO minimail peer=('127.0.0.1', 40944) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:39,189 INFO minimail connect peer=('127.0.0.1', 56294)
+2026-12-18 20:17:39,296 INFO minimail peer=('127.0.0.1', 56294) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:17:39,296 INFO minimail peer=('127.0.0.1', 56294) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:17:39,296 INFO minimail connect peer=('127.0.0.1', 40960)
+2026-12-18 20:17:39,393 INFO minimail peer=('127.0.0.1', 40960) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:17:39,394 INFO minimail peer=('127.0.0.1', 40960) user='alice' command=SEND code=202 msg_id=972efade-6ff4-4d72-a478-502d177cfbae reason=-
+2026-12-18 20:17:39,394 INFO minimail.attachments receive file='wrong' bytes=3 expected_sha256=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad actual_sha256=2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1 result=hash_mismatch
+2026-12-18 20:17:39,394 INFO minimail.attachments receive file='second' bytes=5 expected_sha256=5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5 actual_sha256=5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5 result=ok
+2026-12-18 20:17:39,394 WARNING minimail attachment hash failure msg_id=972efade-6ff4-4d72-a478-502d177cfbae reason=SHA-256 mismatch: wrong
+2026-12-18 20:17:39,394 INFO minimail peer=('127.0.0.1', 40960) user='alice' command=SEND code=451 msg_id=972efade-6ff4-4d72-a478-502d177cfbae reason=SHA-256 mismatch: wrong
+2026-12-18 20:17:39,395 INFO minimail peer=('127.0.0.1', 40960) user='alice' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:17:39,438 INFO minimail disconnect peer=('127.0.0.1', 40960) user='alice' reason=Connection closed

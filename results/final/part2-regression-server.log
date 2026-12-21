@@ -1,0 +1,281 @@
+2026-12-18 20:14:21,185 INFO minimail connect peer=('127.0.0.1', 35606)
+2026-12-18 20:14:21,314 INFO minimail peer=('127.0.0.1', 35606) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:21,443 INFO minimail peer=('127.0.0.1', 35606) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:21,445 INFO minimail connect peer=('127.0.0.1', 38816)
+2026-12-18 20:14:21,577 INFO minimail peer=('127.0.0.1', 38816) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:21,702 INFO minimail peer=('127.0.0.1', 38816) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:21,703 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:14:21,703 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:14:21,704 INFO minimail.nameserver DNS peer=('127.0.0.1', 45537) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:14:21,704 INFO minimail.dns DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=2
+2026-12-18 20:14:21,705 INFO minimail.dns cache MISS name=mail.b.test type=A
+2026-12-18 20:14:21,705 INFO minimail.dns DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:14:21,705 INFO minimail.nameserver DNS peer=('127.0.0.1', 59584) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:14:21,705 INFO minimail.dns DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=2
+2026-12-18 20:14:21,705 INFO minimail.relay relay msg_id=b76ab651-25f8-43c9-87b4-0dff8dfebcb2 target=b.test ip=127.0.0.3 port=33597
+2026-12-18 20:14:21,706 INFO minimail connect peer=('127.0.0.1', 38830)
+2026-12-18 20:14:21,706 INFO minimail peer=('127.0.0.1', 38830) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:14:21,708 INFO minimail local delivery type=RELAY msg_id=b76ab651-25f8-43c9-87b4-0dff8dfebcb2 recipient=bob result=stored
+2026-12-18 20:14:21,708 INFO minimail peer=('127.0.0.1', 38830) user=None command=RELAY code=250 msg_id=b76ab651-25f8-43c9-87b4-0dff8dfebcb2 reason=-
+2026-12-18 20:14:21,708 INFO minimail.relay relay accepted msg_id=b76ab651-25f8-43c9-87b4-0dff8dfebcb2 code=250
+2026-12-18 20:14:21,708 INFO minimail remote delivery msg_id=b76ab651-25f8-43c9-87b4-0dff8dfebcb2 target=b.test code=200 reason=None
+2026-12-18 20:14:21,708 INFO minimail peer=('127.0.0.1', 35606) user='alice' command=SEND code=200 msg_id=b76ab651-25f8-43c9-87b4-0dff8dfebcb2 reason=-
+2026-12-18 20:14:21,708 INFO minimail disconnect peer=('127.0.0.1', 38830) user=None reason=Connection closed
+2026-12-18 20:14:21,709 INFO minimail peer=('127.0.0.1', 38816) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:21,710 INFO minimail peer=('127.0.0.1', 38816) user='bob' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:14:21,711 INFO minimail.dns cache HIT name=b.test type=MX
+2026-12-18 20:14:21,711 INFO minimail.dns cache HIT name=mail.b.test type=A
+2026-12-18 20:14:21,711 INFO minimail.relay relay msg_id=190e9fc1-d08b-4363-824e-4d9f12bcb677 target=b.test ip=127.0.0.3 port=33597
+2026-12-18 20:14:21,711 INFO minimail connect peer=('127.0.0.1', 38846)
+2026-12-18 20:14:21,712 INFO minimail peer=('127.0.0.1', 38846) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:14:21,712 INFO minimail local delivery type=RELAY msg_id=190e9fc1-d08b-4363-824e-4d9f12bcb677 recipient=bob result=stored
+2026-12-18 20:14:21,712 INFO minimail peer=('127.0.0.1', 38846) user=None command=RELAY code=250 msg_id=190e9fc1-d08b-4363-824e-4d9f12bcb677 reason=-
+2026-12-18 20:14:21,712 INFO minimail.relay relay accepted msg_id=190e9fc1-d08b-4363-824e-4d9f12bcb677 code=250
+2026-12-18 20:14:21,713 INFO minimail remote delivery msg_id=190e9fc1-d08b-4363-824e-4d9f12bcb677 target=b.test code=200 reason=None
+2026-12-18 20:14:21,713 INFO minimail peer=('127.0.0.1', 35606) user='alice' command=SEND code=200 msg_id=190e9fc1-d08b-4363-824e-4d9f12bcb677 reason=-
+2026-12-18 20:14:21,713 INFO minimail disconnect peer=('127.0.0.1', 38846) user=None reason=Connection closed
+2026-12-18 20:14:23,863 INFO minimail.dns cache EXPIRED name=b.test type=MX
+2026-12-18 20:14:23,863 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:14:23,863 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:14:23,864 INFO minimail.nameserver DNS peer=('127.0.0.1', 59541) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:14:23,864 INFO minimail.dns DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=2
+2026-12-18 20:14:23,864 INFO minimail.dns cache EXPIRED name=mail.b.test type=A
+2026-12-18 20:14:23,864 INFO minimail.dns cache MISS name=mail.b.test type=A
+2026-12-18 20:14:23,864 INFO minimail.dns DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:14:23,865 INFO minimail.nameserver DNS peer=('127.0.0.1', 58714) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:14:23,865 INFO minimail.dns DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=2
+2026-12-18 20:14:23,865 INFO minimail.relay relay msg_id=d02a2f52-8bd9-4bab-b070-3aa9f5f093f0 target=b.test ip=127.0.0.3 port=33597
+2026-12-18 20:14:23,866 INFO minimail connect peer=('127.0.0.1', 38852)
+2026-12-18 20:14:23,866 INFO minimail peer=('127.0.0.1', 38852) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:14:23,867 INFO minimail local delivery type=RELAY msg_id=d02a2f52-8bd9-4bab-b070-3aa9f5f093f0 recipient=bob result=stored
+2026-12-18 20:14:23,867 INFO minimail peer=('127.0.0.1', 38852) user=None command=RELAY code=250 msg_id=d02a2f52-8bd9-4bab-b070-3aa9f5f093f0 reason=-
+2026-12-18 20:14:23,867 INFO minimail.relay relay accepted msg_id=d02a2f52-8bd9-4bab-b070-3aa9f5f093f0 code=250
+2026-12-18 20:14:23,867 INFO minimail remote delivery msg_id=d02a2f52-8bd9-4bab-b070-3aa9f5f093f0 target=b.test code=200 reason=None
+2026-12-18 20:14:23,867 INFO minimail peer=('127.0.0.1', 35606) user='alice' command=SEND code=200 msg_id=d02a2f52-8bd9-4bab-b070-3aa9f5f093f0 reason=-
+2026-12-18 20:14:23,867 INFO minimail disconnect peer=('127.0.0.1', 38852) user=None reason=Connection closed
+2026-12-18 20:14:23,868 INFO minimail.dns cache MISS name=a.test type=MX
+2026-12-18 20:14:23,868 INFO minimail.dns DNS query name=a.test type=MX attempt=1/4
+2026-12-18 20:14:23,868 INFO minimail.nameserver DNS peer=('127.0.0.1', 49813) name=a.test type=MX rcode=0 answers=1
+2026-12-18 20:14:23,869 INFO minimail.dns DNS result name=a.test type=MX records=((10, 'mail.a.test'),) ttl=2
+2026-12-18 20:14:23,869 INFO minimail.dns cache MISS name=mail.a.test type=A
+2026-12-18 20:14:23,869 INFO minimail.dns DNS query name=mail.a.test type=A attempt=1/4
+2026-12-18 20:14:23,870 INFO minimail.nameserver DNS peer=('127.0.0.1', 33455) name=mail.a.test type=A rcode=0 answers=1
+2026-12-18 20:14:23,870 INFO minimail.dns DNS result name=mail.a.test type=A records=('127.0.0.2',) ttl=2
+2026-12-18 20:14:23,870 INFO minimail.relay relay msg_id=e50b7caf-8423-41a1-94bc-a656d256bef9 target=a.test ip=127.0.0.2 port=33597
+2026-12-18 20:14:23,870 INFO minimail connect peer=('127.0.0.1', 35610)
+2026-12-18 20:14:23,871 INFO minimail peer=('127.0.0.1', 35610) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:14:23,872 INFO minimail local delivery type=RELAY msg_id=e50b7caf-8423-41a1-94bc-a656d256bef9 recipient=alice result=stored
+2026-12-18 20:14:23,872 INFO minimail peer=('127.0.0.1', 35610) user=None command=RELAY code=250 msg_id=e50b7caf-8423-41a1-94bc-a656d256bef9 reason=-
+2026-12-18 20:14:23,872 INFO minimail.relay relay accepted msg_id=e50b7caf-8423-41a1-94bc-a656d256bef9 code=250
+2026-12-18 20:14:23,872 INFO minimail remote delivery msg_id=e50b7caf-8423-41a1-94bc-a656d256bef9 target=a.test code=200 reason=None
+2026-12-18 20:14:23,872 INFO minimail disconnect peer=('127.0.0.1', 35610) user=None reason=Connection closed
+2026-12-18 20:14:23,872 INFO minimail peer=('127.0.0.1', 38816) user='bob' command=SEND code=200 msg_id=e50b7caf-8423-41a1-94bc-a656d256bef9 reason=-
+2026-12-18 20:14:23,873 INFO minimail peer=('127.0.0.1', 35606) user='alice' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:14:23,873 INFO minimail disconnect peer=('127.0.0.1', 35606) user='alice' reason=Connection closed
+2026-12-18 20:14:23,874 INFO minimail disconnect peer=('127.0.0.1', 38816) user='bob' reason=Connection closed
+2026-12-18 20:14:23,916 INFO minimail connect peer=('127.0.0.1', 47500)
+2026-12-18 20:14:24,031 INFO minimail peer=('127.0.0.1', 47500) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:24,146 INFO minimail peer=('127.0.0.1', 47500) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:24,147 INFO minimail.dns cache MISS name=absent-domain.test type=MX
+2026-12-18 20:14:24,147 INFO minimail.dns DNS query name=absent-domain.test type=MX attempt=1/4
+2026-12-18 20:14:24,148 INFO minimail.nameserver DNS peer=('127.0.0.1', 60630) name=absent-domain.test type=MX rcode=3 answers=0
+2026-12-18 20:14:24,148 INFO minimail remote delivery msg_id=d26a5ffb-918e-4f06-9599-a0a5328e50ec target=absent-domain.test code=550 reason=DNS NXDOMAIN: absent-domain.test
+2026-12-18 20:14:24,148 INFO minimail peer=('127.0.0.1', 47500) user='alice' command=SEND code=550 msg_id=d26a5ffb-918e-4f06-9599-a0a5328e50ec reason=DNS NXDOMAIN: absent-domain.test
+2026-12-18 20:14:24,148 INFO minimail.dns cache MISS name=only-a.test type=MX
+2026-12-18 20:14:24,148 INFO minimail.dns DNS query name=only-a.test type=MX attempt=1/4
+2026-12-18 20:14:24,149 INFO minimail.nameserver DNS peer=('127.0.0.1', 43623) name=only-a.test type=MX rcode=0 answers=0
+2026-12-18 20:14:24,149 INFO minimail remote delivery msg_id=cfa007ca-65a1-4dea-ae06-ba4b32a6605b target=only-a.test code=550 reason=DNS MX record not found for only-a.test
+2026-12-18 20:14:24,149 INFO minimail peer=('127.0.0.1', 47500) user='alice' command=SEND code=550 msg_id=cfa007ca-65a1-4dea-ae06-ba4b32a6605b reason=DNS MX record not found for only-a.test
+2026-12-18 20:14:24,149 INFO minimail.dns cache MISS name=missing-a.test type=MX
+2026-12-18 20:14:24,149 INFO minimail.dns DNS query name=missing-a.test type=MX attempt=1/4
+2026-12-18 20:14:24,149 INFO minimail.nameserver DNS peer=('127.0.0.1', 49534) name=missing-a.test type=MX rcode=0 answers=1
+2026-12-18 20:14:24,150 INFO minimail.dns DNS result name=missing-a.test type=MX records=((10, 'absent.test'),) ttl=5
+2026-12-18 20:14:24,150 INFO minimail.dns cache MISS name=absent.test type=A
+2026-12-18 20:14:24,150 INFO minimail.dns DNS query name=absent.test type=A attempt=1/4
+2026-12-18 20:14:24,151 INFO minimail.nameserver DNS peer=('127.0.0.1', 60256) name=absent.test type=A rcode=3 answers=0
+2026-12-18 20:14:24,151 INFO minimail remote delivery msg_id=87f34d46-0c8e-4d9a-b4a7-2af87adef768 target=missing-a.test code=550 reason=DNS NXDOMAIN: absent.test
+2026-12-18 20:14:24,151 INFO minimail peer=('127.0.0.1', 47500) user='alice' command=SEND code=550 msg_id=87f34d46-0c8e-4d9a-b4a7-2af87adef768 reason=DNS NXDOMAIN: absent.test
+2026-12-18 20:14:24,152 INFO minimail.dns cache MISS name=missing-type.test type=MX
+2026-12-18 20:14:24,152 INFO minimail.dns DNS query name=missing-type.test type=MX attempt=1/4
+2026-12-18 20:14:24,152 INFO minimail.nameserver DNS peer=('127.0.0.1', 57872) name=missing-type.test type=MX rcode=0 answers=1
+2026-12-18 20:14:24,152 INFO minimail.dns DNS result name=missing-type.test type=MX records=((10, 'only-mx.test'),) ttl=5
+2026-12-18 20:14:24,153 INFO minimail.dns cache MISS name=only-mx.test type=A
+2026-12-18 20:14:24,153 INFO minimail.dns DNS query name=only-mx.test type=A attempt=1/4
+2026-12-18 20:14:24,153 INFO minimail.nameserver DNS peer=('127.0.0.1', 46225) name=only-mx.test type=A rcode=0 answers=0
+2026-12-18 20:14:24,153 INFO minimail remote delivery msg_id=30bd8d9c-ecbf-47c0-9373-8ce2da32ef30 target=missing-type.test code=550 reason=DNS A record not found for only-mx.test
+2026-12-18 20:14:24,153 INFO minimail peer=('127.0.0.1', 47500) user='alice' command=SEND code=550 msg_id=30bd8d9c-ecbf-47c0-9373-8ce2da32ef30 reason=DNS A record not found for only-mx.test
+2026-12-18 20:14:24,153 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:14:24,153 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:14:24,154 INFO minimail.nameserver DNS peer=('127.0.0.1', 39929) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:14:24,154 INFO minimail.dns DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=2
+2026-12-18 20:14:24,154 INFO minimail.dns cache MISS name=mail.b.test type=A
+2026-12-18 20:14:24,154 INFO minimail.dns DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:14:24,155 INFO minimail.nameserver DNS peer=('127.0.0.1', 58627) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:14:24,155 INFO minimail.dns DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=2
+2026-12-18 20:14:24,155 INFO minimail.relay relay msg_id=c92cf26d-2d86-4460-ac15-f5d8e6dae0ee target=b.test ip=127.0.0.3 port=46387
+2026-12-18 20:14:24,156 INFO minimail connect peer=('127.0.0.1', 52380)
+2026-12-18 20:14:24,156 INFO minimail peer=('127.0.0.1', 52380) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:14:24,157 INFO minimail peer=('127.0.0.1', 52380) user=None command=RELAY code=550 msg_id=c92cf26d-2d86-4460-ac15-f5d8e6dae0ee reason=Recipient not found
+2026-12-18 20:14:24,157 INFO minimail remote delivery msg_id=c92cf26d-2d86-4460-ac15-f5d8e6dae0ee target=b.test code=550 reason=Recipient not found
+2026-12-18 20:14:24,157 INFO minimail disconnect peer=('127.0.0.1', 52380) user=None reason=Connection closed
+2026-12-18 20:14:24,157 INFO minimail peer=('127.0.0.1', 47500) user='alice' command=SEND code=550 msg_id=c92cf26d-2d86-4460-ac15-f5d8e6dae0ee reason=Recipient not found
+2026-12-18 20:14:24,158 INFO minimail peer=('127.0.0.1', 47500) user='alice' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:24,158 INFO minimail disconnect peer=('127.0.0.1', 47500) user='alice' reason=Connection closed
+2026-12-18 20:14:24,200 INFO minimail connect peer=('127.0.0.1', 52690)
+2026-12-18 20:14:24,322 INFO minimail peer=('127.0.0.1', 52690) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:24,444 INFO minimail peer=('127.0.0.1', 52690) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:24,445 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:14:24,445 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:14:25,446 WARNING minimail.dns DNS attempt failed name=b.test type=MX reason=timed out
+2026-12-18 20:14:25,446 INFO minimail.dns DNS query name=b.test type=MX attempt=2/4
+2026-12-18 20:14:26,448 WARNING minimail.dns DNS attempt failed name=b.test type=MX reason=timed out
+2026-12-18 20:14:26,448 INFO minimail.dns DNS query name=b.test type=MX attempt=3/4
+2026-12-18 20:14:27,449 WARNING minimail.dns DNS attempt failed name=b.test type=MX reason=timed out
+2026-12-18 20:14:27,449 INFO minimail.dns DNS query name=b.test type=MX attempt=4/4
+2026-12-18 20:14:28,451 WARNING minimail.dns DNS attempt failed name=b.test type=MX reason=timed out
+2026-12-18 20:14:28,452 INFO minimail remote delivery msg_id=325e1dcc-8af6-4ba5-88f8-6c57d3766ca2 target=b.test code=451 reason=DNS MX lookup failed for b.test: timed out
+2026-12-18 20:14:28,452 INFO minimail peer=('127.0.0.1', 52690) user='alice' command=SEND code=451 msg_id=325e1dcc-8af6-4ba5-88f8-6c57d3766ca2 reason=DNS MX lookup failed for b.test: timed out
+2026-12-18 20:14:28,452 INFO minimail disconnect peer=('127.0.0.1', 52690) user='alice' reason=Connection closed
+2026-12-18 20:14:28,509 INFO minimail connect peer=('127.0.0.1', 54184)
+2026-12-18 20:14:28,604 INFO minimail peer=('127.0.0.1', 54184) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:28,692 INFO minimail peer=('127.0.0.1', 54184) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:28,693 INFO minimail connect peer=('127.0.0.1', 33138)
+2026-12-18 20:14:28,798 INFO minimail peer=('127.0.0.1', 33138) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:28,898 INFO minimail peer=('127.0.0.1', 33138) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:28,898 INFO minimail disconnect peer=('127.0.0.1', 33138) user='bob' reason=Connection closed
+2026-12-18 20:14:28,915 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:14:28,915 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:14:28,916 INFO minimail.nameserver DNS peer=('127.0.0.1', 34658) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:14:28,916 INFO minimail.dns DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=2
+2026-12-18 20:14:28,916 INFO minimail.dns cache MISS name=mail.b.test type=A
+2026-12-18 20:14:28,916 INFO minimail.dns DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:14:28,917 INFO minimail.nameserver DNS peer=('127.0.0.1', 40146) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:14:28,917 INFO minimail.dns DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=2
+2026-12-18 20:14:28,917 INFO minimail.relay relay msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 target=b.test ip=127.0.0.3 port=37865
+2026-12-18 20:14:28,917 INFO minimail remote delivery msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 target=b.test code=451 reason=Destination connect failed: [Errno 111] Connection refused
+2026-12-18 20:14:28,917 INFO minimail peer=('127.0.0.1', 54184) user='alice' command=SEND code=451 msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 reason=Destination connect failed: [Errno 111] Connection refused
+2026-12-18 20:14:28,918 INFO minimail connect peer=('127.0.0.1', 33166)
+2026-12-18 20:14:29,048 INFO minimail peer=('127.0.0.1', 33166) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:29,049 INFO minimail peer=('127.0.0.1', 33166) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:29,049 INFO minimail.dns cache HIT name=b.test type=MX
+2026-12-18 20:14:29,049 INFO minimail.dns cache HIT name=mail.b.test type=A
+2026-12-18 20:14:29,049 INFO minimail.relay relay msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 target=b.test ip=127.0.0.3 port=37865
+2026-12-18 20:14:29,050 INFO minimail connect peer=('127.0.0.1', 33174)
+2026-12-18 20:14:29,050 INFO minimail peer=('127.0.0.1', 33174) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:14:29,051 INFO minimail local delivery type=RELAY msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 recipient=bob result=stored
+2026-12-18 20:14:29,051 INFO minimail peer=('127.0.0.1', 33174) user=None command=RELAY code=250 msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 reason=-
+2026-12-18 20:14:29,051 INFO minimail.relay relay accepted msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 code=250
+2026-12-18 20:14:29,051 INFO minimail remote delivery msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 target=b.test code=200 reason=None
+2026-12-18 20:14:29,051 INFO minimail disconnect peer=('127.0.0.1', 33174) user=None reason=Connection closed
+2026-12-18 20:14:29,051 INFO minimail peer=('127.0.0.1', 54184) user='alice' command=SEND code=200 msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 reason=-
+2026-12-18 20:14:29,052 INFO minimail.dns cache HIT name=b.test type=MX
+2026-12-18 20:14:29,052 INFO minimail.dns cache HIT name=mail.b.test type=A
+2026-12-18 20:14:29,052 INFO minimail.relay relay msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 target=b.test ip=127.0.0.3 port=37865
+2026-12-18 20:14:29,052 INFO minimail connect peer=('127.0.0.1', 33186)
+2026-12-18 20:14:29,052 INFO minimail peer=('127.0.0.1', 33186) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:14:29,053 INFO minimail local delivery type=RELAY msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 recipient=bob result=duplicate
+2026-12-18 20:14:29,053 INFO minimail peer=('127.0.0.1', 33186) user=None command=RELAY code=250 msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 reason=-
+2026-12-18 20:14:29,053 INFO minimail.relay relay accepted msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 code=250
+2026-12-18 20:14:29,053 INFO minimail remote delivery msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 target=b.test code=200 reason=None
+2026-12-18 20:14:29,053 INFO minimail peer=('127.0.0.1', 54184) user='alice' command=SEND code=200 msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 reason=-
+2026-12-18 20:14:29,053 INFO minimail disconnect peer=('127.0.0.1', 33186) user=None reason=Connection closed
+2026-12-18 20:14:29,053 INFO minimail.dns cache HIT name=b.test type=MX
+2026-12-18 20:14:29,054 INFO minimail.dns cache HIT name=mail.b.test type=A
+2026-12-18 20:14:29,054 INFO minimail.relay relay msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 target=b.test ip=127.0.0.3 port=37865
+2026-12-18 20:14:29,054 INFO minimail connect peer=('127.0.0.1', 33192)
+2026-12-18 20:14:29,054 INFO minimail peer=('127.0.0.1', 33192) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:14:29,055 INFO minimail local delivery type=RELAY msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 recipient=bob result=conflict
+2026-12-18 20:14:29,055 INFO minimail peer=('127.0.0.1', 33192) user=None command=RELAY code=409 msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 reason=msg_id already used
+2026-12-18 20:14:29,056 INFO minimail remote delivery msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 target=b.test code=409 reason=msg_id already used
+2026-12-18 20:14:29,056 INFO minimail disconnect peer=('127.0.0.1', 33192) user=None reason=Connection closed
+2026-12-18 20:14:29,056 INFO minimail peer=('127.0.0.1', 54184) user='alice' command=SEND code=409 msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 reason=msg_id already used
+2026-12-18 20:14:29,056 INFO minimail peer=('127.0.0.1', 33166) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:29,057 INFO minimail peer=('127.0.0.1', 33166) user='bob' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:14:29,058 INFO minimail peer=('127.0.0.1', 33166) user='bob' command=DELETE code=200 msg_id=- reason=-
+2026-12-18 20:14:29,058 INFO minimail disconnect peer=('127.0.0.1', 33166) user='bob' reason=Connection closed
+2026-12-18 20:14:29,075 INFO minimail connect peer=('127.0.0.1', 33206)
+2026-12-18 20:14:29,174 INFO minimail peer=('127.0.0.1', 33206) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:29,175 INFO minimail.dns cache HIT name=b.test type=MX
+2026-12-18 20:14:29,175 INFO minimail.dns cache HIT name=mail.b.test type=A
+2026-12-18 20:14:29,175 INFO minimail.relay relay msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 target=b.test ip=127.0.0.3 port=37865
+2026-12-18 20:14:29,175 INFO minimail connect peer=('127.0.0.1', 33218)
+2026-12-18 20:14:29,175 INFO minimail peer=('127.0.0.1', 33218) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:14:29,176 INFO minimail local delivery type=RELAY msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 recipient=bob result=duplicate
+2026-12-18 20:14:29,176 INFO minimail peer=('127.0.0.1', 33218) user=None command=RELAY code=250 msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 reason=-
+2026-12-18 20:14:29,176 INFO minimail.relay relay accepted msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 code=250
+2026-12-18 20:14:29,176 INFO minimail remote delivery msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 target=b.test code=200 reason=None
+2026-12-18 20:14:29,176 INFO minimail disconnect peer=('127.0.0.1', 33218) user=None reason=Connection closed
+2026-12-18 20:14:29,176 INFO minimail peer=('127.0.0.1', 54184) user='alice' command=SEND code=200 msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 reason=-
+2026-12-18 20:14:29,177 INFO minimail.dns cache HIT name=b.test type=MX
+2026-12-18 20:14:29,177 INFO minimail.dns cache HIT name=mail.b.test type=A
+2026-12-18 20:14:29,177 INFO minimail.relay relay msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 target=b.test ip=127.0.0.3 port=37865
+2026-12-18 20:14:29,177 INFO minimail connect peer=('127.0.0.1', 33228)
+2026-12-18 20:14:29,178 INFO minimail peer=('127.0.0.1', 33228) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:14:29,178 INFO minimail local delivery type=RELAY msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 recipient=bob result=conflict
+2026-12-18 20:14:29,178 INFO minimail peer=('127.0.0.1', 33228) user=None command=RELAY code=409 msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 reason=msg_id already used
+2026-12-18 20:14:29,178 INFO minimail remote delivery msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 target=b.test code=409 reason=msg_id already used
+2026-12-18 20:14:29,179 INFO minimail peer=('127.0.0.1', 54184) user='alice' command=SEND code=409 msg_id=417b6980-75a5-49dc-930d-4c94bf7e5ce5 reason=msg_id already used
+2026-12-18 20:14:29,179 INFO minimail disconnect peer=('127.0.0.1', 33228) user=None reason=Connection closed
+2026-12-18 20:14:29,179 INFO minimail peer=('127.0.0.1', 33206) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:29,179 INFO minimail disconnect peer=('127.0.0.1', 33206) user='bob' reason=Connection closed
+2026-12-18 20:14:29,179 INFO minimail disconnect peer=('127.0.0.1', 54184) user='alice' reason=Connection closed
+2026-12-18 20:14:29,224 INFO minimail connect peer=('127.0.0.1', 35484)
+2026-12-18 20:14:29,339 INFO minimail peer=('127.0.0.1', 35484) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:29,441 INFO minimail peer=('127.0.0.1', 35484) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:29,446 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:14:29,446 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:14:29,447 INFO minimail.nameserver DNS peer=('127.0.0.1', 38728) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:14:29,447 INFO minimail.dns DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=2
+2026-12-18 20:14:29,447 INFO minimail.dns cache MISS name=mail.b.test type=A
+2026-12-18 20:14:29,447 INFO minimail.dns DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:14:29,447 INFO minimail.nameserver DNS peer=('127.0.0.1', 49728) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:14:29,447 INFO minimail.dns DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=2
+2026-12-18 20:14:29,447 INFO minimail.relay relay msg_id=6c2f0a57-c28c-43ec-9f80-bc09c83f0e7f target=b.test ip=127.0.0.3 port=34079
+2026-12-18 20:14:29,448 INFO minimail remote delivery msg_id=6c2f0a57-c28c-43ec-9f80-bc09c83f0e7f target=b.test code=451 reason=Destination RELAY failed: Connection closed
+2026-12-18 20:14:29,448 INFO minimail peer=('127.0.0.1', 35484) user='alice' command=SEND code=451 msg_id=6c2f0a57-c28c-43ec-9f80-bc09c83f0e7f reason=Destination RELAY failed: Connection closed
+2026-12-18 20:14:29,468 INFO minimail disconnect peer=('127.0.0.1', 35484) user='alice' reason=Connection closed
+2026-12-18 20:14:29,513 INFO minimail.nameserver DNS peer=('127.0.0.1', 38689) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:14:29,513 INFO minimail.nameserver DNS peer=('127.0.0.1', 38689) name=- type=0 rcode=1 answers=0
+2026-12-18 20:14:29,558 INFO minimail connect peer=('127.0.0.1', 43912)
+2026-12-18 20:14:29,676 INFO minimail peer=('127.0.0.1', 43912) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:29,790 INFO minimail peer=('127.0.0.1', 43912) user='bob' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:29,791 INFO minimail connect peer=('127.0.0.1', 43924)
+2026-12-18 20:14:29,791 INFO minimail peer=('127.0.0.1', 43924) user=None command=RELAY code=403 msg_id=0d55b9ed-e773-411a-a6df-18aa6c8bd77d reason=Command not allowed in current session
+2026-12-18 20:14:29,791 INFO minimail peer=('127.0.0.1', 43924) user=None command=HELLO code=400 msg_id=- reason=domain must be a string
+2026-12-18 20:14:29,791 INFO minimail peer=('127.0.0.1', 43924) user=None command=HELLO code=200 msg_id=- reason=-
+2026-12-18 20:14:29,792 INFO minimail peer=('127.0.0.1', 43924) user=None command=HELLO code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:29,792 INFO minimail peer=('127.0.0.1', 43924) user=None command=REGISTER code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:29,792 INFO minimail peer=('127.0.0.1', 43924) user=None command=LOGIN code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:29,792 INFO minimail peer=('127.0.0.1', 43924) user=None command=LIST code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:29,792 INFO minimail peer=('127.0.0.1', 43924) user=None command=SEND code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:29,792 INFO minimail peer=('127.0.0.1', 43924) user=None command=FETCH code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:29,792 INFO minimail peer=('127.0.0.1', 43924) user=None command=DELETE code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:29,792 INFO minimail peer=('127.0.0.1', 43912) user='bob' command=HELLO code=403 msg_id=- reason=Command not allowed in current session
+2026-12-18 20:14:29,793 INFO minimail peer=('127.0.0.1', 43924) user=None command=RELAY code=403 msg_id=0d55b9ed-e773-411a-a6df-18aa6c8bd77d reason=Sender domain does not match HELLO
+2026-12-18 20:14:29,793 INFO minimail peer=('127.0.0.1', 43924) user=None command=RELAY code=550 msg_id=0d55b9ed-e773-411a-a6df-18aa6c8bd77d reason=Recipient domain not served here
+2026-12-18 20:14:29,793 INFO minimail peer=('127.0.0.1', 43924) user=None command=RELAY code=400 msg_id=0d55b9ed-e773-411a-a6df-18aa6c8bd77d reason=Attachment size must be a nonnegative integer
+2026-12-18 20:14:29,794 INFO minimail local delivery type=RELAY msg_id=0d55b9ed-e773-411a-a6df-18aa6c8bd77d recipient=bob result=stored
+2026-12-18 20:14:29,794 INFO minimail peer=('127.0.0.1', 43924) user=None command=RELAY code=250 msg_id=0d55b9ed-e773-411a-a6df-18aa6c8bd77d reason=-
+2026-12-18 20:14:29,795 INFO minimail local delivery type=RELAY msg_id=0d55b9ed-e773-411a-a6df-18aa6c8bd77d recipient=bob result=duplicate
+2026-12-18 20:14:29,795 INFO minimail peer=('127.0.0.1', 43924) user=None command=RELAY code=250 msg_id=0d55b9ed-e773-411a-a6df-18aa6c8bd77d reason=-
+2026-12-18 20:14:29,795 INFO minimail local delivery type=RELAY msg_id=0d55b9ed-e773-411a-a6df-18aa6c8bd77d recipient=bob result=conflict
+2026-12-18 20:14:29,796 INFO minimail peer=('127.0.0.1', 43924) user=None command=RELAY code=409 msg_id=0d55b9ed-e773-411a-a6df-18aa6c8bd77d reason=msg_id already used
+2026-12-18 20:14:29,796 INFO minimail peer=('127.0.0.1', 43912) user='bob' command=LIST code=200 msg_id=- reason=-
+2026-12-18 20:14:29,796 INFO minimail peer=('127.0.0.1', 43912) user='bob' command=FETCH code=200 msg_id=- reason=-
+2026-12-18 20:14:29,796 INFO minimail peer=('127.0.0.1', 43924) user=None command=QUIT code=200 msg_id=- reason=-
+2026-12-18 20:14:29,797 INFO minimail disconnect peer=('127.0.0.1', 43912) user='bob' reason=Connection closed
+2026-12-18 20:14:29,843 INFO minimail connect peer=('127.0.0.1', 39172)
+2026-12-18 20:14:29,962 INFO minimail peer=('127.0.0.1', 39172) user=None command=REGISTER code=200 msg_id=- reason=-
+2026-12-18 20:14:30,066 INFO minimail peer=('127.0.0.1', 39172) user='alice' command=LOGIN code=200 msg_id=- reason=-
+2026-12-18 20:14:30,085 INFO minimail.dns cache MISS name=b.test type=MX
+2026-12-18 20:14:30,085 INFO minimail.dns DNS query name=b.test type=MX attempt=1/4
+2026-12-18 20:14:30,086 INFO minimail.nameserver DNS peer=('127.0.0.1', 49147) name=b.test type=MX rcode=0 answers=1
+2026-12-18 20:14:30,086 INFO minimail.dns DNS result name=b.test type=MX records=((10, 'mail.b.test'),) ttl=2
+2026-12-18 20:14:30,086 INFO minimail.dns cache MISS name=mail.b.test type=A
+2026-12-18 20:14:30,086 INFO minimail.dns DNS query name=mail.b.test type=A attempt=1/4
+2026-12-18 20:14:30,086 INFO minimail.nameserver DNS peer=('127.0.0.1', 51232) name=mail.b.test type=A rcode=0 answers=1
+2026-12-18 20:14:30,087 INFO minimail.dns DNS result name=mail.b.test type=A records=('127.0.0.3',) ttl=2
+2026-12-18 20:14:30,087 INFO minimail.relay relay msg_id=bc6270ff-c353-4d4c-834e-8a40598a8411 target=b.test ip=127.0.0.3 port=35569
+2026-12-18 20:14:40,099 INFO minimail remote delivery msg_id=bc6270ff-c353-4d4c-834e-8a40598a8411 target=b.test code=451 reason=Destination RELAY failed: timed out
+2026-12-18 20:14:40,100 INFO minimail peer=('127.0.0.1', 39172) user='alice' command=SEND code=451 msg_id=bc6270ff-c353-4d4c-834e-8a40598a8411 reason=Destination RELAY failed: timed out
+2026-12-18 20:14:40,111 INFO minimail disconnect peer=('127.0.0.1', 39172) user='alice' reason=Connection closed

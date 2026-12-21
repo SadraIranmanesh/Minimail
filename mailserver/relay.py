@@ -1,14 +1,15 @@
-"""Synchronous, one-attempt text delivery over the exact MiniMail TCP protocol."""
+"""Synchronous one-attempt text and attachment delivery."""
 import logging
 import socket
 
 from .protocol import recv_message, send_message
+from .attachments import send_files
 from .resolver import ResolutionError
 
 LOG = logging.getLogger("minimail.relay")
 
 
-def forward(resolver, relay_port, source_domain, target_domain, mail):
+def forward(resolver, relay_port, source_domain, target_domain, mail, paths=()):
     if resolver is None:
         # Keep the original standalone part-1 mode when DNS isn't configured.
         return 550, "Domain not served (name server not configured)"
@@ -32,11 +33,22 @@ def forward(resolver, relay_port, source_domain, target_domain, mail):
             stage = "RELAY"
             send_message(sock, {"type": "RELAY", **mail})
             response = recv_message(sock)
+            sent_attachments = not mail["attachments"]
+            if response.get("code") == 202:
+                if (response.get("type") != "RELAY" or
+                        response.get("msg_id") != mail["msg_id"] or not mail["attachments"]):
+                    return 451, "Unexpected RELAY attachment handshake"
+                stage = "RELAY attachment transfer"
+                send_files(sock, mail["attachments"], paths)
+                sent_attachments = True
+                response = recv_message(sock)
             code = response.get("code")
             if (response.get("type") != "RELAY" or type(code) is not int or
                     ("msg_id" in response and response["msg_id"] != mail["msg_id"])):
                 return 451, "Invalid RELAY response from destination"
             if code == 250:
+                if not sent_attachments:
+                    return 451, "Destination confirmed before receiving attachments"
                 if response.get("msg_id") != mail["msg_id"]:
                     return 451, "Missing or invalid msg_id in successful RELAY response"
                 LOG.info("relay accepted msg_id=%s code=250", mail["msg_id"])

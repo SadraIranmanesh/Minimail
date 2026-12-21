@@ -4,3 +4,8 @@ __pycache__/
 data/
 *.sqlite3
 *.sqlite3-*
+downloads/
+*.tmp
+*.part
+local-zones.txt
+*.sqlite3.files/
